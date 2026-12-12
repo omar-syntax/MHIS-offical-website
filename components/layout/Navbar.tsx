@@ -226,7 +226,7 @@ export function Navbar() {
           </div>
 
           <button
-            className="absolute right-[26px] top-[calc(50%+15px)] z-[6] grid h-[40px] w-[53px] -translate-y-1/2 place-items-center border-0 border-l border-[#6c6c6c] bg-transparent p-0 !text-on-brand transition-colors duration-fast hover:!text-brand-soft focus-visible:!text-brand-soft max-[899px]:hidden"
+            className={`absolute right-[26px] z-[6] grid h-[40px] w-[53px] -translate-y-1/2 place-items-center border-0 border-l border-[#6c6c6c] bg-transparent p-0 !text-on-brand transition-[top,color] duration-[900ms] ease-in-out hover:!text-brand-soft focus-visible:!text-brand-soft max-[899px]:hidden ${homepageTop ? "top-[calc(50%+15px)]" : "top-1/2"}`}
             type="button"
             aria-label="Open search"
             aria-expanded={searchOpen}
