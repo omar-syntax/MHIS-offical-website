@@ -76,7 +76,6 @@ export function CascadingMediaCarousel({ items, title, ariaLabel, className = ""
               >
                 <Image src={item.image} alt="" fill sizes="350px" className="object-cover transition-transform duration-500 group-hover:scale-[1.014]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-transparent opacity-80" />
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-[14px] bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-size:auto_14px]" />
                 {isActive && item.video ? <span aria-hidden="true" className="absolute left-1/2 top-1/2 z-30 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-soft text-brand"><PlayIcon /></span> : null}
                 <span className={`absolute bottom-0 z-20 p-5 pb-8 ${textPlacement}`}>
                   <span className="block font-ui text-xs font-extrabold uppercase tracking-[0.08em] text-brand-soft">{item.description}</span>

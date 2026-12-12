@@ -2257,15 +2257,6 @@ h6 {
   background: #f2f0f0;
 }
 
-.featured-accordion__navigation::after {
-  content: "";
-  height: 14px;
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  left: -1px;
-  background: url("/assets/ribbon-pattern.svg") center / auto 14px repeat-x;
-}
 
 .featured-accordion__navigation button {
   width: 100%;
@@ -2868,8 +2859,6 @@ h6 {
   padding-right: 40px;
   padding-left: 40px;
   border-radius: 0;
-  border-bottom: 7px solid transparent;
-  border-image: url("/assets/ribbon-pattern.svg") 9% round;
   color: var(--color-ink);
   background: var(--color-brand-wash);
 }
@@ -3810,22 +3799,6 @@ h6 {
   clip-path: inset(0 0 0 0);
 }
 
-.horizontal-rule-pattern::after {
-  content: "";
-  display: block;
-  height: 14px;
-  position: absolute;
-  inset: 0;
-  background: url("/assets/ribbon-pattern.svg") center / auto 14px repeat-x;
-  -webkit-mask-image: url("/assets/ribbon-pattern.svg");
-  mask-image: url("/assets/ribbon-pattern.svg");
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-  -webkit-mask-size: auto 14px;
-  mask-size: auto 14px;
-}
 
 .wide-ribbon-video {
   display: grid;

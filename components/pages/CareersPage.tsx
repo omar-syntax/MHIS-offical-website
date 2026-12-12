@@ -150,7 +150,7 @@ export function CareersPage() {
 
         <div className="my-12 text-center"><ArrowLink href="/explore/safeguarding/">Our Commitment to Safeguarding</ArrowLink></div>
 
-        <FullBleedImageBanner image={mediaUrl("/images/mhis-campus-exterior.jpg")} alt="MHIS students and community" ariaLabel="Create your future" eyebrow="Join MHIS" title={<>Create<br /><span className="text-brand-soft">Your Future</span></>} showOverlay showRibbon className="mt-12" />
+        <FullBleedImageBanner image={mediaUrl("/images/mhis-campus-exterior.jpg")} alt="MHIS students and community" ariaLabel="Create your future" eyebrow="Join MHIS" title={<>Create<br /><span className="text-brand-soft">Your Future</span></>} showOverlay className="mt-12" />
 
         <DiamondCardCarousel items={benefitItems} />
 

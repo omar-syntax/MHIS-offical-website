@@ -9,7 +9,7 @@ export function DecorativeRibbon({
   position = "top",
   backgroundClassName = "bg-ink",
   className = "",
-  assetPath = "/assets/ribbon-pattern.svg",
+  assetPath = "/assets/elementary-ribbon-pattern.svg",
 }: DecorativeRibbonProps) {
   const positionClassName = position === "top" ? "top-0 bg-[position:center_-14px]" : "bottom-0 bg-[position:center_0]";
 

@@ -5,7 +5,6 @@ import Link from "next/link";
 
 import { SearchForm } from "@/components/layout/SearchForm";
 import { headerActions, siteNavigation, type NavigationItem } from "@/lib/navigation";
-import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { SubmenuLink } from "@/components/ui/SubmenuLink";
 type MobileMenuProps = {
@@ -125,7 +124,6 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         id="mobile-drawer"
         aria-hidden={!open}
       >
-        <DecorativeRibbon />
         <div className="relative z-[2] bg-brand px-5 pb-[19px] pt-[21px]">
           <SearchForm
             id="mobile-search"

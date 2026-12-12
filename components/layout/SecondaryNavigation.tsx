@@ -124,10 +124,6 @@ export function SecondaryNavigation({ items, label = "Section navigation" }: Sec
       data-updated={isUpdated ? "" : undefined}
       className="header-secondary relative hidden flex-[0_0_auto] bg-ink px-5 opacity-0 invisible min-[800px]:block min-[800px]:data-[updated]:visible min-[800px]:data-[updated]:opacity-100 min-[1220px]:px-[calc(20px_+_(80_-_20)_*_(100vw_-_1220px)_/_(1440_-_1220px))] min-[1440px]:px-20"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-position:center_center] [background-size:auto_12px]"
-      />
       <div className="relative mx-auto max-w-[1280px]">
         <nav aria-label={label}>
           <ul className="m-0 -mx-[15px] flex w-[calc(100%+30px)] flex-row flex-wrap justify-center py-[22px] pb-[33px] pl-0 pr-0" role="menubar">

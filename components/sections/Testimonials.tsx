@@ -222,8 +222,6 @@ export function Testimonials() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_49.827%,transparent_100%)] opacity-[0.43]" />
       </div>
 
-      <div className="pointer-events-none absolute left-0 right-0 top-0 z-[100] h-[14px] bg-[url('/assets/ribbon-pattern.svg')] bg-[length:auto_29px] bg-[center_-14px] bg-repeat-x" />
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-[1] h-[14px] bg-[url('/assets/ribbon-pattern.svg')] bg-[length:auto_29px] bg-[center_0] bg-repeat-x" />
 
       <div className="relative z-[50] mx-auto w-full max-w-[1240px] px-5 min-[800px]:px-10">
         <header className="relative z-[100] mb-[39px] text-center min-[800px]:mb-[17px] min-[1220px]:mb-[59px]">
@@ -293,10 +291,6 @@ export function Testimonials() {
                     />
                   </button>
 
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-0 left-0 right-0 z-[70] h-[14px] translate-y-[14px] bg-[url('/assets/ribbon-pattern.svg')] bg-[length:auto_29px] bg-center bg-repeat-x transition-transform duration-[500ms] ease-out ${current ? "group-hover:translate-y-0 group-focus-within:translate-y-0" : ""}`}
-                  />
                 </article>
               );
             })}

@@ -8,11 +8,10 @@ type FullBleedImageBannerProps = {
   readonly eyebrow?: ReactNode;
   readonly title?: ReactNode;
   readonly showOverlay?: boolean;
-  readonly showRibbon?: boolean;
   readonly className?: string;
 };
 
-export function FullBleedImageBanner({ image, alt, ariaLabel, eyebrow, title, showOverlay = false, showRibbon = false, className = "" }: FullBleedImageBannerProps) {
+export function FullBleedImageBanner({ image, alt, ariaLabel, eyebrow, title, showOverlay = false, className = "" }: FullBleedImageBannerProps) {
   return (
     <section className={`relative isolate overflow-hidden ${className}`.trim()} aria-label={ariaLabel}>
       <Image src={image} alt={alt} width={1600} height={760} sizes="(min-width: 1200px) 1200px, 100vw" className="h-auto min-h-[220px] w-full object-cover" />
@@ -24,7 +23,6 @@ export function FullBleedImageBanner({ image, alt, ariaLabel, eyebrow, title, sh
           </div>
         </div>
       ) : null}
-      {showRibbon ? <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-size:auto_12px]" /> : null}
     </section>
   );
 }

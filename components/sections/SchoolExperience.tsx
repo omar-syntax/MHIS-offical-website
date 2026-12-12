@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState, type ReactNode } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
-import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { mediaUrl } from "@/lib/media";
 
 export type SchoolExperienceItem = {
@@ -25,7 +24,6 @@ type SchoolExperienceProps = {
   readonly ariaLabel?: string;
   readonly items?: readonly SchoolExperienceItem[];
   readonly plain?: boolean;
-  readonly showBottomRibbon?: boolean;
   readonly className?: string;
 };
 
@@ -90,7 +88,6 @@ export function SchoolExperience({
   ariaLabel = "School experience categories",
   items = experienceItems,
   plain = false,
-  showBottomRibbon = true,
   className = "",
 }: SchoolExperienceProps) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
@@ -252,7 +249,6 @@ export function SchoolExperience({
         </div>
       </div>
 
-      {showBottomRibbon ? <DecorativeRibbon position="bottom" className="min-[1000px]:hidden" /> : null}
     </section>
   );
 }
