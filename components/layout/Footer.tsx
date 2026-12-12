@@ -90,7 +90,6 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-brand-wash/55"
       />
-      <DecorativeRibbon position="top" backgroundClassName="bg-brand-wash" assetPath="/assets/elementary-ribbon-pattern.svg" />
       <DecorativeRibbon position="bottom" backgroundClassName="bg-brand-wash" assetPath="/assets/elementary-ribbon-pattern.svg" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1200px]">
