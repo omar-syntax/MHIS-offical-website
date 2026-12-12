@@ -66,7 +66,6 @@ export function FactsAndFigures() {
       className="relative z-[1] overflow-hidden bg-brand-wash pb-[clamp(74px,calc(54px_+_5.1vw),94px)] pt-[clamp(77px,calc(79px_-_.5vw),78px)] min-[800px]:pb-[clamp(94px,calc(44px_+_6.25vw),120px)] min-[800px]:pt-[clamp(77px,calc(46.5px_+_3.875vw),93px)] min-[1220px]:pb-[120px] min-[1220px]:pt-[93px]"
       aria-labelledby="facts-title"
     >
-      <DecorativeRibbon position="top" backgroundClassName="bg-brand" className="z-[100]" />
       <DecorativeRibbon position="bottom" backgroundClassName="bg-brand" className="z-[100]" />
 
       <div className="absolute inset-0 z-[1] overflow-hidden bg-brand" aria-hidden="true">
