@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 761.2 761">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1e5983;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #3bb54a;
+      }
+
+      .cls-3 {
+        fill: #d43334;
+      }
+
+      .cls-4 {
+        fill: #fcce0d;
+      }
+
+      .cls-5 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <rect class="cls-3" x="111.7" y="111.4" width="538.1" height="538.1" transform="translate(380.5 -157.8) rotate(45)"/>
+  <rect class="cls-4" x="436.5" y="245.9" width="268.9" height="268.9" transform="translate(436.2 -292.3) rotate(45)"/>
+  <rect class="cls-4" x="55.7" y="246" width="268.9" height="268.9" transform="translate(324.7 -23) rotate(45)"/>
+  <rect class="cls-2" x="190.5" y="190.2" width="380.5" height="380.5"/>
+  <polygon class="cls-5" points="504.2 396.3 380.7 380.8 396.1 504.4 504.2 396.3"/>
+  <polygon class="cls-1" points="460.4 411.3 411.2 460.5 404.2 404.3 460.4 411.3"/>
+  <polygon class="cls-5" points="365.3 257.4 380.8 380.8 257.2 365.4 365.3 257.4"/>
+  <polygon class="cls-1" points="350.3 301.2 301.1 350.4 357.3 357.4 350.3 301.2"/>
+</svg>

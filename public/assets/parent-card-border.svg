@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142.7 63.4" role="img" aria-labelledby="title">
+  <title id="title">Cyan and Egyptian flag geometric border</title>
+  <path fill="#2D8988" d="M0 0h71.35L0 31.7zM0 63.4h71.35L0 31.7z"/>
+  <path fill="#5AACAB" d="M142.7 0H71.35l71.35 31.7zM142.7 63.4H71.35l71.35-31.7z"/>
+  <path fill="#CE1126" d="m71.35 0 39.2 31.7-39.2 31.7-39.2-31.7z"/>
+  <path fill="#111" d="m71.35 12.5 23.7 19.2-23.7 19.2-23.7-19.2z"/>
+  <path fill="#fff" d="m71.35 21.2 13 10.5-13 10.5-13-10.5z"/>
+</svg>

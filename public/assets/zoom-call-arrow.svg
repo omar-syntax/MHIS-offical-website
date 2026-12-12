@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33.7 67.4" role="img" aria-labelledby="title desc">
+  <title id="title">MHIS Zoom call arrow</title>
+  <desc id="desc">A geometric arrow in MHIS teal and soft teal with dark ink detail.</desc>
+  <path fill="#253B3B" d="M0 0v18h0v31.1h0v18.3l33.7-33.7L0 0Zm2 20 13.7 13.7L2 47.1V20Zm0 30.2 16.5-16.5L2 17.1V4.8l28.8 28.9L2 62.6V50.2Z"/>
+  <path fill="#2D8988" d="m18.5 33.7-16.5 16.5v12.4l28.9-28.9L2 4.8v12.3l16.5 16.6Z"/>
+  <path fill="#5AACAB" d="M15.7 33.7 2 20v27.4l13.7-13.7Z"/>
+</svg>

@@ -8,4 +8,4 @@ out/
 npm-debug.log*
 
 .vercel
-.env*
+tsconfig.tsbuildinfo

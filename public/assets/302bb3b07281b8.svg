@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 91.5 91.5">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fcce11;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #3db54a;
+      }
+
+      .cls-3 {
+        fill: #d43434;
+      }
+    </style>
+  </defs>
+  <rect class="cls-3" x="13.4" y="13.4" width="64.7" height="64.7" transform="translate(-19 45.8) rotate(-45)"/>
+  <polygon class="cls-2" points="22.9 22.9 22.9 22.9 0 45.8 22.9 68.6 22.9 22.9 22.9 22.9"/>
+  <polygon class="cls-2" points="68.6 68.6 68.6 68.6 91.5 45.8 68.6 22.9 68.6 68.6 68.6 68.6"/>
+  <polygon class="cls-1" points="22.9 68.6 22.9 68.6 45.8 91.5 68.6 68.6 22.9 68.6 22.9 68.6"/>
+  <polygon class="cls-1" points="22.9 22.9 68.6 22.9 68.6 22.9 45.8 0 22.9 22.9 22.9 22.9"/>
+  <rect class="cls-3" x="23" y="23" width="45.4" height="45.4" transform="translate(-19 45.8) rotate(-45)"/>
+</svg>

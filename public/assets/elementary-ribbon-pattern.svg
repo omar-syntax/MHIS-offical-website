@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71 29" role="img" aria-labelledby="title">
+  <title id="title">MHIS and Egyptian color ribbon pattern</title>
+  <path fill="#2d8988" d="M44.5 0H71v10.8L44.5 0Z"/>
+  <path fill="#5aacab" d="M0 18.2V29h26.4L0 18.2Z"/>
+  <path fill="#c09300" d="m21.1 5.9 14.4-5.9 14.4 5.9-14.4 5.9-14.4-5.9Z"/>
+  <path fill="#ce1126" d="m49.9 23.1-14.4 5.9-14.4-5.9 14.4-5.9 14.4 5.9Z"/>
+  <path fill="#253b3b" d="M44.5 29H71V18.2L44.5 29Z"/>
+  <path fill="#2d8988" d="M0 0v10.8L26.5 0H0Z"/>
+  <path fill="#c09300" d="m53.3 7.3 17.7 7.2-17.7 7.2-17.7-7.2 17.7-7.2Z"/>
+  <path fill="#ce1126" d="m.3 14.4 17.4-7.1 17.8 7.3-17.8 7.3L.3 14.6a.2.2 0 0 1 0-.2Z"/>
+</svg>
