@@ -24,7 +24,7 @@ export function FullBleedImageBanner({ image, alt, ariaLabel, eyebrow, title, sh
           </div>
         </div>
       ) : null}
-      {showRibbon ? <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/elementary-ribbon-pattern.svg')] bg-repeat-x [background-size:auto_12px]" /> : null}
+      {showRibbon ? <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-size:auto_12px]" /> : null}
     </section>
   );
 }

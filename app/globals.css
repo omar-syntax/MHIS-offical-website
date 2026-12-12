@@ -2264,7 +2264,7 @@ h6 {
   right: -1px;
   bottom: -1px;
   left: -1px;
-  background: url("/assets/elementary-ribbon-pattern.svg") center / auto 14px repeat-x;
+  background: url("/assets/ribbon-pattern.svg") center / auto 14px repeat-x;
 }
 
 .featured-accordion__navigation button {
@@ -2869,7 +2869,7 @@ h6 {
   padding-left: 40px;
   border-radius: 0;
   border-bottom: 7px solid transparent;
-  border-image: url("/assets/elementary-ribbon-pattern.svg") 9% round;
+  border-image: url("/assets/ribbon-pattern.svg") 9% round;
   color: var(--color-ink);
   background: var(--color-brand-wash);
 }
@@ -3816,9 +3816,9 @@ h6 {
   height: 14px;
   position: absolute;
   inset: 0;
-  background: url("/assets/elementary-ribbon-pattern.svg") center / auto 14px repeat-x;
-  -webkit-mask-image: url("/assets/elementary-ribbon-pattern.svg");
-  mask-image: url("/assets/elementary-ribbon-pattern.svg");
+  background: url("/assets/ribbon-pattern.svg") center / auto 14px repeat-x;
+  -webkit-mask-image: url("/assets/ribbon-pattern.svg");
+  mask-image: url("/assets/ribbon-pattern.svg");
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-repeat: repeat-x;

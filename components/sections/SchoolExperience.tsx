@@ -105,8 +105,8 @@ export function SchoolExperience({
     ? "relative z-[100] mx-auto mb-[58px] w-[90%] max-w-[1204px] px-0 text-center min-[1000px]:mb-[42px]"
     : "relative z-[100] mx-auto mb-[58px] w-[90%] max-w-[1204px] px-0 text-center max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none min-[1000px]:mb-[42px]";
   const containerClassName = plain
-    ? "relative z-[10] mx-auto flex w-[90%] max-w-[1204px] min-h-0 max-[999px]:mx-[10px] max-[999px]:block max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none max-[999px]:border-0 max-[999px]:bg-[#f2f0f0] max-[999px]:px-0 max-[999px]:pb-0 max-[999px]:pt-0 min-[1000px]:min-h-[695px]"
-    : "relative z-[10] mx-auto flex w-[90%] max-w-[1204px] min-h-0 max-[999px]:mx-[10px] max-[999px]:block max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none max-[999px]:border max-[999px]:border-[#e5e0e0] max-[999px]:bg-[#f2f0f0] max-[999px]:px-0 max-[999px]:pb-[41px] max-[999px]:pt-[21px] min-[1000px]:min-h-[695px]";
+    ? "relative z-[10] mx-auto flex w-[90%] max-w-[1204px] min-h-0 max-[999px]:mx-[10px] max-[999px]:block max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none max-[999px]:border-0 max-[999px]:bg-brand-wash max-[999px]:px-0 max-[999px]:pb-0 max-[999px]:pt-0 min-[1000px]:min-h-[695px]"
+    : "relative z-[10] mx-auto flex w-[90%] max-w-[1204px] min-h-0 max-[999px]:mx-[10px] max-[999px]:block max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none max-[999px]:border max-[999px]:border-[#e5e0e0] max-[999px]:bg-brand-wash max-[999px]:px-0 max-[999px]:pb-[41px] max-[999px]:pt-[21px] min-[1000px]:min-h-[695px]";
 
   return (
     <section id={id} className={sectionClassName} aria-labelledby={titleId}>
@@ -135,7 +135,7 @@ export function SchoolExperience({
 
       <div className={containerClassName}>
         <nav
-          className="relative hidden w-[46.7797%] min-h-[695px] flex-col border border-[#e5e0e0] bg-[#f2f0f0] px-[85px] pb-5 pl-[39px] pt-[50px] min-[1000px]:flex"
+          className="relative hidden w-[46.7797%] min-h-[695px] flex-col border border-[#e5e0e0] bg-brand-wash px-[85px] pb-5 pl-[39px] pt-[50px] min-[1000px]:flex"
           role="tablist"
           aria-label={ariaLabel}
         >

@@ -125,7 +125,7 @@ export function ServiceClubs() {
           <article key={club.title} className={`relative min-h-[19rem] overflow-hidden p-8 text-ink ${club.tone === "soft" ? "bg-brand-soft" : "bg-brand"}`}>
             <h3 className="relative z-10 m-0 mb-5 font-serif text-[clamp(1.75rem,3vw,2rem)] font-normal leading-tight">{club.title}</h3>
             <p className="relative z-10 m-0 font-ui text-[15px] leading-[1.6]">{club.description}</p>
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/elementary-ribbon-pattern.svg')] bg-repeat-x [background-position:center] [background-size:auto_12px]" />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-position:center] [background-size:auto_12px]" />
           </article>
         ))}
       </div>

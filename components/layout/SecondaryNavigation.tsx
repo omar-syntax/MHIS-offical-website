@@ -126,7 +126,7 @@ export function SecondaryNavigation({ items, label = "Section navigation" }: Sec
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/elementary-ribbon-pattern.svg')] bg-repeat-x [background-position:center_center] [background-size:auto_12px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-position:center_center] [background-size:auto_12px]"
       />
       <div className="relative mx-auto max-w-[1280px]">
         <nav aria-label={label}>

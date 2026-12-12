@@ -90,8 +90,8 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-brand-wash/55"
       />
-      <DecorativeRibbon position="top" backgroundClassName="bg-brand-wash" />
-      <DecorativeRibbon position="bottom" backgroundClassName="bg-brand-wash" />
+      <DecorativeRibbon position="top" backgroundClassName="bg-brand-wash" assetPath="/assets/elementary-ribbon-pattern.svg" />
+      <DecorativeRibbon position="bottom" backgroundClassName="bg-brand-wash" assetPath="/assets/elementary-ribbon-pattern.svg" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1200px]">
         <div className="flex flex-col gap-0 min-[800px]:grid min-[800px]:grid-cols-[minmax(325px,446px)_minmax(120px,1fr)_minmax(290px,480px)] min-[800px]:gap-10">
