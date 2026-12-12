@@ -41,11 +41,11 @@ export function ArrowButton({
 export function ArrowIcon({ direction = "next", className = "" }: ArrowIconProps) {
   return (
     <Image
-      src="/assets/right-arrow.svg"
+      src="/assets/zoom-call-arrow.svg"
       alt=""
       aria-hidden="true"
-      width={2400}
-      height={1792}
+      width={34}
+      height={68}
       className={`block object-contain ${direction === "previous" ? "rotate-180" : ""} ${className}`}
     />
   );
