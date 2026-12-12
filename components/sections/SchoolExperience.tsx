@@ -121,7 +121,7 @@ export function SchoolExperience({
 
       {!plain ? (
         <div
-          className="pointer-events-none absolute left-1/2 top-0 z-[1] hidden h-full w-[90%] max-w-[1204px] -translate-x-1/2 min-[1000px]:block"
+          className="pointer-events-none absolute left-1/2 top-0 z-[1] hidden h-full w-[90%] max-w-[1204px] -translate-x-1/2 overflow-hidden min-[1000px]:block"
           aria-hidden="true"
         >
           <div
