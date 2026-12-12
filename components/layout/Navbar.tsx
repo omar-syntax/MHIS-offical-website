@@ -171,9 +171,9 @@ export function Navbar() {
         }`}
       >
         {homepageTop ? <DecorativeRibbon assetPath="/assets/ribbon-pattern.svg" /> : null}
-        <div className="relative z-[1] flex min-h-[117px] items-center px-[53px] pb-0 pl-[26px] pt-[30px] transition-transform duration-[500ms] ease-out max-[899px]:min-h-[73px] max-[899px]:px-5 max-[899px]:pt-[10px]">
+        <div className={`relative z-[1] flex items-center px-[53px] pb-0 pl-[26px] transition-[min-height,padding,transform] duration-[900ms] ease-in-out max-[899px]:px-5 ${homepageTop ? "min-h-[117px] pt-[30px] max-[899px]:min-h-[73px] max-[899px]:pt-[10px]" : "min-h-[90px] pt-0 max-[899px]:min-h-[64px] max-[899px]:pt-0"}`}>
           <Link
-            className={`mr-auto block !text-on-brand transition-transform duration-[500ms] ease-out ${
+            className={`mr-auto block !text-on-brand transition-transform duration-[900ms] ease-in-out ${
               homepageTop ? "translate-y-5" : "translate-y-0"
             }`}
             href="/"
@@ -185,14 +185,14 @@ export function Navbar() {
               width={220}
               height={84}
               priority
-              className={`block h-auto w-auto max-w-[220px] object-contain transition-[max-height] duration-[500ms] ease-out ${
+              className={`block h-auto w-auto max-w-[220px] object-contain transition-[max-height] duration-[900ms] ease-in-out ${
                 homepageTop ? "max-h-[84px]" : "max-h-[62px]"
               } max-[899px]:max-h-[64px] max-[899px]:max-w-[160px]`}
             />
           </Link>
 
           <div
-            className={`mr-[35px] flex flex-col items-end transition-transform duration-[500ms] ease-out max-[899px]:hidden ${
+            className={`mr-[35px] flex flex-col items-end transition-transform duration-[900ms] ease-in-out max-[899px]:hidden ${
               homepageTop ? "translate-y-4" : "translate-y-0"
             }`}
           >
