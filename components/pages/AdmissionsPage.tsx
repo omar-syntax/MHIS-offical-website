@@ -9,19 +9,20 @@ import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const joinNavigation = siteNavigation.find((item) => item.href === "/join/");
 const secondaryItems = joinNavigation?.children ?? [];
 
 const admissionsSlides = [
   {
-    image: "/images/school-community-event.jpg",
-    video: "/videos/Admissions%20Day.mov",
+    image: mediaUrl("/images/school-community-event.jpg"),
+    video: mediaUrl("/videos/Admissions%20Day.mov"),
     alt: "Admissions Day at MHIS",
   },
-  { image: "/images/elementary-students-event.jpg", alt: "Students learning together at MHIS" },
-  { image: "/images/middle-school-students-group.jpg", alt: "Middle-school students at MHIS" },
-  { image: "/images/mhis-campus-exterior.jpg", alt: "The MHIS campus" },
+  { image: mediaUrl("/images/elementary-students-event.jpg"), alt: "Students learning together at MHIS" },
+  { image: mediaUrl("/images/middle-school-students-group.jpg"), alt: "Middle-school students at MHIS" },
+  { image: mediaUrl("/images/mhis-campus-exterior.jpg"), alt: "The MHIS campus" },
 ] as const;
 
 export function AdmissionsPage() {
@@ -52,7 +53,7 @@ export function AdmissionsPage() {
           cardLink="International Baccalaureate"
           description="MHIS offers the Diploma Program since 1982 and the Primary Years Program since 2017. MHIS is a candidate school for the Middle Years Program and the Career-related Program."
           href="/learn/ib/"
-          image="/images/pyp8-graduates-group-0957.jpg"
+          image={mediaUrl("/images/pyp8-graduates-group-0957.jpg")}
         />
         <ImageFeatureRow
           title="International Accreditation"
@@ -60,7 +61,7 @@ export function AdmissionsPage() {
           cardLink="Our School"
           description="MHIS is accredited as an educational institution by the Middle States Association of Colleges and Schools, the Council of International Schools and the International Baccalaureate Organization."
           href="/explore/our-school/"
-          image="/images/mhis-campus-exterior.jpg"
+          image={mediaUrl("/images/mhis-campus-exterior.jpg")}
           reverse
         />
         <ImageFeatureRow
@@ -69,7 +70,7 @@ export function AdmissionsPage() {
           cardLink="Parent Community"
           description="MHIS reflects the international community of Nasr City, Cairo, along with a strong local community presence. MHIS families represent over 80 nationalities, with the majority residing in Egypt due to their employment with international entities such as the United Nations, diplomatic missions and non-governmental organizations."
           href="/experience/parent-community/"
-          image="/images/students-community-heart-activity.jpg"
+          image={mediaUrl("/images/students-community-heart-activity.jpg")}
           patterned
         />
         <ImageFeatureRow
@@ -78,7 +79,7 @@ export function AdmissionsPage() {
           cardLink="Support Services"
           description="MHIS values the contributions of each student to the learning environment. To ensure that each student can learn at the highest levels, we continuously evaluate our capacity to support exceptional learners."
           href="/learn/student-support/"
-          image="/images/elementary-students-play-area.jpg"
+          image={mediaUrl("/images/elementary-students-play-area.jpg")}
           reverse
           patterned
         />
@@ -95,7 +96,7 @@ export function AdmissionsPage() {
         <section className="admissions-contact">
           <div className="admissions-team-card">
             <h2>Meet the Admissions Team</h2>
-            <Image src="/images/family-sports-bench.jpg" alt="MHIS Admissions Team" width={1000} height={650} sizes="(min-width: 800px) 66vw, 100vw" />
+            <Image src={mediaUrl("/images/family-sports-bench.jpg")} alt="MHIS Admissions Team" width={1000} height={650} sizes="(min-width: 800px) 66vw, 100vw" />
             <p>From left to right: Meheret Alemu, Berhanu Sissay, Jessica Fortin, Hailemariam Seyoum</p>
           </div>
           <div className="contact-details">

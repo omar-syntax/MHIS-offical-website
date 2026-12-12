@@ -4,27 +4,28 @@ import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { GovernanceAccordion, GovernanceOverview } from "@/components/sections/GovernancePageSections";
 import { LeadershipProfileGrid, type LeadershipProfile } from "@/components/sections/LeadershipPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const exploreNavigation = siteNavigation.find((item) => item.href === "/explore/");
 const secondaryItems = exploreNavigation?.children ?? [];
 
 const boardMembers: readonly LeadershipProfile[] = [
-  { name: "Éric Huberdeau", role: "Board Chair", image: "/images/photo.png", slug: "board-of-governors/post/erichuberdeau" },
-  { name: "Hanania Negede", role: "Board Vice Chair", image: "/images/Done-172.jpg", slug: "board-of-governors/post/hanania-negede" },
-  { name: "Rudy Muller", role: "Board Treasurer", image: "/images/Done-174.jpg", slug: "board-of-governors/post/rudy-muller" },
-  { name: "Nathan Woods", role: "Board Secretary", image: "/images/Done-188.jpg", slug: "board-of-governors/post/nathanwoods" },
-  { name: "Vinny Nagaraj", role: "Governance Chair", image: "/images/Done-180.jpg", slug: "board-of-governors/post/vinny-nagaraj" },
-  { name: "Katherine Abney", role: "US Embassy Representative", image: "/images/Done-194.jpg", slug: "board-of-governors/post/marjon-kamrani-1793698413965" },
-  { name: "Yohannes Tsehai", role: "Member", image: "/images/Done-192.jpg", slug: "board-of-governors/post/yohannestsehai" },
-  { name: "Dennia Gayle", role: "Member", image: "/images/Done-173.jpg", slug: "board-of-governors/post/dennia-gayle" },
-  { name: "Daniel Roos", role: "Member", image: "/images/Done-185.jpg", slug: "board-of-governors/post/daniel-roos" },
+  { name: "Éric Huberdeau", role: "Board Chair", image: mediaUrl("/images/students-sports-bench.png"), slug: "board-of-governors/post/erichuberdeau" },
+  { name: "Hanania Negede", role: "Board Vice Chair", image: mediaUrl("/images/school-community-event.jpg"), slug: "board-of-governors/post/hanania-negede" },
+  { name: "Rudy Muller", role: "Board Treasurer", image: mediaUrl("/images/middle-school-students-group.jpg"), slug: "board-of-governors/post/rudy-muller" },
+  { name: "Nathan Woods", role: "Board Secretary", image: mediaUrl("/images/early-years-group-activity.jpg"), slug: "board-of-governors/post/nathanwoods" },
+  { name: "Vinny Nagaraj", role: "Governance Chair", image: mediaUrl("/images/elementary-student-play-area.jpg"), slug: "board-of-governors/post/vinny-nagaraj" },
+  { name: "Katherine Abney", role: "US Embassy Representative", image: mediaUrl("/images/elementary-friends-event.jpg"), slug: "board-of-governors/post/marjon-kamrani-1793698413965" },
+  { name: "Yohannes Tsehai", role: "Member", image: mediaUrl("/images/elementary-friends-play-area.jpg"), slug: "board-of-governors/post/yohannestsehai" },
+  { name: "Dennia Gayle", role: "Member", image: mediaUrl("/images/student-ice-cream-event.jpg"), slug: "board-of-governors/post/dennia-gayle" },
+  { name: "Daniel Roos", role: "Member", image: mediaUrl("/images/elementary-students-play-area.jpg"), slug: "board-of-governors/post/daniel-roos" },
 ];
 
 export function GovernancePage() {
   return (
     <main id="main-content" className="governance-page bg-surface text-ink">
       <ImageHeroSlideshow
-        slides={[{ image: "/images/DSC01340.JPG", alt: "The MHIS campus" }]}
+        slides={[{ image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus" }]}
         ariaLabel="Governance"
         showControls={false}
         fullViewport={false}

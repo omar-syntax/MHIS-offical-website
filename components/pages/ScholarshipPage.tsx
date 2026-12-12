@@ -3,10 +3,11 @@ import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { ScholarshipCallout, ScholarshipDivider } from "@/components/sections/ScholarshipPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
-const scholarshipHeroSlides = [{ image: "/images/Done-214.jpg", alt: "MHIS scholarship students" }] as const;
+const scholarshipHeroSlides = [{ image: mediaUrl("/images/students-community-heart-activity.jpg"), alt: "MHIS scholarship students" }] as const;
 
 export function ScholarshipPage() {
   return (

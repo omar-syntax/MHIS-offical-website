@@ -5,6 +5,7 @@ import { DiamondButton } from "@/components/ui/DiamondButton";
 import { IntroDiamondOrnament } from "@/components/ui/IntroDiamondOrnament";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 function WorldMapDecoration({ visible }: { visible: boolean }) {
   const markerStyle = {
@@ -101,7 +102,7 @@ export function HomepageIntro() {
         >
           <div className="absolute inset-0 z-[2] bg-[radial-gradient(circle,transparent_0%,#eaf4f4_70%,#eaf4f4_100%)]" />
           <Image
-            src="/images/footer-image.jpg"
+            src={mediaUrl("/images/mhis-campus-exterior.jpg")}
             alt=""
             width={1068}
             height={800}

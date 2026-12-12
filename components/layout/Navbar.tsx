@@ -11,6 +11,7 @@ import { SearchForm } from "@/components/layout/SearchForm";
 import { headerActions, siteNavigation } from "@/lib/navigation";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { siteContent } from "@/lib/constants/site";
+import { mediaUrl } from "@/lib/media";
 
 const ctaClassNames: Record<string, string> = {
   Apply: "bg-flag-red",
@@ -179,7 +180,7 @@ export function Navbar() {
             aria-label={siteContent.name}
           >
             <Image
-              src="/images/logo.png"
+              src={mediaUrl("/images/mhis-logo.png")}
               alt={siteContent.name}
               width={220}
               height={84}

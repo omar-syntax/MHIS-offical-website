@@ -5,6 +5,7 @@ import { ImageButton } from "@/components/ui/ImageButton";
 import { FeaturedTitle } from "@/components/sections/FeaturedTitle";
 import { WideRibbonVideo } from "@/components/sections/WideRibbonVideo";
 import { PromotionCards } from "@/components/sections/PromotionCards";
+import { mediaUrl } from "@/lib/media";
 
 const learningItems: readonly FeaturedImageAccordionItem[] = [
   {
@@ -18,7 +19,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
         their local community, and their connection to the world, preparing them for success beyond the classroom.
       </p>
     ),
-    image: "/images/Done-180.jpg",
+    image: mediaUrl("/images/elementary-student-play-area.jpg"),
     href: "/learn/ib/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -34,7 +35,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
         explore and excel in areas that matter most to them.
       </p>
     ),
-    image: "/images/Done-184.jpg",
+    image: mediaUrl("/images/elementary-student-play-area-2.jpg"),
     video: "https://resources.finalsite.net/videos/t_video_mp4_720/v1676547726/icsaddiseduet/razrefrtskjpvpbdpbjx/HubLearninginES_MHIS.mp4",
     href: "/learn/elementary/",
     actionLabel: <>Discover<br />More</>,
@@ -55,7 +56,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
         plan projects around making an impact in our local and global communities.
       </p>
     ),
-    image: "/images/Done-191.jpg",
+    image: mediaUrl("/images/elementary-students-event.jpg"),
     href: "/learn/service-learning/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -70,7 +71,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
         instructional strategies, ensuring all students are on the path to success.
       </p>
     ),
-    image: "/images/Done-195.jpg",
+    image: mediaUrl("/images/elementary-student-play-area-3.jpg"),
     href: "/learn/student-support/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -87,7 +88,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
         Egyptian culture as part of our Week Without Walls program.
       </p>
     ),
-    image: "/images/Playful Peace Signs at Field Day.png",
+    image: mediaUrl("/images/field-day-student.png"),
     href: "/experience/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -95,7 +96,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
 ];
 
 const elementaryWelcomeVideo = {
-  poster: "/images/Done-188.jpg",
+  poster: mediaUrl("/images/early-years-group-activity.jpg"),
   source: "https://resources.finalsite.net/videos/t_video_mp4_720/v1755162358/icsaddiseduet/dc6agmhl2euoyszsk8jl/ColinPowell_Edits.mp4",
 } as const;
 
@@ -147,14 +148,14 @@ const elementaryNews: readonly NewsItem[] = [
     title: "Why Belonging Matters: Elementary School Edition",
     date: "Nov 18 2026",
     dateTime: "2026-11-18",
-    image: "/images/Done-191.jpg",
+    image: mediaUrl("/images/elementary-students-event.jpg"),
     href: "/connect/news-stories/",
   },
   {
     title: "Watch Here: Learning Outside the Classroom with our Early Years Learners!",
     date: "Nov 2 2026",
     dateTime: "2026-11-02",
-    image: "/images/Done-195.jpg",
+    image: mediaUrl("/images/elementary-student-play-area-3.jpg"),
     href: "https://www.instagram.com/p/DfHtsxhRqBz/",
     external: true,
   },
@@ -162,7 +163,7 @@ const elementaryNews: readonly NewsItem[] = [
     title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!",
     date: "Oct 9 2026",
     dateTime: "2026-10-09",
-    image: "/images/Done-214.jpg",
+    image: mediaUrl("/images/students-community-heart-activity.jpg"),
     href: "https://www.instagram.com/p/DeRILadx7YU/",
     external: true,
   },
@@ -195,9 +196,9 @@ export function ElementaryNews() {
 }
 
 const promotions = [
-  { title: "Join us: Admissions", href: "/join/admissions/", image: "/images/Done-188.jpg", variant: "yellow" as const },
-  { title: "Activities Program", href: "/experience/activities/", image: "/images/Playful Peace Signs at Field Day.png", variant: "green" as const },
-  { title: "The IB at MHIS", href: "/learn/ib/", image: "/images/Done-192.jpg", variant: "yellow" as const },
+  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), variant: "yellow" as const },
+  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), variant: "green" as const },
+  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), variant: "yellow" as const },
 ];
 
 export function ElementaryPromotions() {

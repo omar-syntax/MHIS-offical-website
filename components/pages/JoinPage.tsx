@@ -2,15 +2,16 @@ import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { ImageButton } from "@/components/ui/ImageButton";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const joinNavigation = siteNavigation.find((item) => item.href === "/join/");
 const secondaryItems = joinNavigation?.children ?? [];
 
 const joinSlides = [
-  { image: "/images/Done-172.jpg", alt: "The MHIS community together" },
-  { image: "/images/Done-174.jpg", alt: "Students enjoying life at MHIS" },
-  { image: "/images/Done-180.jpg", alt: "Students playing outdoors" },
-  { image: "/images/Done-194.jpg", alt: "Families and staff at an MHIS event" },
+  { image: mediaUrl("/images/school-community-event.jpg"), alt: "The MHIS community together" },
+  { image: mediaUrl("/images/middle-school-students-group.jpg"), alt: "Students enjoying life at MHIS" },
+  { image: mediaUrl("/images/elementary-student-play-area.jpg"), alt: "Students playing outdoors" },
+  { image: mediaUrl("/images/elementary-friends-event.jpg"), alt: "Families and staff at an MHIS event" },
 ] as const;
 
 export function JoinPage() {
@@ -31,14 +32,14 @@ export function JoinPage() {
           <ImageButton
             title="Admissions"
             href="/join/admissions/"
-            image="/images/Done-188.jpg"
+            image={mediaUrl("/images/early-years-group-activity.jpg")}
             variant="explore"
             className="image-button--green"
           />
           <ImageButton
             title="Careers"
             href="/join/careers/"
-            image="/images/Done-192.jpg"
+            image={mediaUrl("/images/elementary-friends-play-area.jpg")}
             variant="explore"
             className="image-button--green"
           />

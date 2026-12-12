@@ -17,10 +17,11 @@ import {
   UniversityRepresentative,
 } from "@/components/sections/HighSchoolPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
-const highSchoolHeroSlides = [{ image: "/images/Done-194.jpg", alt: "" }] as const;
+const highSchoolHeroSlides = [{ image: mediaUrl("/images/elementary-friends-event.jpg"), alt: "" }] as const;
 
 export function HighSchoolPage() {
   return (

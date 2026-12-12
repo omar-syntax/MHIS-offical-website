@@ -10,35 +10,36 @@ import { TextIntroSection } from "@/components/sections/TextIntroSection";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const joinNavigation = siteNavigation.find((item) => item.href === "/join/");
 const secondaryItems = joinNavigation?.children ?? [];
 
 const careersSlides = [
-  { image: "/images/school-community-event.jpg", video: "/videos/mhis-video.mp4", alt: "The MHIS community at school" },
-  { image: "/images/students-collaborative-learning.jpg", alt: "Students learning together at MHIS" },
-  { image: "/images/middle-school-students-group.jpg", alt: "Students building community at MHIS" },
-  { image: "/images/mhis-campus-exterior.jpg", alt: "The MHIS campus" },
+  { image: mediaUrl("/images/school-community-event.jpg"), video: mediaUrl("/videos/mhis-video.mp4"), alt: "The MHIS community at school" },
+  { image: mediaUrl("/images/students-collaborative-learning.jpg"), alt: "Students learning together at MHIS" },
+  { image: mediaUrl("/images/middle-school-students-group.jpg"), alt: "Students building community at MHIS" },
+  { image: mediaUrl("/images/mhis-campus-exterior.jpg"), alt: "The MHIS campus" },
 ] as const;
 
 const benefitItems: readonly DiamondCardCarouselItem[] = [
-  { title: "$2200", description: "Annual professional learning allowance", tone: "bg-brand-soft", icon: "money", image: "/images/early-years-group-activity.jpg", href: "/" },
+  { title: "$2200", description: "Annual professional learning allowance", tone: "bg-brand-soft", icon: "money", image: mediaUrl("/images/early-years-group-activity.jpg"), href: "/" },
   { title: "Housing Provided", description: "Free housing for foreign hire employees", tone: "bg-brand", icon: "city" },
-  { title: "International Health Insurance", description: "coverage for employees & dependents", tone: "bg-brand-soft", icon: "health", image: "/images/elementary-friends-play-area.jpg", href: "/" },
+  { title: "International Health Insurance", description: "coverage for employees & dependents", tone: "bg-brand-soft", icon: "health", image: mediaUrl("/images/elementary-friends-play-area.jpg"), href: "/" },
   { title: "High Savings Potential", description: "Internationally competative salary and benefits package.", tone: "bg-brand-soft", icon: "savings" },
-  { title: "Free Tuition", description: "for dependents", tone: "bg-brand", icon: "school", image: "/images/student-ice-cream-event.jpg" },
+  { title: "Free Tuition", description: "for dependents", tone: "bg-brand", icon: "school", image: mediaUrl("/images/student-ice-cream-event.jpg") },
   { title: "Annual Flight Allowance", description: "to home-of-record for employee and dependents", tone: "bg-brand", icon: "flight" },
 ];
 
 const facultyItems: readonly CascadingMediaItem[] = [
-  { id: "mcevoy-edwards", image: "/images/grade-eight-graduate-female.jpg", label: "McEvoy & Edwards", description: "Faculty Voice" },
-  { id: "williams-family", image: "/images/grade-eight-graduate-male.jpg", label: "Williams Family", description: "Faculty Voice" },
-  { id: "sloane", image: "/images/students-collaborative-learning.jpg", label: "Sloane", description: "Faculty Voice" },
-  { id: "charlotte", image: "/images/elementary-friends-event.jpg", label: "Charlotte", description: "Faculty Voice" },
-  { id: "rob-chantelle", image: "/images/family-sports-bench.jpg", label: "Rob & Chantelle", description: "Faculty Voice" },
-  { id: "alessandra-simon", image: "/images/student-school-event-smile.jpg", label: "Alessandra & Simon", description: "Faculty Voice" },
-  { id: "alexandra", image: "/images/middle-school-students-group.jpg", label: "Alexandra", description: "Faculty Voice" },
-  { id: "minerve", image: "/images/pyp8-graduate-0519.jpg", label: "Minerve", description: "Faculty Voice" },
+  { id: "mcevoy-edwards", image: mediaUrl("/images/grade-eight-graduate-female.jpg"), label: "McEvoy & Edwards", description: "Faculty Voice" },
+  { id: "williams-family", image: mediaUrl("/images/grade-eight-graduate-male.jpg"), label: "Williams Family", description: "Faculty Voice" },
+  { id: "sloane", image: mediaUrl("/images/students-collaborative-learning.jpg"), label: "Sloane", description: "Faculty Voice" },
+  { id: "charlotte", image: mediaUrl("/images/elementary-friends-event.jpg"), label: "Charlotte", description: "Faculty Voice" },
+  { id: "rob-chantelle", image: mediaUrl("/images/family-sports-bench.jpg"), label: "Rob & Chantelle", description: "Faculty Voice" },
+  { id: "alessandra-simon", image: mediaUrl("/images/student-school-event-smile.jpg"), label: "Alessandra & Simon", description: "Faculty Voice" },
+  { id: "alexandra", image: mediaUrl("/images/middle-school-students-group.jpg"), label: "Alexandra", description: "Faculty Voice" },
+  { id: "minerve", image: mediaUrl("/images/pyp8-graduate-0519.jpg"), label: "Minerve", description: "Faculty Voice" },
 ];
 
 const recruitmentItems: readonly AccordionSectionItem[] = [
@@ -149,7 +150,7 @@ export function CareersPage() {
 
         <div className="my-12 text-center"><ArrowLink href="/explore/safeguarding/">Our Commitment to Safeguarding</ArrowLink></div>
 
-        <FullBleedImageBanner image="/images/mhis-campus-exterior.jpg" alt="MHIS students and community" ariaLabel="Create your future" eyebrow="Join MHIS" title={<>Create<br /><span className="text-brand-soft">Your Future</span></>} showOverlay showRibbon className="mt-12" />
+        <FullBleedImageBanner image={mediaUrl("/images/mhis-campus-exterior.jpg")} alt="MHIS students and community" ariaLabel="Create your future" eyebrow="Join MHIS" title={<>Create<br /><span className="text-brand-soft">Your Future</span></>} showOverlay showRibbon className="mt-12" />
 
         <DiamondCardCarousel items={benefitItems} />
 
@@ -167,7 +168,7 @@ export function CareersPage() {
 
 
         <RelatedLinksGrid items={relatedLinks} ariaLabel="More careers links" className="mt-12 pb-4" />
-        <FullBleedImageBanner image="/images/pyp8-graduates-group-0986.jpg" alt="MHIS students in the school community" ariaLabel="MHIS community" className="mt-16" />
+        <FullBleedImageBanner image={mediaUrl("/images/pyp8-graduates-group-0986.jpg")} alt="MHIS students in the school community" ariaLabel="MHIS community" className="mt-16" />
       </div>
     </main>
   );

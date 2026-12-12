@@ -4,6 +4,7 @@ import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 export type HistoryPageContent = {
   readonly heroSlides: readonly ImageHeroSlide[];
@@ -22,9 +23,9 @@ export type HistoryPageContent = {
 
 const defaultContent: HistoryPageContent = {
   heroSlides: [
-    { image: "/images/DSC01444.JPG", alt: "The MHIS campus" },
-    { image: "/images/Done-192.jpg", alt: "A historical MHIS school photograph" },
-    { image: "/images/DSC01340.JPG", alt: "The MHIS campus garden" },
+    { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "The MHIS campus" },
+    { image: mediaUrl("/images/elementary-friends-play-area.jpg"), alt: "A historical MHIS school photograph" },
+    { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus garden" },
   ],
   heading: "Our History",
   paragraphs: [
@@ -35,11 +36,11 @@ const defaultContent: HistoryPageContent = {
     "Our vision ensures that we continue to partner with, learn from, and contribute to Egypt, Africa, and our world.",
   ],
   historicalPhoto: {
-    image: "/images/Done-192.jpg",
+    image: mediaUrl("/images/elementary-friends-play-area.jpg"),
     alt: "",
   },
   anniversaryLogo: {
-    image: "/images/logo.png",
+    image: mediaUrl("/images/mhis-logo.png"),
     alt: "",
     width: 335,
   },

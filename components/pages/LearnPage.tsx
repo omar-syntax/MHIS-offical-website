@@ -8,52 +8,53 @@ import { TextIntroSection } from "@/components/sections/TextIntroSection";
 import { TwoColumnContentSection } from "@/components/sections/TwoColumnContentSection";
 import { PartnerLogoStrip, type LogoStripItem } from "@/components/ui/PartnerLogoStrip";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
 
 const learnSlides = [
-  { image: "/images/Done-172.jpg", alt: "Students learning together at MHIS" },
-  { image: "/images/Done-174.jpg", alt: "Students participating in school life" },
-  { image: "/images/Done-180.jpg", alt: "Elementary students learning through play" },
-  { image: "/images/Done-194.jpg", alt: "Students exploring a school activity" },
+  { image: mediaUrl("/images/school-community-event.jpg"), alt: "Students learning together at MHIS" },
+  { image: mediaUrl("/images/middle-school-students-group.jpg"), alt: "Students participating in school life" },
+  { image: mediaUrl("/images/elementary-student-play-area.jpg"), alt: "Elementary students learning through play" },
+  { image: mediaUrl("/images/elementary-friends-event.jpg"), alt: "Students exploring a school activity" },
 ] as const;
 
 const schoolPathways = [
-  { title: "Elementary School", href: "/learn/elementary/", image: "/images/elementary-students-event.jpg", alt: "Elementary students learning together" },
-  { title: "Middle School", href: "/learn/middle-school/", image: "/images/middle-school-students-group.jpg", alt: "Middle school students learning together" },
-  { title: "High School", href: "/learn/high-school/", image: "/images/pyp8-graduates-group-0986.jpg", alt: "High school graduates celebrating together" },
+  { title: "Elementary School", href: "/learn/elementary/", image: mediaUrl("/images/elementary-students-event.jpg"), alt: "Elementary students learning together" },
+  { title: "Middle School", href: "/learn/middle-school/", image: mediaUrl("/images/middle-school-students-group.jpg"), alt: "Middle school students learning together" },
+  { title: "High School", href: "/learn/high-school/", image: mediaUrl("/images/pyp8-graduates-group-0986.jpg"), alt: "High school graduates celebrating together" },
 ] as const;
 
 const parentPartnerships = [
-  { title: "Parent Education Sessions", image: "/images/Done-185.jpg", description: "Learn about the curriculum, teaching methods, and how to support your child's learning at home." },
-  { title: "Student & Parent Ambassadors", image: "/images/Done-179.jpg", description: "Our parent and student ambassadors help welcome new families and support special events." },
-  { title: "Workshops and Events", image: "/images/Done-214.jpg", description: "Participate in a variety of workshops hosted by the school, our Parent-Teacher Organization (PTO), or in collaboration, covering topics such as wellness, arts and crafts, fitness, cooking, and more." },
-  { title: "Conferences", image: "/images/Done-184.jpg", description: "Parent-Student-Teacher Conferences allow collaboration with teachers and your child to set goals and celebrate learning." },
+  { title: "Parent Education Sessions", image: mediaUrl("/images/elementary-students-play-area.jpg"), description: "Learn about the curriculum, teaching methods, and how to support your child's learning at home." },
+  { title: "Student & Parent Ambassadors", image: mediaUrl("/images/elementary-student-inflatable-play.jpg"), description: "Our parent and student ambassadors help welcome new families and support special events." },
+  { title: "Workshops and Events", image: mediaUrl("/images/students-community-heart-activity.jpg"), description: "Participate in a variety of workshops hosted by the school, our Parent-Teacher Organization (PTO), or in collaboration, covering topics such as wellness, arts and crafts, fitness, cooking, and more." },
+  { title: "Conferences", image: mediaUrl("/images/elementary-student-play-area-2.jpg"), description: "Parent-Student-Teacher Conferences allow collaboration with teachers and your child to set goals and celebrate learning." },
 ] as const;
 
 const parentEngagements: readonly ArticleCardCarouselItem[] = [
-  { title: "Celebrating Multilingualism at MHIS", date: "2025-09-16", image: "/images/Done-172.jpg", href: "/connect/news-stories/" },
-  { title: "MHIS Counselors on Navigating Transitions in Times of Uncertainty", date: "2025-05-13", image: "/images/Done-174.jpg", href: "/connect/news-stories/" },
-  { title: "Egyptian Studies Trip Brings Classroom Learning to Life", date: "2025-04-01", image: "/images/Done-180.jpg", href: "/connect/news-stories/" },
-  { title: "MHIS Deepens Commitment to Community Wellbeing", date: "2024-09-25", image: "/images/Done-194.jpg", href: "/connect/news-stories/" },
-  { title: "MHIS Counselors Offer Community Support during Transition Times", date: "2024-06-04", image: "/images/Done-184.jpg", href: "/connect/news-stories/" },
-  { title: "MHIS Parents Get Up-close Look at Innovations in Elementary Education", date: "2024-04-18", image: "/images/Done-191.jpg", href: "/connect/news-stories/" },
-  { title: "How MHIS Creates a Strong Relationship with Families", date: "2024-02-08", image: "/images/Done-195.jpg", href: "/connect/news-stories/" },
+  { title: "Celebrating Multilingualism at MHIS", date: "2025-09-16", image: mediaUrl("/images/school-community-event.jpg"), href: "/connect/news-stories/" },
+  { title: "MHIS Counselors on Navigating Transitions in Times of Uncertainty", date: "2025-05-13", image: mediaUrl("/images/middle-school-students-group.jpg"), href: "/connect/news-stories/" },
+  { title: "Egyptian Studies Trip Brings Classroom Learning to Life", date: "2025-04-01", image: mediaUrl("/images/elementary-student-play-area.jpg"), href: "/connect/news-stories/" },
+  { title: "MHIS Deepens Commitment to Community Wellbeing", date: "2024-09-25", image: mediaUrl("/images/elementary-friends-event.jpg"), href: "/connect/news-stories/" },
+  { title: "MHIS Counselors Offer Community Support during Transition Times", date: "2024-06-04", image: mediaUrl("/images/elementary-student-play-area-2.jpg"), href: "/connect/news-stories/" },
+  { title: "MHIS Parents Get Up-close Look at Innovations in Elementary Education", date: "2024-04-18", image: mediaUrl("/images/elementary-students-event.jpg"), href: "/connect/news-stories/" },
+  { title: "How MHIS Creates a Strong Relationship with Families", date: "2024-02-08", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), href: "/connect/news-stories/" },
 ];
 
 const professionalLearning = [
-  { title: "IB Cluster Conference", image: "/images/Done-191.jpg", description: "An annual conference providing training and collaboration opportunities for educators within the IB community." },
-  { title: "ASIA PLI on School Advancement", image: "/images/Done-195.jpg", description: "A conference bringing together educational leaders to explore best practices and innovations in school development." },
-  { title: "Expert Visitors", image: "/images/Playful Peace Signs at Field Day.png", description: "Expert visitors provide valuable insights and professional learning for MHIS staff." },
+  { title: "IB Cluster Conference", image: mediaUrl("/images/elementary-students-event.jpg"), description: "An annual conference providing training and collaboration opportunities for educators within the IB community." },
+  { title: "ASIA PLI on School Advancement", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), description: "A conference bringing together educational leaders to explore best practices and innovations in school development." },
+  { title: "Expert Visitors", image: mediaUrl("/images/field-day-student.png"), description: "Expert visitors provide valuable insights and professional learning for MHIS staff." },
 ] as const;
 
 const accreditationPartners: readonly LogoStripItem[] = [
-  { alt: "International Baccalaureate", href: "https://www.ibo.org/about-the-ib", src: "/images/ib-world-school-logo-2-colour.png", width: 220, height: 90 },
-  { alt: "Council of International Schools", href: "https://www.cois.org/", src: "/images/accreditations/cis.png", width: 120, height: 90 },
-  { alt: "Middle States Association", href: "https://msa-cess.org/", src: "/images/accreditations/msa.png", width: 120, height: 90 },
-  { alt: "Association of International Schools in Africa", href: "https://www.aisa.or.ke/", src: "/images/accreditations/aisa.png", width: 120, height: 90 },
-  { alt: "SENIA International", href: "https://www.senia-international.org/", src: "/images/accreditations/senia.png", width: 120, height: 90 },
+  { alt: "International Baccalaureate", href: "https://www.ibo.org/about-the-ib", src: mediaUrl("/images/ib-world-school-logo.png"), width: 220, height: 90 },
+  { alt: "Council of International Schools", href: "https://www.cois.org/", src: mediaUrl("/images/accreditations/cis.png"), width: 120, height: 90 },
+  { alt: "Middle States Association", href: "https://msa-cess.org/", src: mediaUrl("/images/accreditations/msa.png"), width: 120, height: 90 },
+  { alt: "Association of International Schools in Africa", href: "https://www.aisa.or.ke/", src: mediaUrl("/images/accreditations/aisa.png"), width: 120, height: 90 },
+  { alt: "SENIA International", href: "https://www.senia-international.org/", src: mediaUrl("/images/accreditations/senia.png"), width: 120, height: 90 },
 ];
 
 export function LearnPage() {

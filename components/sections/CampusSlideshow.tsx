@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ArrowButton } from "@/components/ui/ArrowIcon";
 import { DiamondButton } from "@/components/ui/DiamondButton";
+import { mediaUrl } from "@/lib/media";
 
 type CampusSlide = {
   readonly title: string;
@@ -19,7 +20,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "The Manaret Heliopolis International School",
     description:
       "The MHIS campus is a unique, modern, and state-of-the-art 50,000 square meter space in Egypt, purpose-built for learning and community wellness, featuring cutting-edge facilities that inspire academic excellence, creativity, and holistic development.",
-    image: "/images/footer-image.jpg",
+    image: mediaUrl("/images/mhis-campus-exterior.jpg"),
     alt: "The Manaret Heliopolis International School campus",
     accentClassName: "bg-brand",
   },
@@ -27,7 +28,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "Elementary School Hubs",
     description:
       "Our Elementary School hub classrooms feature innovative, purpose-built designs aimed at increasing collaboration, personalization, and flexibility.",
-    image: "/images/DSC01156.JPG",
+    image: mediaUrl("/images/elementary-ball-pit-play.jpg"),
     alt: "Elementary School Hubs",
     accentClassName: "bg-brand",
   },
@@ -35,7 +36,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "High School Art Room",
     description:
       "High School Art Room: Color. Energy. Legacy. Our high school art classroom is a learning space where students go to excel academically and express themselves creatively.",
-    image: "/images/DSC01142.JPG",
+    image: mediaUrl("/images/elementary-block-building.jpg"),
     alt: "High School Art Room",
     accentClassName: "bg-brand-soft",
   },
@@ -43,7 +44,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "Middle School Hubs",
     description:
       "Our Middle School classrooms are designed with a large space to foster collaboration, surrounded by smaller classrooms for workshops, discussions, and independent study.",
-    image: "/images/DSC01093.JPG",
+    image: mediaUrl("/images/family-sports-bench.jpg"),
     alt: "Middle School Hubs",
     accentClassName: "bg-brand-wash",
   },
@@ -51,7 +52,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "MHIS Fields",
     description:
       "MHIS has two natural grass fields. One is a FIFA-certified pitch, used for curricular learning, as well as soccer, rugby, track and field, and community celebrations. The Lower Field is a favorite place to play, learn, and compete.",
-    image: "/images/DSC01444.JPG",
+    image: mediaUrl("/images/student-school-event-smile.jpg"),
     alt: "MHIS Fields",
     accentClassName: "bg-brand",
   },
@@ -59,7 +60,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "Office of Learning Garden",
     description:
       "At the heart of our campus is a green space teeming with stunning green plant life, flowers, and several bird species. The garden is home to our Office of Learning, as well as spaces for our community to gather for learning and time together.",
-    image: "/images/DSC01340.JPG",
+    image: mediaUrl("/images/student-school-event-green-shirt.jpg"),
     alt: "Office of Learning Garden",
     accentClassName: "bg-brand",
   },
@@ -67,7 +68,7 @@ const campusSlides: readonly CampusSlide[] = [
     title: "Aquatics Center",
     description:
       "Our new 25-meter pool is the most exciting new addition to our campus. Students of all ages have the chance to learn in classes, engage in extracurricular lessons, and compete!",
-    image: "/images/DSC01250.JPG",
+    image: mediaUrl("/images/students-collaborative-learning.jpg"),
     alt: "Aquatics Center",
     accentClassName: "bg-brand-wash",
   },

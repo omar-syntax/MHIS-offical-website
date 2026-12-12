@@ -17,6 +17,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://cdn.rabta-eg.app" />
+        <link rel="dns-prefetch" href="https://cdn.rabta-eg.app" />
+      </head>
       <body>
         <SiteFrame>{children}</SiteFrame>
       </body>

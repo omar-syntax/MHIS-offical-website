@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
-const posterSrc = "/images/photo.png";
-const videoSrc = "/videos/mhis-video.mp4";
+const posterSrc = mediaUrl("/images/students-sports-bench.png");
+const videoSrc = mediaUrl("/videos/mhis-video.mp4");
 
 type IdleWindow = Window & {
   requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;

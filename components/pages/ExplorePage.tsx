@@ -7,6 +7,7 @@ import { BreadcrumbNavigation, type BreadcrumbItem } from "@/components/layout/B
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { ContentDivider, ContentQuote, StandardParagraph } from "@/components/sections/ContentBlocks";
 import { siteNavigation, type NavigationItem } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 export type ExploreSlide = {
   readonly image: string;
@@ -41,12 +42,12 @@ export type ExplorePageContent = {
 
 export const defaultExplorePageContent: ExplorePageContent = {
   slides: [
-    { image: "/images/DSC01156.JPG", alt: "Students learning together" },
-    { image: "/images/DSC01128.JPG", alt: "Students exploring a creative activity" },
-    { image: "/images/DSC01093.JPG", alt: "Students creating art" },
-    { image: "/images/DSC01444.JPG", alt: "Students enjoying the school grounds" },
-    { image: "/images/DSC01340.JPG", alt: "The MHIS campus garden" },
-    { image: "/images/DSC01250.JPG", alt: "MHIS campus facilities" },
+    { image: mediaUrl("/images/elementary-ball-pit-play.jpg"), alt: "Students learning together" },
+    { image: mediaUrl("/images/elementary-building-blocks.jpg"), alt: "Students exploring a creative activity" },
+    { image: mediaUrl("/images/family-sports-bench.jpg"), alt: "Students creating art" },
+    { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "Students enjoying the school grounds" },
+    { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus garden" },
+    { image: mediaUrl("/images/students-collaborative-learning.jpg"), alt: "MHIS campus facilities" },
   ],
   secondaryItems: siteNavigation.find((item) => item.href === "/explore/")?.children ?? [],
   breadcrumbItems: [{ label: "Explore" }],
@@ -61,7 +62,7 @@ export const defaultExplorePageContent: ExplorePageContent = {
       title: "Students",
       description: "From 47 Countries",
       icon: "backpack",
-      image: "/images/Done-188.jpg",
+      image: mediaUrl("/images/early-years-group-activity.jpg"),
       surface: "image",
       href: "/",
     },
@@ -75,7 +76,7 @@ export const defaultExplorePageContent: ExplorePageContent = {
       title: "Graduating Students",
       description: "With 43 IB Diploma Candidates",
       icon: "graduation",
-      image: "/images/Done-194.jpg",
+      image: mediaUrl("/images/elementary-friends-event.jpg"),
       surface: "image",
     },
     {

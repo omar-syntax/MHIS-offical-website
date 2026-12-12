@@ -7,6 +7,7 @@ import {
   StudentSupportTabs,
 } from "@/components/sections/StudentSupportPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
@@ -15,7 +16,7 @@ export function StudentSupportPage() {
   return (
     <main id="main-content" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
-        slides={[{ image: "/images/Done-184.jpg", alt: "Students learning together at MHIS" }]}
+        slides={[{ image: mediaUrl("/images/elementary-student-play-area-2.jpg"), alt: "Students learning together at MHIS" }]}
         ariaLabel="Student Support Services"
         showControls={false}
         showArrows={false}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useCms } from "@/lib/cms/store";
+import { mediaUrl } from "@/lib/media";
 import { cx, formatDate, formatTime, sanitizeHtml, sanitizeUrl } from "@/lib/cms/format";
 import type { CmsPage, PageSection } from "@/lib/cms/types";
 import { Icon } from "@/components/admin/Icon";
@@ -64,7 +65,7 @@ function PreviewSection({ section }: { section: PageSection; isFirst: boolean })
           <div className="pv-split__media">
             {section.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={section.image} alt="" loading="lazy" />
+              <img src={mediaUrl(section.image ?? "")} alt="" loading="lazy" />
             ) : (
               <div className="pv-placeholder">
                 <Icon name="image" size={22} />
@@ -145,7 +146,7 @@ function PreviewSection({ section }: { section: PageSection; isFirst: boolean })
               <figure key={item.id} className={cx("pv-gallery__item", index === 0 && "is-featured")}>
                 {item.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.image} alt={item.description ?? ""} loading="lazy" />
+                  <img src={mediaUrl(item.image ?? "")} alt={item.description ?? ""} loading="lazy" />
                 ) : (
                   <div className="pv-placeholder">
                     <Icon name="image" size={22} />
@@ -225,7 +226,7 @@ function PreviewSection({ section }: { section: PageSection; isFirst: boolean })
                 <div className="pv-staff__photo">
                   {member.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={member.photo} alt={member.name} loading="lazy" />
+                    <img src={mediaUrl(member.photo ?? "")} alt={member.name} loading="lazy" />
                   ) : (
                     <span>{member.name.charAt(0)}</span>
                   )}
@@ -252,7 +253,7 @@ function PreviewSection({ section }: { section: PageSection; isFirst: boolean })
               <article key={story.id} className="pv-news__card">
                 {story.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={story.cover} alt="" loading="lazy" />
+                  <img src={mediaUrl(story.cover ?? "")} alt="" loading="lazy" />
                 ) : null}
                 <span className="pv-kicker pv-kicker--dark">
                   {story.category} · {formatDate(story.date)}

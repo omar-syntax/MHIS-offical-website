@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 type MissionStatement = {
   readonly label: string;
@@ -36,9 +37,9 @@ export function MissionVisionStatements() {
 }
 
 const galleryImages = [
-  { src: "/images/Done-173.jpg", alt: "MHIS students learning together" },
-  { src: "/images/Done-185.jpg", alt: "MHIS students participating in school life" },
-  { src: "/images/Done-179.jpg", alt: "MHIS students sharing an activity" },
+  { src: mediaUrl("/images/student-ice-cream-event.jpg"), alt: "MHIS students learning together" },
+  { src: mediaUrl("/images/elementary-students-play-area.jpg"), alt: "MHIS students participating in school life" },
+  { src: mediaUrl("/images/elementary-student-inflatable-play.jpg"), alt: "MHIS students sharing an activity" },
 ] as const;
 
 export function MissionVisionGallery() {

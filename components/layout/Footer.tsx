@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { partnerLogos } from "@/lib/constants/partners";
 import { PartnerLogoStrip } from "@/components/ui/PartnerLogoStrip";
+import { mediaUrl } from "@/lib/media";
 type SocialIconName = "facebook" | "instagram" | "linkedin" | "portal";
 
 const utilityLinks = [
@@ -83,7 +84,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-brand-wash px-6 pb-[140px] pt-[clamp(46px,9.5vw,76px)] text-ink min-[800px]:px-10 min-[800px]:pb-[161px] min-[800px]:pt-[clamp(76px,7vw,90px)]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[url('/images/footer-image.jpg')] bg-cover bg-center bg-no-repeat opacity-40"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url(mediaUrl('/images/mhis-campus-exterior.jpg'))] bg-cover bg-center bg-no-repeat opacity-40"
       />
       <div
         aria-hidden="true"

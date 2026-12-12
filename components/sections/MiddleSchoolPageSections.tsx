@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { FeaturedImageAccordion, type FeaturedImageAccordionItem } from "@/components/sections/FeaturedImageAccordion";
 import { PromotionCards } from "@/components/sections/PromotionCards";
+import { mediaUrl } from "@/lib/media";
 
 export function MiddleSchoolIntroduction() {
   return (
@@ -21,7 +22,7 @@ export function MiddleSchoolIntroduction() {
           <p>Our Middle School is a vibrant learning community where students are encouraged to develop critical thinking, agency, and a global perspective. We are committed to helping students grow into principled global citizens through inquiry-based learning and community engagement.</p>
         </div>
         <div className="elementary-welcome-card__media">
-          <video controls muted playsInline preload="metadata" poster="/images/Done-192.jpg">
+          <video controls muted playsInline preload="metadata" poster={mediaUrl("/images/elementary-friends-play-area.jpg")}>
             <source src="https://resources.finalsite.net/videos/t_video_mp4_1080/v1730266951/icsaddiseduet/j6cxne9jilgzdhm025oq/KristineA_2ndTake_Final_WebOptimized_1.mp4" type="video/mp4" />
           </video>
         </div>
@@ -35,7 +36,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
     id: "myp",
     label: "Learning in the Middle Years Programme",
     description: <p>As an IB Middle Years Programme school, MHIS delivers a rigorous, skills-based curriculum that fosters interdisciplinary understanding. The MYP equips students to navigate complex real-world issues and prepares them for success in high school and beyond.</p>,
-    image: "/images/Done-180.jpg",
+    image: mediaUrl("/images/elementary-student-play-area.jpg"),
     href: "/learn/ib/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -44,7 +45,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
     id: "agency",
     label: "Personalized Learning and Student Agency",
     description: <p>Our approach empowers students to co-create their learning experience. Supported by diverse and experienced faculty, students shape their educational journey around their interests, strengths, challenges, and individual learning needs.</p>,
-    image: "/images/Done-184.jpg",
+    image: mediaUrl("/images/elementary-student-play-area-2.jpg"),
     href: "/learn/middle-school/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -53,7 +54,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
     id: "service",
     label: "Community Engagement and Service Learning",
     description: <p>Service learning and community engagement are central to our curriculum. Students participate in projects that encourage principled action and help them understand their role in local and global contexts, in line with our mission to “do our best with Africa and our world.”</p>,
-    image: "/images/Done-191.jpg",
+    image: mediaUrl("/images/elementary-students-event.jpg"),
     href: "/learn/service-learning/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -62,7 +63,7 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
     id: "sel",
     label: "Social-Emotional Learning",
     description: <p>Our Advisory Program supports students at a unique developmental stage. It emphasizes social-emotional learning, helps students transition from the Primary Years Programme, and aligns with ISCA and AISA standards.</p>,
-    image: "/images/Done-195.jpg",
+    image: mediaUrl("/images/elementary-student-play-area-3.jpg"),
     href: "/learn/student-support/",
     actionLabel: <>Discover<br />More</>,
     variant: "yellow",
@@ -77,7 +78,7 @@ export function MiddleSchoolPrincipalFeature() {
   return (
     <section className="elementary-principal-feature middle-principal-feature">
       <div className="elementary-principal-feature__image">
-        <Image src="/images/photo.png" alt="Nicole Schmidt, Middle School Principal" width={257} height={257} />
+        <Image src={mediaUrl("/images/students-sports-bench.png")} alt="Nicole Schmidt, Middle School Principal" width={257} height={257} />
       </div>
       <blockquote>
         <p>“At MHIS, we aim to nurture, challenge and empower our Middle School students. We want our Middle School to be a place of growth and joy, where learning is meaningful, relationships are strong and everyone is proud to be part of the journey.”</p>
@@ -89,10 +90,10 @@ export function MiddleSchoolPrincipalFeature() {
 
 type MiddleStat = { readonly value: string; readonly label: string; readonly detail: string; readonly image: string };
 const middleStats: readonly MiddleStat[] = [
-  { value: "220+", label: "Students", detail: "From Grade 6 to 8", image: "/images/Done-172.jpg" },
-  { value: "65", label: "After-School Activities", detail: "To Enhance the School Experience", image: "/images/Done-174.jpg" },
-  { value: "41", label: "Nationalities", detail: "Represented Among Students", image: "/images/Done-180.jpg" },
-  { value: "7", label: "Sports Teams", detail: "To Compete Against Other Schools", image: "/images/Done-194.jpg" },
+  { value: "220+", label: "Students", detail: "From Grade 6 to 8", image: mediaUrl("/images/school-community-event.jpg") },
+  { value: "65", label: "After-School Activities", detail: "To Enhance the School Experience", image: mediaUrl("/images/middle-school-students-group.jpg") },
+  { value: "41", label: "Nationalities", detail: "Represented Among Students", image: mediaUrl("/images/elementary-student-play-area.jpg") },
+  { value: "7", label: "Sports Teams", detail: "To Compete Against Other Schools", image: mediaUrl("/images/elementary-friends-event.jpg") },
 ];
 
 export function MiddleSchoolStatistics() {
@@ -114,11 +115,11 @@ export function MiddleSchoolStatistics() {
 
 type Testimonial = { readonly name: string; readonly image: string; readonly href: string };
 const middleTestimonials: readonly Testimonial[] = [
-  { name: "Liyou", image: "/images/Done-179.jpg", href: "#video-liyou" },
-  { name: "Rayyan", image: "/images/Done-191.jpg", href: "#video-rayyan" },
-  { name: "Francesca", image: "/images/Done-195.jpg", href: "#video-francesca" },
-  { name: "Robert", image: "/images/Done-214.jpg", href: "#video-robert" },
-  { name: "Rania", image: "/images/Done-184.jpg", href: "#video-rania" },
+  { name: "Liyou", image: mediaUrl("/images/elementary-student-inflatable-play.jpg"), href: "#video-liyou" },
+  { name: "Rayyan", image: mediaUrl("/images/elementary-students-event.jpg"), href: "#video-rayyan" },
+  { name: "Francesca", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), href: "#video-francesca" },
+  { name: "Robert", image: mediaUrl("/images/students-community-heart-activity.jpg"), href: "#video-robert" },
+  { name: "Rania", image: mediaUrl("/images/elementary-student-play-area-2.jpg"), href: "#video-rania" },
 ];
 
 export function MiddleSchoolTestimonials() {
@@ -149,9 +150,9 @@ export function MiddleSchoolTestimonials() {
 }
 
 const middleNews = [
-  { title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!", date: "Oct 9, 2026", image: "/images/Done-214.jpg", href: "https://www.instagram.com/" },
-  { title: "Celebrating Languages and Diversity at MHIS", date: "Sep 24, 2026", image: "/images/Done-191.jpg", href: "/connect/news-stories/" },
-  { title: "MHIS Teacher Launches Seventh Travel Book", date: "Aug 20, 2026", image: "/images/Done-195.jpg", href: "/connect/news-stories/" },
+  { title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!", date: "Oct 9, 2026", image: mediaUrl("/images/students-community-heart-activity.jpg"), href: "https://www.instagram.com/" },
+  { title: "Celebrating Languages and Diversity at MHIS", date: "Sep 24, 2026", image: mediaUrl("/images/elementary-students-event.jpg"), href: "/connect/news-stories/" },
+  { title: "MHIS Teacher Launches Seventh Travel Book", date: "Aug 20, 2026", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), href: "/connect/news-stories/" },
 ] as const;
 
 export function MiddleSchoolNews() {
@@ -173,9 +174,9 @@ export function MiddleSchoolNews() {
 }
 
 const middlePromotions = [
-  { title: "Join us: Admissions", href: "/join/admissions/", image: "/images/Done-188.jpg", variant: "yellow" as const },
-  { title: "Activities Program", href: "/experience/activities/", image: "/images/Playful Peace Signs at Field Day.png", variant: "green" as const },
-  { title: "The IB at MHIS", href: "/learn/ib/", image: "/images/Done-192.jpg", variant: "yellow" as const },
+  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), variant: "yellow" as const },
+  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), variant: "green" as const },
+  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), variant: "yellow" as const },
 ];
 
 export function MiddleSchoolPromotions() {

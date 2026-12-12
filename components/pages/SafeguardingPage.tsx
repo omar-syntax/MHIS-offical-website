@@ -6,6 +6,7 @@ import { ContentDivider } from "@/components/sections/ContentBlocks";
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import Image from "next/image";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const exploreNavigation = siteNavigation.find((item) => item.href === "/explore/");
 const secondaryItems = exploreNavigation?.children ?? [];
@@ -20,7 +21,7 @@ export function SafeguardingPage() {
   return (
     <main id="main-content" className="safeguarding-page bg-surface text-ink">
       <ImageHeroSlideshow
-        slides={[{ image: "/images/DSC01128.JPG", alt: "The MHIS campus" }]}
+        slides={[{ image: mediaUrl("/images/elementary-building-blocks.jpg"), alt: "The MHIS campus" }]}
         ariaLabel="Safeguarding"
         showControls={false}
         fullViewport={false}
@@ -62,7 +63,7 @@ export function SafeguardingPage() {
         </section>
 
         <div className="gsc-logo">
-          <Image src="/images/Nextera-logo-light.png" alt="" width={231} height={80} />
+          <Image src={mediaUrl("/images/Nextera-logo-light.png")} alt="" width={231} height={80} />
         </div>
 
         <ContentDivider className="safeguarding-divider" />

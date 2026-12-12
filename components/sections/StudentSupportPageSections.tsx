@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
+import { mediaUrl } from "@/lib/media";
 
 type SupportPanel = {
   readonly id: "who" | "what" | "commitment" | "affiliations" | "support";
@@ -55,7 +56,7 @@ const supportPanels: readonly SupportPanel[] = [
     content: (
       <div className="flex flex-col gap-8 min-[600px]:flex-row min-[600px]:items-start min-[600px]:justify-between">
         <p className="m-0 max-w-[48rem]">MHIS is proud to be a member of several esteemed organizations, including SENIA, ISCA, and the Multilingual Research Center. Since April 2022, we have also been a member of Next Frontier Inclusion, reflecting our commitment to advancing inclusive education practices.</p>
-        <Image src="/images/accreditations/senia.png" alt="SENIA" width={120} height={90} className="h-auto w-24 shrink-0 object-contain object-left" />
+        <Image src={mediaUrl("/images/accreditations/senia.png")} alt="SENIA" width={120} height={90} className="h-auto w-24 shrink-0 object-contain object-left" />
       </div>
     ),
   },

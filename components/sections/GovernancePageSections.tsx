@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 const governancePanels = [
   {
@@ -90,7 +91,7 @@ export function GovernanceOverview() {
         <p>
           If you have questions or concerns for the Board, please email <a href="mailto:info@mhischool.net">info@mhischool.net</a>. This email is managed by the Board Chair.
         </p>
-        <Image className="governance-board-photo" src="/images/Done-188.jpg" alt="MHIS Board of Governors" width={900} height={600} sizes="(min-width: 800px) 33vw, 100vw" />
+        <Image className="governance-board-photo" src={mediaUrl("/images/early-years-group-activity.jpg")} alt="MHIS Board of Governors" width={900} height={600} sizes="(min-width: 800px) 33vw, 100vw" />
       </aside>
     </section>
   );

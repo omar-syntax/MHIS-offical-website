@@ -7,6 +7,7 @@ import { cx, formatBytes } from "@/lib/cms/format";
 import type { AlbumPhoto, MediaAsset, MediaKind } from "@/lib/cms/types";
 import { Drawer } from "@/components/admin/Drawer";
 import { Button, IconButton } from "@/components/admin/Button";
+import { mediaUrl } from "@/lib/media";
 import { Field, Input } from "@/components/admin/Field";
 import { Icon } from "@/components/admin/Icon";
 import { Badge } from "@/components/admin/StatusBadge";
@@ -139,7 +140,7 @@ export function MediaPicker({
                 <span className="cms-media-tile__image">
                   {asset.kind === "image" ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={asset.src} alt={asset.alt} loading="lazy" />
+                    <img src={mediaUrl(asset.src)} alt={asset.alt} loading="lazy" />
                   ) : (
                     <span className="cms-media-tile__placeholder">
                       <Icon name={asset.kind === "video" ? "play" : "file"} size={24} />
@@ -187,7 +188,7 @@ export function ImageField({
         <span className={cx("cms-image-field__preview", !value && "is-empty")}>
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={value} alt="" />
+            <img src={mediaUrl(value)} alt="" />
           ) : (
             <Icon name="image" size={18} />
           )}
@@ -259,7 +260,7 @@ export function ImageListField({
         {value.map((src, index) => (
           <div key={`${src}-${index}`} className="cms-gallery-field__item">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" />
+            <img src={mediaUrl(src)} alt="" />
             <div className="cms-gallery-field__tools">
               <IconButton icon="arrowLeft" label="Move image earlier" size="sm" variant="dark" onClick={() => move(index, -1)} />
               <IconButton icon="arrowRight" label="Move image later" size="sm" variant="dark" onClick={() => move(index, 1)} />
@@ -373,7 +374,7 @@ export function AlbumPhotosField({
         {photos.map((photo, index) => (
           <div key={photo.id} className="cms-album-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.src} alt={photo.alt} />
+            <img src={mediaUrl(photo.src)} alt={photo.alt} />
             <div className="cms-album-card__fields">
               <Input
                 value={photo.alt}

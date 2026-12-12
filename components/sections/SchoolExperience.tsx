@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
+import { mediaUrl } from "@/lib/media";
 
 export type SchoolExperienceItem = {
   readonly id: string;
@@ -34,7 +35,7 @@ const experienceItems: readonly SchoolExperienceItem[] = [
     label: "Learning",
     description:
       "MHIS is a global leader in international education and innovation, creating impactful, personalized, real-world learning experiences for our students. We offer the full suite of International Baccalaureate programs, including the Primary Years Programme, Middle Years Programme (MYP), Diploma Programme (DP), and Career-related Programme (CP) in Grades 11 and 12. Find out more about academics at MHIS.",
-    image: "/images/Done-180.jpg",
+    image: mediaUrl("/images/elementary-student-play-area.jpg"),
     href: "/learn/",
     variant: "yellow",
   },
@@ -43,7 +44,7 @@ const experienceItems: readonly SchoolExperienceItem[] = [
     label: "Activities",
     description:
       "At MHIS, we believe that learning extends far beyond the classroom. Our robust extracurricular program offers students from Early Years 5 to Grade 12 a diverse range of opportunities to explore their interests, develop new skills, and engage in meaningful experiences. Whether it’s through athletics, academics, the arts, or service, MHIS provides an unparalleled environment for students to thrive and connect with their community.",
-    image: "/images/Playful Peace Signs at Field Day.png",
+    image: mediaUrl("/images/field-day-student.png"),
     href: "/experience/activities/",
     variant: "red",
   },
@@ -52,7 +53,7 @@ const experienceItems: readonly SchoolExperienceItem[] = [
     label: "Community",
     description:
       "MHIS is proud to be a community school. There are several ways to get involved with the school, by volunteering with our school Parent Teacher Organization (PTO), partnering in student learning, using school facilities, and attending events. Find out more about the MHIS community.",
-    image: "/images/DSC01142.JPG",
+    image: mediaUrl("/images/elementary-block-building.jpg"),
     href: "/experience/parent-community/",
     variant: "yellow",
   },
@@ -61,7 +62,7 @@ const experienceItems: readonly SchoolExperienceItem[] = [
     label: "Campus",
     description:
       "Our 15-acre campus is an oasis in the heart of Egypt’s capital. Our school buildings feature state-of-the-art classrooms, purposefully designed to be flexible to adapt to different styles of learning. Our spaces are well-equipped with the latest technology and resources. We have internationally certified athletics facilities, as well as indoor and outdoor performance spaces, studios, and play areas. Plant and animal life are abundant at MHIS, with a student-run garden, water collection equipment, stunning flowers and the infamous tortoises who freely roam around the grounds.",
-    image: "/images/DSC01444.JPG",
+    image: mediaUrl("/images/student-school-event-smile.jpg"),
     href: "/experience/our-campus/",
     variant: "red",
   },
@@ -70,7 +71,7 @@ const experienceItems: readonly SchoolExperienceItem[] = [
     label: "Alumni",
     description:
       "With more than 60 years of history, the MHIS Alumni Network spans around the globe. We value the sustained connections we have with our former students, parents, and staff. There are several ways to remain involved with the school after your departure, including mentorship and internship programs, networking events, and use of the campus facilities.",
-    image: "/images/DSC01156.JPG",
+    image: mediaUrl("/images/elementary-ball-pit-play.jpg"),
     href: "/connect/alumni/",
     variant: "yellow",
   },
@@ -127,7 +128,7 @@ export function SchoolExperience({
           aria-hidden="true"
         >
           <div
-            className="absolute right-[-227px] top-[-60px] h-[653px] w-[732px] bg-[url('/images/footer-image.jpg')] bg-cover bg-center bg-no-repeat opacity-[0.15] saturate-0 brightness-200"
+            className="absolute right-[-227px] top-[-60px] h-[653px] w-[732px] bg-[url('https://cdn.rabta-eg.app/images/mhis-campus-exterior.jpg')] bg-cover bg-center bg-no-repeat opacity-[0.15] saturate-0 brightness-200"
           />
         </div>
       ) : null}

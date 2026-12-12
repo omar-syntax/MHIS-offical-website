@@ -11,10 +11,11 @@ import {
   MiddleSchoolTestimonials,
 } from "@/components/sections/MiddleSchoolPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
-const middleSchoolHeroSlides = [{ image: "/images/Done-192.jpg", alt: "" }] as const;
+const middleSchoolHeroSlides = [{ image: mediaUrl("/images/elementary-friends-play-area.jpg"), alt: "" }] as const;
 
 export function MiddleSchoolPage() {
   return (

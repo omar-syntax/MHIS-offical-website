@@ -15,13 +15,14 @@ import {
   type ImageHeroSlide,
 } from "@/components/sections/ImageHeroSlideshow";
 import { siteNavigation, type NavigationItem } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const placeholderSlides: readonly ImageHeroSlide[] = [
-  { image: "/images/DSC01142.JPG", alt: "Students at MHIS" },
-  { image: "/images/DSC01143.JPG", alt: "Students working together" },
-  { image: "/images/DSC01250.JPG", alt: "Life on the MHIS campus" },
-  { image: "/images/DSC01444.JPG", alt: "Students on the school grounds" },
-  { image: "/images/DSC01340.JPG", alt: "The MHIS campus garden" },
+  { image: mediaUrl("/images/elementary-block-building.jpg"), alt: "Students at MHIS" },
+  { image: mediaUrl("/images/elementary-blocks-learning.jpg"), alt: "Students working together" },
+  { image: mediaUrl("/images/students-collaborative-learning.jpg"), alt: "Life on the MHIS campus" },
+  { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "Students on the school grounds" },
+  { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus garden" },
 ];
 
 function findNavigationTrail(

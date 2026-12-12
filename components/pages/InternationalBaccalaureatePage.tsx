@@ -5,6 +5,7 @@ import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { IbDivider, IbLogo, IbProgramSection } from "@/components/sections/InternationalBaccalaureatePageSections";
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
@@ -36,7 +37,7 @@ export function InternationalBaccalaureatePage() {
 
         <section className="relative mx-auto mt-[55px] aspect-[2.057] min-h-[280px] w-[min(1180px,90%)] overflow-hidden bg-ink" aria-label="International Baccalaureate learning at MHIS">
           <Image
-            src="/images/DSC01156.JPG"
+            src={mediaUrl("/images/elementary-ball-pit-play.jpg")}
             alt="International Baccalaureate learning at MHIS"
             fill
             sizes="(max-width: 1180px) 90vw, 1180px"
@@ -44,13 +45,13 @@ export function InternationalBaccalaureatePage() {
           />
         </section>
 
-        <IbLogo src="/images/ib-world-school-logo-2-colour.png" alt="International Baccalaureate World School" />
+        <IbLogo src={mediaUrl("/images/ib-world-school-logo.png")} alt="International Baccalaureate World School" />
 
         <IbProgramSection
           title="Primary Years Programme"
           modelTitle="PYP Model"
           modelTone="yellow"
-          diagram="/images/pyp-programme-logo-en.png"
+          diagram={mediaUrl("/images/ib-pyp-programme-logo.png")}
           diagramAlt="Primary Years Programme model"
           paragraphs={
             <>
@@ -89,7 +90,7 @@ export function InternationalBaccalaureatePage() {
           title="Middle Years Programme"
           modelTitle="MYP Model"
           modelTone="green"
-          diagram="/images/myp-programme-logo-en.png"
+          diagram={mediaUrl("/images/ib-myp-programme-logo.png")}
           diagramAlt="Middle Years Programme model"
           paragraphs={
             <>
@@ -136,13 +137,13 @@ export function InternationalBaccalaureatePage() {
         />
 
         <IbDivider tone="green" />
-        <IbLogo src="/images/dp-programme-logo-en.png" alt="International Baccalaureate Diploma Programme" />
+        <IbLogo src={mediaUrl("/images/ib-dp-programme-logo.png")} alt="International Baccalaureate Diploma Programme" />
 
         <IbProgramSection
           title="Diploma Programme"
           modelTitle="DP Model"
           modelTone="red"
-          diagram="/images/dp-programme-logo-en.png"
+          diagram={mediaUrl("/images/ib-dp-programme-logo.png")}
           diagramAlt="Diploma Programme model"
           paragraphs={
             <p>
@@ -188,7 +189,7 @@ export function InternationalBaccalaureatePage() {
           title="Career-related Programme"
           modelTitle="CP Model"
           modelTone="blue"
-          diagram="/images/partners/IB-Continuum-logo-no-Career.png"
+          diagram={mediaUrl("/images/partners/IB-Continuum-logo-no-Career.png")}
           diagramAlt="Career-related Programme model"
           paragraphs={
             <>

@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import { SchoolExperience, type SchoolExperienceItem } from "@/components/sections/SchoolExperience";
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import { mediaUrl } from "@/lib/media";
 
 type ApplicationPanel = {
   readonly title: string;
@@ -16,7 +17,7 @@ type ApplicationPanel = {
 const applicationPanels: readonly ApplicationPanel[] = [
   {
     title: "Preparing to Apply to MHIS",
-    image: "/images/students-collaborative-learning.jpg",
+    image: mediaUrl("/images/students-collaborative-learning.jpg"),
     copy: (
       <>
         <p>We recognize the joys and challenges of transition, whether to a new school in the same city or to a new continent, country, culture and school. Our admissions team is here to support you through your family&apos;s transition, and we strive to make the process welcoming and transparent.</p>
@@ -27,7 +28,7 @@ const applicationPanels: readonly ApplicationPanel[] = [
   },
   {
     title: "Applying to Early Years 3 and 4",
-    image: "/images/elementary-block-building.jpg",
+    image: mediaUrl("/images/elementary-block-building.jpg"),
     copy: (
       <>
         <p>Early Years 3 and Early Years 4 include students from ages 3 to 5.</p>
@@ -40,7 +41,7 @@ const applicationPanels: readonly ApplicationPanel[] = [
   },
   {
     title: "Applying from within Egypt",
-    image: "/images/middle-school-students-group.jpg",
+    image: mediaUrl("/images/middle-school-students-group.jpg"),
     copy: (
       <>
         <p>Applicants already living or attending school in Egypt are considered local applicants. The local applicant process is designed to support a planned and positive transition.</p>
@@ -53,7 +54,7 @@ const applicationPanels: readonly ApplicationPanel[] = [
   },
   {
     title: "Applying from outside of Egypt",
-    image: "/images/school-community-event.jpg",
+    image: mediaUrl("/images/school-community-event.jpg"),
     copy: (
       <>
         <p>Applicants living outside Egypt are international applicants. International applications are considered in order of receipt of all application requirements. Applicants are admitted on a space-available basis.</p>
@@ -66,7 +67,7 @@ const applicationPanels: readonly ApplicationPanel[] = [
   },
   {
     title: "Space Availability",
-    image: "/images/early-years-group-activity.jpg",
+    image: mediaUrl("/images/early-years-group-activity.jpg"),
     copy: (
       <>
         <p>Spaces may be limited in some grade levels and in some student support services programs. Families whose children may need special services are encouraged to contact the school early.</p>
@@ -118,7 +119,7 @@ const nextStepPanels: readonly NextStepPanel[] = [
     id: "application",
     tab: "Online Application",
     title: "Online Application",
-    image: "/images/student-school-event-smile.jpg",
+    image: mediaUrl("/images/student-school-event-smile.jpg"),
     imageAlt: "Student using a laptop at MHIS",
     copy: (
       <>
@@ -132,7 +133,7 @@ const nextStepPanels: readonly NextStepPanel[] = [
     id: "requirements",
     tab: "Application Requirements",
     title: "Application Requirements",
-    image: "/images/students-community-heart-activity.jpg",
+    image: mediaUrl("/images/students-community-heart-activity.jpg"),
     imageAlt: "Students learning together at MHIS",
     copy: <p>After submitting the application form, you will see a personalized Checklist of application requirements. Parents are responsible for obtaining the application requirements.</p>,
     action: { label: "Tuition and Fees", href: "/join/admissions/tuition/" },
@@ -141,7 +142,7 @@ const nextStepPanels: readonly NextStepPanel[] = [
     id: "review",
     tab: "Application Review and Feedback",
     title: "Application Review and Feedback",
-    image: "/images/elementary-friends-event.jpg",
+    image: mediaUrl("/images/elementary-friends-event.jpg"),
     imageAlt: "MHIS students collaborating",
     copy: (
       <>
@@ -154,7 +155,7 @@ const nextStepPanels: readonly NextStepPanel[] = [
     id: "decision",
     tab: "Admissions Decision",
     title: "Admissions Decision",
-    image: "/images/pyp8-graduate-0519.jpg",
+    image: mediaUrl("/images/pyp8-graduate-0519.jpg"),
     imageAlt: "MHIS students participating in school life",
     copy: (
       <>
@@ -168,7 +169,7 @@ const nextStepPanels: readonly NextStepPanel[] = [
     id: "enrollment",
     tab: "Enrollment",
     title: "Enrollment",
-    image: "/images/elementary-student-play-area.jpg",
+    image: mediaUrl("/images/elementary-student-play-area.jpg"),
     imageAlt: "Students participating in an MHIS activity",
     copy: (
       <>

@@ -8,6 +8,7 @@ import { formatBytes, formatDate, formatTime, initials, relativeTime, slugify, u
 import { roleLabels } from "@/lib/cms/store";
 import type { Album, CmsDocument, CmsEvent, CmsUser, Job, NewsPost, StaffMember } from "@/lib/cms/types";
 import { Badge, StatusBadge } from "@/components/admin/StatusBadge";
+import { mediaUrl } from "@/lib/media";
 import type { CollectionConfig } from "@/components/admin/CollectionWorkspace";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -46,7 +47,7 @@ function RowMain({
     <div className="cms-table__main">
       {thumb ? (
         <span className="cms-table__thumb">
-          <img src={thumb} alt="" loading="lazy" />
+          <img src={mediaUrl(thumb ?? "")} alt="" loading="lazy" />
         </span>
       ) : null}
       {leading}

@@ -12,6 +12,7 @@ import { Button, IconButton } from "@/components/admin/Button";
 import { ConfirmDialog, Drawer } from "@/components/admin/Drawer";
 import { Input } from "@/components/admin/Field";
 import { Icon } from "@/components/admin/Icon";
+import { mediaUrl } from "@/lib/media";
 import { TagField } from "@/components/admin/MediaFields";
 import { Badge } from "@/components/admin/StatusBadge";
 
@@ -304,7 +305,7 @@ export default function AdminMediaPage() {
                 >
                   <span className="cms-media-tile__image">
                     {asset.kind === "image" ? (
-                      <img src={asset.src} alt={asset.alt} loading="lazy" />
+                      <img src={mediaUrl(asset.src)} alt={asset.alt} loading="lazy" />
                     ) : (
                       <span className="cms-media-tile__placeholder">
                         <Icon name={asset.kind === "video" ? "play" : "file"} size={24} />
@@ -390,7 +391,7 @@ export default function AdminMediaPage() {
           <div className="cms-media-detail">
             <div className="cms-media-detail__preview">
               {draft.kind === "image" ? (
-                <img src={draft.src} alt={draft.alt} />
+                <img src={mediaUrl(draft.src)} alt={draft.alt} />
               ) : (
                 <div className="cms-media-detail__placeholder">
                   <Icon name={draft.kind === "video" ? "play" : "file"} size={30} />

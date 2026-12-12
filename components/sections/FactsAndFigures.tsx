@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { DiamondCardCarousel, type DiamondCardCarouselItem } from "@/components/sections/DiamondCardCarousel";
+import { mediaUrl } from "@/lib/media";
 
 const facts: readonly DiamondCardCarouselItem[] = [
   {
@@ -18,7 +19,7 @@ const facts: readonly DiamondCardCarouselItem[] = [
     titleLines: ["IB", "WORLD", "SCHOOL"],
     description: "authorized for PYP, MYP, and DP since 2019",
     icon: "globe",
-    image: "/images/Done-188.jpg",
+    image: mediaUrl("/images/early-years-group-activity.jpg"),
     href: "/",
     start: "two",
     tone: "bg-brand",
@@ -28,7 +29,7 @@ const facts: readonly DiamondCardCarouselItem[] = [
     description: "",
     icon: "robot",
     iconOnly: true,
-    image: "/images/DSC01128.JPG",
+    image: mediaUrl("/images/elementary-building-blocks.jpg"),
     href: "/experience/activities/",
     tone: "bg-brand",
   },
@@ -37,7 +38,7 @@ const facts: readonly DiamondCardCarouselItem[] = [
     titleLines: ["FOUNDED", "2016"],
     description: "serving families in Nasr City, Cairo",
     icon: "lantern",
-    image: "/images/DSC01093.JPG",
+    image: mediaUrl("/images/family-sports-bench.jpg"),
     href: "/join/admissions/",
     start: "two",
     tone: "bg-brand",
@@ -46,7 +47,7 @@ const facts: readonly DiamondCardCarouselItem[] = [
     title: "2026/2027 Admissions",
     titleLines: ["2026/2027", "ADMISSIONS"],
     description: "student-to-teacher ratio",
-    image: "/images/DSC01250.JPG",
+    image: mediaUrl("/images/students-collaborative-learning.jpg"),
     tone: "bg-brand",
   },
   {
@@ -70,7 +71,7 @@ export function FactsAndFigures() {
 
       <div className="absolute inset-0 z-[1] overflow-hidden bg-brand" aria-hidden="true">
         <Image
-          src="/images/footer-image.jpg"
+          src={mediaUrl("/images/mhis-campus-exterior.jpg")}
           alt=""
           fill
           sizes="100vw"

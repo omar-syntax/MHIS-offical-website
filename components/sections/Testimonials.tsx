@@ -4,6 +4,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ArrowButton } from "@/components/ui/ArrowIcon";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 type Testimonial = {
   readonly name: string;
@@ -13,19 +14,19 @@ type Testimonial = {
 };
 
 const testimonials: readonly Testimonial[] = [
-  { name: "Rania", grade: "Grade 6", poster: "/images/Done-172.jpg", resourceId: "3c8af432-8504-4c80-a6d2-e8e9b5cdd08b" },
-  { name: "Robert", grade: "Grade 8", poster: "/images/Done-174.jpg", resourceId: "9c0dff44-9cd4-41a8-9691-3ac9ded1c944" },
-  { name: "Sofia", grade: "Grade 3", poster: "/images/Done-188.jpg", resourceId: "4a170dea-0932-423b-a7ae-dea06929d1b1" },
-  { name: "Saina", grade: "Grade 3", poster: "/images/Done-180.jpg", resourceId: "f1f8f91e-586a-4898-b6a2-27d459385f43" },
-  { name: "Liyou", grade: "Grade 6", poster: "/images/Done-194.jpg", resourceId: "7f7bce7c-8886-4338-a9c1-984686dd046d" },
-  { name: "Moses", grade: "Grade 3", poster: "/images/Done-192.jpg", resourceId: "d036cca4-f98b-4a0b-afd9-9f1627064ecc" },
-  { name: "Rayyan", grade: "Grade 7", poster: "/images/Done-173.jpg", resourceId: "27ad5b4f-0576-495d-b0cc-29cbc20be353" },
-  { name: "Helina", grade: "Grade 2", poster: "/images/Done-185.jpg", resourceId: "e572fd77-8204-4aec-9c5f-2ed9c67ac69d" },
-  { name: "Rowan", grade: "Grade 10", poster: "/images/Done-179.jpg", resourceId: "3a85ca70-2223-466c-b187-b00c74f0082d" },
-  { name: "Francesca", grade: "Grade 6", poster: "/images/Done-214.jpg", resourceId: "a808bc91-02f4-4087-996b-45c6517982a5" },
-  { name: "Kidus", grade: "Grade 5", poster: "/images/Done-184.jpg", resourceId: "04142f92-8c8d-4dc3-a26a-fc096d56ef2b" },
-  { name: "Yanet", grade: "Grade 12", poster: "/images/Done-191.jpg", resourceId: "619d7660-a051-4af3-83b3-32ba24870c96" },
-  { name: "Wendy", grade: "Grade 10", poster: "/images/Done-195.jpg", resourceId: "a6c4e959-df17-4ed0-ad70-019bc1a3fb2c" },
+  { name: "Rania", grade: "Grade 6", poster: mediaUrl("/images/school-community-event.jpg"), resourceId: "3c8af432-8504-4c80-a6d2-e8e9b5cdd08b" },
+  { name: "Robert", grade: "Grade 8", poster: mediaUrl("/images/middle-school-students-group.jpg"), resourceId: "9c0dff44-9cd4-41a8-9691-3ac9ded1c944" },
+  { name: "Sofia", grade: "Grade 3", poster: mediaUrl("/images/early-years-group-activity.jpg"), resourceId: "4a170dea-0932-423b-a7ae-dea06929d1b1" },
+  { name: "Saina", grade: "Grade 3", poster: mediaUrl("/images/elementary-student-play-area.jpg"), resourceId: "f1f8f91e-586a-4898-b6a2-27d459385f43" },
+  { name: "Liyou", grade: "Grade 6", poster: mediaUrl("/images/elementary-friends-event.jpg"), resourceId: "7f7bce7c-8886-4338-a9c1-984686dd046d" },
+  { name: "Moses", grade: "Grade 3", poster: mediaUrl("/images/elementary-friends-play-area.jpg"), resourceId: "d036cca4-f98b-4a0b-afd9-9f1627064ecc" },
+  { name: "Rayyan", grade: "Grade 7", poster: mediaUrl("/images/student-ice-cream-event.jpg"), resourceId: "27ad5b4f-0576-495d-b0cc-29cbc20be353" },
+  { name: "Helina", grade: "Grade 2", poster: mediaUrl("/images/elementary-students-play-area.jpg"), resourceId: "e572fd77-8204-4aec-9c5f-2ed9c67ac69d" },
+  { name: "Rowan", grade: "Grade 10", poster: mediaUrl("/images/elementary-student-inflatable-play.jpg"), resourceId: "3a85ca70-2223-466c-b187-b00c74f0082d" },
+  { name: "Francesca", grade: "Grade 6", poster: mediaUrl("/images/students-community-heart-activity.jpg"), resourceId: "a808bc91-02f4-4087-996b-45c6517982a5" },
+  { name: "Kidus", grade: "Grade 5", poster: mediaUrl("/images/elementary-student-play-area-2.jpg"), resourceId: "04142f92-8c8d-4dc3-a26a-fc096d56ef2b" },
+  { name: "Yanet", grade: "Grade 12", poster: mediaUrl("/images/elementary-students-event.jpg"), resourceId: "619d7660-a051-4af3-83b3-32ba24870c96" },
+  { name: "Wendy", grade: "Grade 10", poster: mediaUrl("/images/elementary-student-play-area-3.jpg"), resourceId: "a6c4e959-df17-4ed0-ad70-019bc1a3fb2c" },
 ];
 
 function relativePosition(index: number, activeIndex: number) {
@@ -216,7 +217,7 @@ export function Testimonials() {
       className="relative z-[50] overflow-hidden bg-brand pb-[108px] pt-[79px] min-[800px]:pb-[102px] min-[800px]:pt-[88px] min-[1220px]:pb-[135px] min-[1220px]:pt-[106px]"
     >
       <div className="pointer-events-none absolute inset-0 z-0 bg-brand">
-        <div className="absolute inset-0 bg-[url('/images/footer-image.jpg')] bg-cover bg-center bg-no-repeat opacity-[0.16] saturate-0" />
+        <div className="absolute inset-0 bg-[url('https://cdn.rabta-eg.app/images/mhis-campus-exterior.jpg')] bg-cover bg-center bg-no-repeat opacity-[0.16] saturate-0" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#000_0%,transparent_43.3679%,transparent_100%)] opacity-[0.74]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,#000_0%,transparent_49.827%,transparent_100%)] opacity-[0.43]" />
       </div>

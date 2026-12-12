@@ -9,3 +9,7 @@ npm-debug.log*
 
 .vercel
 tsconfig.tsbuildinfo
+
+# Local media (served from Cloudflare R2 CDN)
+public/images/
+public/videos/

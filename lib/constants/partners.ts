@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 export type PartnerLogoGroup = "primary" | "language" | "partner";
 export type PartnerLogoDisplaySize = "medium" | "large" | "extra-large";
 
@@ -22,7 +23,7 @@ export type PartnerLogo = {
  */
 export const partnerLogos: readonly PartnerLogo[] = [
   {
-    src: "/images/partners/aedk-egyptisch-deutsches-kulturzentrum.png",
+    src: mediaUrl("/images/partners/aedk-egyptisch-deutsches-kulturzentrum.png"),
     alt: "",
     width: 180,
     height: 60,
@@ -31,7 +32,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 4,
   },
   {
-    src: "/images/partners/DelfDalf.png",
+    src: mediaUrl("/images/partners/DelfDalf.png"),
     alt: "",
     width: 64,
     height: 60,
@@ -40,7 +41,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 3,
   },
   {
-    src: "/images/partners/IB-Continuum-logo-no-Career.png",
+    src: mediaUrl("/images/partners/IB-Continuum-logo-no-Career.png"),
     alt: "",
     width: 143,
     height: 60,
@@ -49,7 +50,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 1,
   },
   {
-    src: "/images/partners/idFliSa-RF_logos.png",
+    src: mediaUrl("/images/partners/idFliSa-RF_logos.png"),
     alt: "",
     width: 262,
     height: 58,
@@ -58,7 +59,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 2,
   },
   {
-    src: "/images/partners/next-era-logo.png",
+    src: mediaUrl("/images/partners/next-era-logo.png"),
     alt: "",
     width: 107,
     height: 60,
@@ -67,7 +68,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 5,
   },
   {
-    src: "/images/partners/skill-code.png",
+    src: mediaUrl("/images/partners/skill-code.png"),
     alt: "",
     width: 78,
     height: 60,
@@ -76,7 +77,7 @@ export const partnerLogos: readonly PartnerLogo[] = [
     footerOrder: 6,
   },
   {
-    src: "/images/partners/Tadweerah_Logo.png",
+    src: mediaUrl("/images/partners/Tadweerah_Logo.png"),
     alt: "",
     width: 95,
     height: 60,

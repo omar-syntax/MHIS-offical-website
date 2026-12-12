@@ -5,6 +5,7 @@ import { ArrowButton } from "@/components/ui/ArrowIcon";
 import { useEffect, useRef, useState } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
+import { mediaUrl } from "@/lib/media";
 
 type ActivityTile = {
   readonly title: string;
@@ -18,37 +19,37 @@ const activityTiles: readonly ActivityTile[] = [
   {
     title: "After School Activities",
     description: "English, Arabic, French, and German learning opportunities",
-    image: "/images/DSC01128.JPG",
+    image: mediaUrl("/images/elementary-building-blocks.jpg"),
     href: "/experience/activities/",
   },
   {
     title: "Activities",
     description: "Explore student life",
     video: true,
-    image: "/images/DSC01156.JPG",
+    image: mediaUrl("/images/elementary-ball-pit-play.jpg"),
   },
   {
     title: "Performing & Visual Arts",
     description: "Get creative with",
-    image: "/images/DSC01093.JPG",
+    image: mediaUrl("/images/family-sports-bench.jpg"),
     href: "/experience/activities/",
   },
   {
     title: "Athletics",
     description: "Train and compete in",
-    image: "/images/Playful Peace Signs at Field Day.png",
+    image: mediaUrl("/images/field-day-student.png"),
     href: "/experience/activities/",
   },
   {
     title: "Trips & Travel",
     description: "Unique, impactful",
-    image: "/images/DSC01444.JPG",
+    image: mediaUrl("/images/student-school-event-smile.jpg"),
     href: "/experience/trips/",
   },
   {
     title: "Service Projects",
     description: "Local and global",
-    image: "/images/DSC01143.JPG",
+    image: mediaUrl("/images/elementary-blocks-learning.jpg"),
     href: "/experience/activities/",
   },
 ];
@@ -138,14 +139,14 @@ function ActivityTile({
             preload="metadata"
             aria-label="Portrait activities video"
           >
-            <source src="/videos/mhis-video.mp4" type="video/mp4" />
+            <source src={mediaUrl("/videos/mhis-video.mp4")} type="video/mp4" />
           </video>
         </div>
       ) : (
         <ImageButton
           title={tile.title}
           description={tile.description}
-          image={tile.image ?? "/images/photo.png"}
+          image={tile.image ?? mediaUrl("/images/students-sports-bench.png")}
           href={tile.href}
           variant="athletics"
           showBorder={false}
@@ -204,7 +205,7 @@ export function AthleticsActivities() {
       aria-labelledby="activities-title"
     >
       <div className="pointer-events-none absolute left-1/2 top-0 z-[1] hidden h-full w-full max-w-[1204px] -translate-x-1/2 min-[700px]:block">
-        <div className="absolute left-[-40px] top-[-84px] h-[497px] w-[225px] bg-[url('/images/footer-image.jpg')] bg-cover bg-top bg-no-repeat opacity-50 saturate-0 min-[1000px]:left-[-40px] min-[1000px]:top-0 min-[1000px]:w-[444px] min-[1440px]:left-[-120px]">
+        <div className="absolute left-[-40px] top-[-84px] h-[497px] w-[225px] bg-[url('https://cdn.rabta-eg.app/images/mhis-campus-exterior.jpg')] bg-cover bg-top bg-no-repeat opacity-50 saturate-0 min-[1000px]:left-[-40px] min-[1000px]:top-0 min-[1000px]:w-[444px] min-[1440px]:left-[-120px]">
           <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#eaf4f4_0%,transparent_38.833%,transparent_100%),linear-gradient(to_top,#eaf4f4_0%,transparent_72.837%,transparent_100%),linear-gradient(to_right,#eaf4f4_0%,transparent_35%,transparent_100%),linear-gradient(to_left,#eaf4f4_0%,transparent_35%,transparent_100%)]" />
         </div>
       </div>

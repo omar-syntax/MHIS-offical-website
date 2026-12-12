@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import { partnerLogos } from "@/lib/constants/partners";
+import { mediaUrl } from "@/lib/media";
 
 type LearningItem = {
   readonly id: string;
@@ -23,7 +24,7 @@ const learningItems: readonly LearningItem[] = [
     label: "Learning & Graduation Pathways",
     description:
       "After completing the MYP in Grades 9 and 10, MHIS High School students can choose from four internationally recognized pathways to graduation. These pathways are designed to support each student's strengths, interests, and aspirations.",
-    image: "/images/Done-188.jpg",
+    image: mediaUrl("/images/early-years-group-activity.jpg"),
     href: "/assets/docs/e0e994d21c3d8b.pdf",
     actionLabel: <>Learning<br />Pathways</>,
   },
@@ -32,14 +33,14 @@ const learningItems: readonly LearningItem[] = [
     label: "Futures Guidance",
     description:
       "Our dedicated counseling team works closely with students throughout high school, offering personalized guidance for university applications, future planning, and scholarships. We help every graduate find a best-fit university or post-secondary program.",
-    image: "/images/Done-192.jpg",
+    image: mediaUrl("/images/elementary-friends-play-area.jpg"),
   },
   {
     id: "citizenship",
     label: "Global Citizenship and Service Learning",
     description:
       "Service learning is a core part of the MHIS experience. Students engage with local and global communities through service clubs, leadership opportunities, and sustainable partnerships that develop principled action and global citizenship.",
-    image: "/images/Done-173.jpg",
+    image: mediaUrl("/images/student-ice-cream-event.jpg"),
     href: "/learn/service-learning/",
     actionLabel: <>Discover<br />More</>,
   },
@@ -62,7 +63,7 @@ export function HighSchoolWelcome() {
           </p>
         </div>
         <div className="relative z-10 min-h-[250px] bg-black min-[900px]:min-h-[476px]">
-          <video className="block h-full min-h-[250px] w-full object-cover min-[900px]:min-h-[476px]" controls playsInline preload="metadata" poster="/images/Done-214.jpg">
+          <video className="block h-full min-h-[250px] w-full object-cover min-[900px]:min-h-[476px]" controls playsInline preload="metadata" poster={mediaUrl("/images/students-community-heart-activity.jpg")}>
             <source src="https://resources.finalsite.net/videos/t_video_mp4_1080/v1755162670/icsaddiseduet/qfwodzr6uzt04pgfczxj/TinaSantilli_Edits_13Aug.mp4" type="video/mp4" />
             Your browser does not support the video element.
           </video>
@@ -172,11 +173,11 @@ type Pathway = {
 };
 
 const pathways: readonly Pathway[] = [
-  { id: "mhis", label: "MHIS Diploma", title: "The MHIS Diploma", image: "/images/Done-172.jpg", description: <>All graduates at MHIS receive the MHIS Diploma, accredited by the Middle States Association. Students take MHIS courses and may opt into IB Diploma Programme courses for certificates. All students complete service-learning requirements to graduate.</> },
-  { id: "btec", label: "MHIS Diploma with BTEC", title: "The MHIS Diploma with BTEC", image: "/images/Done-174.jpg", description: <>Students take MHIS courses and receive a certificate or diploma from the Business &amp; Technology Education Council. They may also take IB Diploma Programme courses as their schedule allows.</> },
-  { id: "ibcp", label: "MHIS Diploma with IB CP", title: "The MHIS Diploma with IB Career-related Programme", image: "/images/Done-180.jpg", description: <>Students pursue career-related study through BTEC Business certificate or diploma programs. They also take a minimum of two IB Diploma Programme courses, a language course, and additional requirements.</> },
-  { id: "ibdp", label: "MHIS Diploma with the IB DP", title: "The MHIS Diploma with the IB Diploma", image: "/images/Done-194.jpg", description: <>MHIS has been authorized to offer the IB Diploma since 1982. Students receive six DP course certificates and complete the DP Core: Theory of Knowledge, Extended Essay, and Creativity, Activity, Service.</> },
-  { id: "asu", label: "MHIS Diploma with ASU", title: "MHIS Diploma with ASU", image: "/images/Done-185.jpg", description: <>Students can choose university-recognized dual-enrollment courses and receive credit from both MHIS and Arizona State University. ASU also provides a separate transferable transcript.</> },
+  { id: "mhis", label: "MHIS Diploma", title: "The MHIS Diploma", image: mediaUrl("/images/school-community-event.jpg"), description: <>All graduates at MHIS receive the MHIS Diploma, accredited by the Middle States Association. Students take MHIS courses and may opt into IB Diploma Programme courses for certificates. All students complete service-learning requirements to graduate.</> },
+  { id: "btec", label: "MHIS Diploma with BTEC", title: "The MHIS Diploma with BTEC", image: mediaUrl("/images/middle-school-students-group.jpg"), description: <>Students take MHIS courses and receive a certificate or diploma from the Business &amp; Technology Education Council. They may also take IB Diploma Programme courses as their schedule allows.</> },
+  { id: "ibcp", label: "MHIS Diploma with IB CP", title: "The MHIS Diploma with IB Career-related Programme", image: mediaUrl("/images/elementary-student-play-area.jpg"), description: <>Students pursue career-related study through BTEC Business certificate or diploma programs. They also take a minimum of two IB Diploma Programme courses, a language course, and additional requirements.</> },
+  { id: "ibdp", label: "MHIS Diploma with the IB DP", title: "The MHIS Diploma with the IB Diploma", image: mediaUrl("/images/elementary-friends-event.jpg"), description: <>MHIS has been authorized to offer the IB Diploma since 1982. Students receive six DP course certificates and complete the DP Core: Theory of Knowledge, Extended Essay, and Creativity, Activity, Service.</> },
+  { id: "asu", label: "MHIS Diploma with ASU", title: "MHIS Diploma with ASU", image: mediaUrl("/images/elementary-students-play-area.jpg"), description: <>Students can choose university-recognized dual-enrollment courses and receive credit from both MHIS and Arizona State University. ASU also provides a separate transferable transcript.</> },
 ];
 
 export function GraduationPathways() {
@@ -237,7 +238,7 @@ export function HighSchoolPrincipalFeature() {
   return (
     <section className="mx-auto grid w-[min(calc(100%-40px),1180px)] items-center gap-10 py-16 min-[700px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] min-[700px]:gap-12 min-[1000px]:py-24" aria-labelledby="principal-quote-title">
       <div className="relative aspect-[4/5] min-h-[18rem] overflow-hidden bg-brand-wash">
-        <Image src="/images/Done-179.jpg" alt="" fill sizes="(min-width: 700px) 33vw, 100vw" className="object-cover" />
+        <Image src={mediaUrl("/images/elementary-student-inflatable-play.jpg")} alt="" fill sizes="(min-width: 700px) 33vw, 100vw" className="object-cover" />
       </div>
       <blockquote className="m-0 bg-brand-wash p-8 text-brand min-[700px]:p-12">
         <p id="principal-quote-title" className="m-0 font-serif text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.25]">“We get students from all over the world, so it&apos;s vital that they can have a personalized approach to learning in which they can pursue anything from highly academic to highly vocational.”</p>
@@ -255,12 +256,12 @@ type Statistic = {
 };
 
 const statistics: readonly Statistic[] = [
-  { title: "270+ Students", detail: "From Grade 9 to Grade 12", image: "/images/Done-172.jpg", kind: "students" },
-  { title: "60+ After-School Activities", detail: "To enhance the school experience", image: "/images/Done-174.jpg", kind: "activities" },
-  { title: "47 Nationalities", detail: "Represented among students", image: "/images/Done-188.jpg", kind: "nationalities" },
-  { title: "23 Sports Teams", detail: "For local and international competition", image: "/images/Done-180.jpg", kind: "sports" },
-  { title: "4 Varsity Arts Programs", detail: "For creative exchange", image: "/images/Done-194.jpg", kind: "arts" },
-  { title: "14 Service Clubs", detail: "Led by students", image: "/images/Done-192.jpg", kind: "service" },
+  { title: "270+ Students", detail: "From Grade 9 to Grade 12", image: mediaUrl("/images/school-community-event.jpg"), kind: "students" },
+  { title: "60+ After-School Activities", detail: "To enhance the school experience", image: mediaUrl("/images/middle-school-students-group.jpg"), kind: "activities" },
+  { title: "47 Nationalities", detail: "Represented among students", image: mediaUrl("/images/early-years-group-activity.jpg"), kind: "nationalities" },
+  { title: "23 Sports Teams", detail: "For local and international competition", image: mediaUrl("/images/elementary-student-play-area.jpg"), kind: "sports" },
+  { title: "4 Varsity Arts Programs", detail: "For creative exchange", image: mediaUrl("/images/elementary-friends-event.jpg"), kind: "arts" },
+  { title: "14 Service Clubs", detail: "Led by students", image: mediaUrl("/images/elementary-friends-play-area.jpg"), kind: "service" },
 ];
 
 function StatisticIcon({ kind }: { readonly kind: Statistic["kind"] }) {
@@ -295,9 +296,9 @@ export function HighSchoolStatistics() {
 
 type Testimonial = { readonly name: string; readonly image: string };
 const testimonials: readonly Testimonial[] = [
-  { name: "Yanet", image: "/images/Done-191.jpg" },
-  { name: "Rowan", image: "/images/Done-179.jpg" },
-  { name: "Wendy", image: "/images/Done-195.jpg" },
+  { name: "Yanet", image: mediaUrl("/images/elementary-students-event.jpg") },
+  { name: "Rowan", image: mediaUrl("/images/elementary-student-inflatable-play.jpg") },
+  { name: "Wendy", image: mediaUrl("/images/elementary-student-play-area-3.jpg") },
 ];
 
 export function HighSchoolTestimonials() {
@@ -338,9 +339,9 @@ export function HighSchoolTestimonials() {
 
 type NewsItem = { readonly title: string; readonly date: string; readonly image: string };
 const newsItems: readonly NewsItem[] = [
-  { title: "Why Belonging Matters: High School Edition", date: "Oct 29, 2026", image: "/images/Done-184.jpg" },
-  { title: "Watch ISSEA Live! MHIS Learners Volleyball, Track and Arts in Action!", date: "Oct 29, 2026", image: "/images/Done-185.jpg" },
-  { title: "Celebrating Languages and Diversity at MHIS", date: "Sep 24, 2026", image: "/images/Done-214.jpg" },
+  { title: "Why Belonging Matters: High School Edition", date: "Oct 29, 2026", image: mediaUrl("/images/elementary-student-play-area-2.jpg") },
+  { title: "Watch ISSEA Live! MHIS Learners Volleyball, Track and Arts in Action!", date: "Oct 29, 2026", image: mediaUrl("/images/elementary-students-play-area.jpg") },
+  { title: "Celebrating Languages and Diversity at MHIS", date: "Sep 24, 2026", image: mediaUrl("/images/students-community-heart-activity.jpg") },
 ];
 
 export function HighSchoolNews() {
@@ -367,7 +368,7 @@ export function UniversityRepresentative() {
   return (
     <section className="mx-auto w-[min(calc(100%-40px),1180px)] py-10 min-[800px]:py-16" aria-labelledby="university-representative-title">
       <Link href="/learn/high-school/university-representative/" className="group relative block h-[21.5rem] overflow-hidden border-8 border-transparent text-on-brand no-underline outline-none ring-inset focus-visible:ring-2 focus-visible:ring-brand-soft">
-        <Image src="/images/Done-188.jpg" alt="" fill sizes="(min-width: 800px) 1180px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-110 group-focus-visible:scale-110" />
+        <Image src={mediaUrl("/images/early-years-group-activity.jpg")} alt="" fill sizes="(min-width: 800px) 1180px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-110 group-focus-visible:scale-110" />
         <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
         <span className="absolute inset-2 border border-brand" aria-hidden="true" />
         <span className="absolute inset-0 bg-[url('/assets/intro-diamond-ornament.svg')] bg-[length:215%_auto] bg-center bg-no-repeat opacity-0 transition-[opacity,transform] duration-500 group-hover:scale-105 group-hover:opacity-40 group-focus-visible:scale-105 group-focus-visible:opacity-40" aria-hidden="true" />
@@ -396,9 +397,9 @@ export function UniversityLogoMarquee() {
 }
 
 const promotions = [
-  { title: "Join us: Admissions", href: "/join/admissions/", image: "/images/Done-188.jpg", variant: "yellow" as const },
-  { title: "Activities Program", href: "/experience/activities/", image: "/images/Done-192.jpg", variant: "green" as const },
-  { title: "The IB at MHIS", href: "/learn/ib/", image: "/images/Done-173.jpg", variant: "yellow" as const },
+  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), variant: "yellow" as const },
+  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), variant: "green" as const },
+  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/student-ice-cream-event.jpg"), variant: "yellow" as const },
 ];
 
 export function HighSchoolPromotions() {

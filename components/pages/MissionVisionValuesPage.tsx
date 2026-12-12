@@ -8,6 +8,7 @@ import {
   StrategicPlanAccordion,
 } from "@/components/sections/MissionVisionValuesSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const exploreNavigation = siteNavigation.find((item) => item.href === "/explore/");
 const secondaryItems = exploreNavigation?.children ?? [];
@@ -16,7 +17,7 @@ export function MissionVisionValuesPage() {
   return (
     <main id="main-content" className="mission-values-page bg-surface text-ink">
       <ImageHeroSlideshow
-        slides={[{ image: "/images/DSC01093.JPG", alt: "Students learning at MHIS" }]}
+        slides={[{ image: mediaUrl("/images/family-sports-bench.jpg"), alt: "Students learning at MHIS" }]}
         ariaLabel="Mission, Vision and Values"
         showControls={false}
         fullViewport={false}
@@ -43,7 +44,7 @@ export function MissionVisionValuesPage() {
           list={["Take care of myself.", "Take care of others.", "Take care of this place."]}
           media={{
             type: "image",
-            src: "/images/Done-188.jpg",
+            src: mediaUrl("/images/early-years-group-activity.jpg"),
             alt: "Students taking part in the MHIS community",
           }}
           reverse

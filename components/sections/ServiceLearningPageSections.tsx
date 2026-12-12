@@ -4,18 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media";
 
 const storyItems = [
-  { title: "Impact Beyond the Classroom: Exploring TUTs at MHIS", date: "Sep 10, 2026", datetime: "2026-09-10", image: "/images/Done-172.jpg" },
-  { title: "How a Sheep on Campus is Enhancing the MHIS Scholarship Program", date: "Sep 3, 2026", datetime: "2026-09-03", image: "/images/Done-174.jpg" },
-  { title: "Breaking the Stigma: Students Take Action to Raise Awareness on Menstrual Health", date: "May 21, 2026", datetime: "2026-05-21", image: "/images/Done-180.jpg" },
-  { title: "MHIS Community Donates 400,000 ETB to Support Children with Cancer", date: "Mar 24, 2026", datetime: "2026-03-24", image: "/images/Done-188.jpg" },
-  { title: "Reflection to Responsibility: Students Dig Deep at Global Service Summit", date: "Nov 18, 2025", datetime: "2025-11-18", image: "/images/Done-194.jpg" },
-  { title: "Student Leadership Creates Local Impact and Regional Inspiration", date: "Oct 9, 2025", datetime: "2025-10-09", image: "/images/Done-192.jpg" },
-  { title: "Egyptian Studies Class Makes Donation to Support Orphanages", date: "May 19, 2025", datetime: "2025-05-19", image: "/images/Done-173.jpg" },
-  { title: "Empowering Innovation: MHIS Student Brings 3D-Printed Hope", date: "Apr 14, 2025", datetime: "2025-04-14", image: "/images/Done-185.jpg" },
-  { title: "Muralist Brings Inspiration, Celebration, Legacy to MHIS Walls", date: "Mar 11, 2025", datetime: "2025-03-11", image: "/images/Done-179.jpg" },
-  { title: "Community Cultivates Change Through Urban Farming at Brook Hills", date: "Feb 6, 2025", datetime: "2025-02-06", image: "/images/Done-214.jpg" },
+  { title: "Impact Beyond the Classroom: Exploring TUTs at MHIS", date: "Sep 10, 2026", datetime: "2026-09-10", image: mediaUrl("/images/school-community-event.jpg") },
+  { title: "How a Sheep on Campus is Enhancing the MHIS Scholarship Program", date: "Sep 3, 2026", datetime: "2026-09-03", image: mediaUrl("/images/middle-school-students-group.jpg") },
+  { title: "Breaking the Stigma: Students Take Action to Raise Awareness on Menstrual Health", date: "May 21, 2026", datetime: "2026-05-21", image: mediaUrl("/images/elementary-student-play-area.jpg") },
+  { title: "MHIS Community Donates 400,000 ETB to Support Children with Cancer", date: "Mar 24, 2026", datetime: "2026-03-24", image: mediaUrl("/images/early-years-group-activity.jpg") },
+  { title: "Reflection to Responsibility: Students Dig Deep at Global Service Summit", date: "Nov 18, 2025", datetime: "2025-11-18", image: mediaUrl("/images/elementary-friends-event.jpg") },
+  { title: "Student Leadership Creates Local Impact and Regional Inspiration", date: "Oct 9, 2025", datetime: "2025-10-09", image: mediaUrl("/images/elementary-friends-play-area.jpg") },
+  { title: "Egyptian Studies Class Makes Donation to Support Orphanages", date: "May 19, 2025", datetime: "2025-05-19", image: mediaUrl("/images/student-ice-cream-event.jpg") },
+  { title: "Empowering Innovation: MHIS Student Brings 3D-Printed Hope", date: "Apr 14, 2025", datetime: "2025-04-14", image: mediaUrl("/images/elementary-students-play-area.jpg") },
+  { title: "Muralist Brings Inspiration, Celebration, Legacy to MHIS Walls", date: "Mar 11, 2025", datetime: "2025-03-11", image: mediaUrl("/images/elementary-student-inflatable-play.jpg") },
+  { title: "Community Cultivates Change Through Urban Farming at Brook Hills", date: "Feb 6, 2025", datetime: "2025-02-06", image: mediaUrl("/images/students-community-heart-activity.jpg") },
 ] as const;
 
 export function ServiceLearningIntroduction() {
@@ -135,7 +136,7 @@ export function ServiceClubs() {
 export function ServiceFeatureImage() {
   return (
     <section className="w-full overflow-hidden py-8 min-[800px]:py-14" aria-label="MHIS students participating in community service">
-      <Image src="/images/Done-214.jpg" alt="MHIS students participating in community service" width={1600} height={800} className="block h-[clamp(280px,50vw,650px)] w-full object-cover object-center" />
+      <Image src={mediaUrl("/images/students-community-heart-activity.jpg")} alt="MHIS students participating in community service" width={1600} height={800} className="block h-[clamp(280px,50vw,650px)] w-full object-cover object-center" />
     </section>
   );
 }

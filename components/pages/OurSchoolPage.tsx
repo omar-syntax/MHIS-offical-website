@@ -13,6 +13,7 @@ import {
   type SchoolImageButton,
 } from "@/components/sections/SchoolPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const exploreNavigation = siteNavigation.find((item) => item.href === "/explore/");
 const secondaryItems = exploreNavigation?.children ?? [];
@@ -21,13 +22,13 @@ const missionLinks: readonly SchoolImageButton[] = [
   {
     title: "Mission & Vision",
     href: "/explore/ics-way/",
-    image: "/images/DSC01142.JPG",
+    image: mediaUrl("/images/elementary-block-building.jpg"),
     variant: "green",
   },
   {
     title: "Learning at MHIS",
     href: "/learn/",
-    image: "/images/Done-180.jpg",
+    image: mediaUrl("/images/elementary-student-play-area.jpg"),
     variant: "yellow",
   },
 ];
@@ -36,13 +37,13 @@ const communityLinks: readonly SchoolImageButton[] = [
   {
     title: "Our Community",
     href: "/experience/parent-community/",
-    image: "/images/Done-174.jpg",
+    image: mediaUrl("/images/middle-school-students-group.jpg"),
     variant: "yellow",
   },
   {
     title: "Our History",
     href: "/explore/history/",
-    image: "/images/Done-192.jpg",
+    image: mediaUrl("/images/elementary-friends-play-area.jpg"),
     variant: "green",
   },
 ];
@@ -56,10 +57,10 @@ const letterParagraphs = [
 ];
 
 const accreditationLogos = [
-  { label: "International Baccalaureate", image: "/images/ib-world-school-logo-2-colour.png", href: "https://www.ibo.org/about-the-ib" },
-  { label: "IB Primary Years Programme", image: "/images/pyp-programme-logo-en.png", href: "https://www.ibo.org/programmes/primary-years-programme/" },
-  { label: "IB Middle Years Programme", image: "/images/myp-programme-logo-en.png", href: "https://www.ibo.org/programmes/middle-years-programme/" },
-  { label: "IB Diploma Programme", image: "/images/dp-programme-logo-en.png", href: "https://www.ibo.org/programmes/diploma-programme/" },
+  { label: "International Baccalaureate", image: mediaUrl("/images/ib-world-school-logo.png"), href: "https://www.ibo.org/about-the-ib" },
+  { label: "IB Primary Years Programme", image: mediaUrl("/images/ib-pyp-programme-logo.png"), href: "https://www.ibo.org/programmes/primary-years-programme/" },
+  { label: "IB Middle Years Programme", image: mediaUrl("/images/ib-myp-programme-logo.png"), href: "https://www.ibo.org/programmes/middle-years-programme/" },
+  { label: "IB Diploma Programme", image: mediaUrl("/images/ib-dp-programme-logo.png"), href: "https://www.ibo.org/programmes/diploma-programme/" },
 ];
 
 const ctas = [
@@ -69,9 +70,9 @@ const ctas = [
 ];
 
 const defaultHeroSlides: readonly ImageHeroSlide[] = [
-  { image: "/images/DSC01156.JPG", alt: "Students enjoying the MHIS campus" },
-  { image: "/images/DSC01444.JPG", alt: "Students spending time on the MHIS campus" },
-  { image: "/images/DSC01340.JPG", alt: "The MHIS campus garden" },
+  { image: mediaUrl("/images/elementary-ball-pit-play.jpg"), alt: "Students enjoying the MHIS campus" },
+  { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "Students spending time on the MHIS campus" },
+  { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus garden" },
 ];
 
 type OurSchoolPageProps = {
@@ -105,16 +106,16 @@ export function OurSchoolPage({ heroSlides = defaultHeroSlides }: OurSchoolPageP
           ]}
           media={{
             type: "video",
-            src: "/videos/mhis-video.mp4",
-            poster: "/images/Done-172.jpg",
+            src: mediaUrl("/videos/mhis-video.mp4"),
+            poster: mediaUrl("/images/school-community-event.jpg"),
             ariaLabel: "Welcome to MHIS",
           }}
           spacing="wide"
         />
 
-        <SchoolLetter paragraphs={letterParagraphs} portrait="/images/photo.png" caption="MHIS Leadership, Head of School" />
+        <SchoolLetter paragraphs={letterParagraphs} portrait={mediaUrl("/images/students-sports-bench.png")} caption="MHIS Leadership, Head of School" />
 
-        <SchoolCampusVideo poster="/images/DSC01444.JPG" source={{ src: "/videos/mhis-video.mp4", type: "video/mp4" }} />
+        <SchoolCampusVideo poster={mediaUrl("/images/student-school-event-smile.jpg")} source={{ src: mediaUrl("/videos/mhis-video.mp4"), type: "video/mp4" }} />
 
         <SchoolImageButtonGrid title="Mission and learning" items={missionLinks} />
         <SchoolImageButtonGrid title="Community and history" items={communityLinks} />

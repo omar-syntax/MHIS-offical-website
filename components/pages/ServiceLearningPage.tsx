@@ -9,6 +9,7 @@ import {
   ServiceStories,
 } from "@/components/sections/ServiceLearningPageSections";
 import { siteNavigation } from "@/lib/navigation";
+import { mediaUrl } from "@/lib/media";
 
 const learnNavigation = siteNavigation.find((item) => item.href === "/learn/");
 const secondaryItems = learnNavigation?.children ?? [];
@@ -17,7 +18,7 @@ export function ServiceLearningPage() {
   return (
     <main id="main-content" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
-        slides={[{ image: "/images/Done-214.jpg", alt: "Students participating in service learning" }]}
+        slides={[{ image: mediaUrl("/images/students-community-heart-activity.jpg"), alt: "Students participating in service learning" }]}
         ariaLabel="Service Learning"
         showControls={false}
         showArrows={false}

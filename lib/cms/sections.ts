@@ -1,5 +1,6 @@
 import { uid } from "@/lib/cms/format";
 import type { PageSection, SectionItem, SectionType } from "@/lib/cms/types";
+import { mediaUrl } from "@/lib/media";
 
 export type SectionDefinition = {
   type: SectionType;
@@ -168,7 +169,7 @@ export function createSection(type: SectionType): PageSection {
         ...base,
         title: "A page title that carries the section",
         subtitle: "One supporting sentence that explains why this page matters.",
-        image: "/images/DSC01444.JPG",
+        image: mediaUrl("/images/student-school-event-smile.jpg"),
         ctaLabel: "Learn more",
         ctaHref: "/join/admissions/",
       };
@@ -185,7 +186,7 @@ export function createSection(type: SectionType): PageSection {
         title: "A story told in two halves",
         body:
           "<p>Pair one decisive photograph with the words that explain it. This section works best when the image carries as much of the message as the copy.</p>",
-        image: "/images/Done-173.jpg",
+        image: mediaUrl("/images/student-ice-cream-event.jpg"),
         ctaLabel: "Read more",
         ctaHref: "/explore/our-school/",
       };
@@ -257,9 +258,9 @@ export function createSection(type: SectionType): PageSection {
         ...base,
         title: "A look inside the school",
         items: [
-          item({ image: "/images/Done-185.jpg", description: "Learning in the elementary years" }),
-          item({ image: "/images/Done-214.jpg", description: "Languages and diversity" }),
-          item({ image: "/images/DSC01156.JPG", description: "Campus life" }),
+          item({ image: mediaUrl("/images/elementary-students-play-area.jpg"), description: "Learning in the elementary years" }),
+          item({ image: mediaUrl("/images/students-community-heart-activity.jpg"), description: "Languages and diversity" }),
+          item({ image: mediaUrl("/images/elementary-ball-pit-play.jpg"), description: "Campus life" }),
         ],
       };
     case "video":
@@ -267,7 +268,7 @@ export function createSection(type: SectionType): PageSection {
         ...base,
         title: "See the campus",
         subtitle: "A short film made with the MHIS community.",
-        image: "/images/photo.png",
+        image: mediaUrl("/images/students-sports-bench.png"),
         ctaHref: "",
       };
     case "documents":
@@ -314,7 +315,7 @@ export function createBlankItem(type: SectionType): SectionItem {
     case "stats":
       return item({ value: "00", title: "Label" });
     case "gallery":
-      return item({ image: "/images/DSC01444.JPG", description: "Photo caption" });
+      return item({ image: mediaUrl("/images/student-school-event-smile.jpg"), description: "Photo caption" });
     default:
       return item({ title: "New item", description: "Add a short description." });
   }
