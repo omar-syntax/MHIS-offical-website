@@ -1,0 +1,737 @@
+# PRD — MHIS Website
+
+**Client:** Manaret Heliopolis International School (MHIS)  
+**Developer:** Omar Mohamed Gad  
+**Stack:** Next.js 15 · TypeScript · Tailwind CSS v4 · Firebase · Cloudflare  
+**Date:** November 2026  
+**Status:** Ready for Development
+
+---
+
+## 1. Product Overview
+
+Official website and bespoke CMS for Manaret Heliopolis International School (MHIS) — a private IB World School in Nasr City, Cairo, Egypt.
+
+The website is MHIS's primary digital touchpoint for prospective and current families, students, and the broader community. It must project institutional prestige, communicate academic excellence across three IB programmes, and provide frictionless access to information and services — all consistent with the MHIS Brand Book.
+
+The CMS gives the school's administrative team full independence to manage every piece of website content — creating, editing, drafting, and publishing pages — without any developer intervention. At its core is a hybrid Template + Section Builder system: each page starts from a template that defines its fixed structure, and admins can freely add, reorder, and configure optional sections, with live preview before publishing.
+
+---
+
+## 2. Goals & Success Metrics
+
+| Metric | Target |
+|---|---|
+| Lighthouse Performance (mobile) | ≥ 90 |
+| Lighthouse SEO score | ≥ 95 |
+| LCP | < 2.5s on mobile |
+| CLS | < 0.1 |
+| Time to publish a new page (CMS) | < 10 min |
+| Time to update existing content | < 3 min |
+| Responsiveness | 100% — 360px → 1440px+ |
+| Uptime | 99.9% |
+
+---
+
+## 3. Target Users
+
+### Prospective Parents
+Primary audience. Evaluating MHIS for their child — high-stakes decision.  
+**Needs:** IB programmes, admissions, fees, facilities, gallery, contact.  
+**Behaviour:** Mobile-first, compares schools, looks for accreditations and social proof.
+
+### Current Parents
+Already enrolled. Need fast access to resources and updates.  
+**Needs:** News, events, documents, Classter & Toddle links, contact.
+
+### Students
+Primarily secondary. Looking for school life content.  
+**Needs:** Activities, student council, events, gallery, extracurriculars.
+
+### General Visitors & Media
+Need a quick authoritative overview.  
+**Needs:** About, mission & values, leadership, accreditations, contact.
+
+### CMS Admins (School Staff)
+Non-technical staff managing content independently.  
+**Needs:** Page editor, template selection, section builder, media upload, draft/publish control.
+
+---
+
+## 4. Site Architecture & URL Map
+
+### Main Navigation
+
+```text
+Home  /
+│
+├── Explore  /explore/
+│   ├── Our School                 /explore/our-school/
+│   ├── Mission, Vision & Values   /explore/ics-way/
+│   ├── History                    /explore/history/
+│   ├── Leadership                 /explore/leadership/
+│   ├── Governance                 /explore/governance/
+│   └── Safeguarding               /explore/safeguarding/
+│
+├── Join  /join/
+│   ├── Admissions                 /join/admissions/
+│   │   └── Tuition                /join/admissions/tuition/
+│   └── Careers                    /join/careers/
+│
+├── Learn  /learn/
+│   ├── Elementary School          /learn/elementary/
+│   ├── Middle School              /learn/middle-school/
+│   ├── High School                /learn/high-school/
+│   │   └── University Rep.        /learn/high-school/university-representative/
+│   ├── International Baccalaureate /learn/ib/
+│   ├── Student Support Services   /learn/student-support/
+│   ├── Service Learning           /learn/service-learning/
+│   └── Scholarship                /learn/scholarship/
+│
+├── Experience  /experience/
+│   ├── Activities                 /experience/activities/
+│   ├── Our Campus                 /experience/our-campus/
+│   ├── Parent Community           /experience/parent-community/
+│   ├── Host Country               /experience/host-country/
+│   └── Trips & Travel             /experience/trips/
+│
+└── Connect  /connect/
+    ├── Alumni                     /connect/alumni/
+    ├── School News                /connect/news-stories/
+    │   ├── MHIS News              /connect/news-stories/ics-news/
+    │   └── [post]                 /connect/news-stories/[slug]/
+    ├── Social Media               /connect/social-media/
+    └── Contact                    /connect/contact/
+```
+
+### Page Purpose Map
+
+| Page | What it presents |
+|---|---|
+| Home | Hero/slideshow, quick links to five sections, latest news, social links |
+| Explore landing | School overview with links to sub-pages |
+| Our School | General school profile |
+| Mission, Vision & Values | Mission statement, vision, values |
+| History | School history and milestones |
+| Leadership | Leadership team |
+| Governance | Governance structure |
+| Safeguarding | Child protection information |
+| Join landing | Admissions and careers entry point |
+| Admissions | How to apply — "Apply" header CTA points here |
+| Tuition | Fee information |
+| Careers | Staff careers — "Careers" header CTA points here |
+| Learn landing | Overview of academic programmes |
+| Elementary / Middle / High School | Programme details by grade level |
+| University Representative | University visits and rep information |
+| International Baccalaureate | IB programme information |
+| Student Support Services | Support and wellbeing services |
+| Service Learning | Service learning programme |
+| Scholarship | Scholarship information |
+| Experience landing | Life beyond the classroom |
+| Activities | Extracurricular activities |
+| Our Campus | Campus facilities and tour |
+| Parent Community | Parent involvement and community |
+| Host Country | Life in Egypt / host country |
+| Trips & Travel | School trips and travel |
+| Connect landing | News, alumni, social channels |
+| Alumni | Alumni community |
+| School News | News listing and individual posts |
+| Social Media | Official social channels |
+| Contact | Contact details and form |
+
+### Utility & System Pages
+
+| URL | Purpose |
+|---|---|
+| `/calendar/` | School calendar |
+| `/search-results/` | Search results |
+| `/login/` | Login |
+| `/privacy-policy/` | Privacy policy |
+| `/accessibility-statement/` | Accessibility statement |
+| `/site-map/` | Full site map (auto-generated from nav hierarchy) |
+| `/404-page-not-found/` | Custom 404 |
+| `/parentportal/` | Parent portal (external link target) |
+| `/vidigami/` | Photo portal |
+| `/website-instructions/` | CMS instructions |
+| `/nav-cta-header-apply/` | Apply CTA alias → /join/admissions/ |
+| `/nav-cta-header-careers/` | Careers CTA alias → /join/careers/ |
+| `/nav-cta-header-portal/` | Portal CTA alias |
+| `/nav-cta-header-virtual-tour/` | Virtual tour CTA alias |
+
+### Header CTAs
+Apply → `/join/admissions/` · Careers → `/join/careers/` · Portal → external · Virtual Tour
+
+### Footer
+**Accreditations:** IB, CIS, MSA, AISA, College Board, SENIA, SPAN  
+**Utility links:** Accessibility, Admissions, Calendar, Privacy Policy, Site Map  
+**Social:** Facebook, LinkedIn (Instagram & Portal as placeholder links)
+
+> **Architecture rule:** Define the full hierarchy once in `lib/navigation.ts` as a typed array. Generate the header, dropdowns, in-section menu, breadcrumbs, footer, and `/site-map/` from it automatically.
+
+---
+
+## 5. Design System
+
+### 5.1 Color Tokens
+
+| Token | Value | Usage |
+|---|---|---|
+| `--color-ink` | `#253B3B` | Body text, every heading, dark button bg, footer, dark surfaces |
+| `--color-brand` | `#2D8988` | Links, hover states, active nav, primary/strong buttons |
+| `--color-brand-strong` | `#1E6B6A` | Pressed/dark teal — hover of strong button |
+| `--color-brand-soft` | `#5AACAB` | Default button bg, active states, hover of dark buttons |
+| `--color-brand-wash` | `#EAF4F4` | Pale teal panels, subtle buttons, accordion panels |
+| `--color-surface` | `#FFFFFF` | Page bg, white button, text on teal or ink |
+| `--color-surface-subtle` | `#F4F4F5` | Neutral panels in widgets and utility areas |
+| `--color-ink-muted` | `#636363` | Captions, breadcrumbs, secondary text |
+| `--color-line` | `#CFCFCF` | Borders, dividers, input placeholders |
+| `--color-on-brand` | `#FFFFFF` | Text and icons on teal or ink backgrounds |
+| `--color-flag-red` | `#CE1126` | **Only** the Egyptian flag header CTA |
+| `--color-flag-gold` | `#C09300` | **Only** the Egyptian flag header CTA |
+| `--color-flag-ink` | `#000000` | **Only** the Egyptian flag header CTA |
+
+> Never use Tailwind's default red/yellow/blue palette for buttons. Flag colours are the single exception.
+
+### 5.2 Semantic Button Tokens
+
+| Token | Value |
+|---|---|
+| `--color-action` | `#5AACAB` |
+| `--color-action-hover` | `#2D8988` |
+| `--color-action-ink` | `#253B3B` |
+| `--color-action-strong` | `#2D8988` |
+| `--color-action-strong-hover` | `#1E6B6A` |
+| `--color-action-on-strong` | `#FFFFFF` |
+| `--color-action-subtle` | `#EAF4F4` |
+
+### 5.3 Typography
+
+| Role | Font | Size / Weight | Usage |
+|---|---|---|---|
+| Display / Headings | `"Times New Roman", Times, Georgia, serif` | H1 60px · H2 40px · H3 28px · H4 22px · H5 18px · H6 16px — weight **400** | All h1–h6, page titles, section headings |
+| Body | `"Times New Roman", Times, Georgia, serif` | 16px / 26px line-height, weight 400 | Paragraphs, lists, general content |
+| UI / Labels | `"Century Gothic", "Avant Garde", "Trebuchet MS", sans-serif` | 14px, weight **700**, uppercase, centred | Buttons, nav labels, form controls |
+
+> **Critical rules:**
+> - Headings are weight **400** — never bold
+> - Only UI/button text is **700**
+> - H2 has **2px letter-spacing** on desktop (removed on mobile)
+> - Mobile heading sizes: H1 40px · H2 31px · H3 24px · H4 20px
+> - Button padding: `13px 23px 10px`
+
+### 5.4 Spacing
+
+Base unit: **5px**
+
+| Tailwind class | Value |
+|---|---|
+| `p-1` | 5px |
+| `p-2` | 10px |
+| `p-4` | 20px |
+| `p-6` | 30px |
+| `p-8` | 40px |
+| `p-10` | 50px |
+| `p-12` | 60px |
+
+Named spacing tokens: `xs=5px` · `sm=10px` · `md=20px` · `lg=30px` · `xl=40px` · `2xl=50px` · `3xl=60px`
+
+### 5.5 Layout
+
+| Token | Value |
+|---|---|
+| `--container-content` | `1180px` |
+| `--container-wide` | `1204px` |
+| `--container-page` | `1440px` |
+
+### 5.6 Border Radius
+
+| Token | Value | Usage |
+|---|---|---|
+| `--radius-none` | `0` | Most elements — design is mostly square |
+| `--radius-xs` | `3px` | Small controls |
+| `--radius-control` | `8px` | Inputs, dropdowns |
+| `--radius-card` | `10px` | Cards |
+| `--radius-pill` | `300px` | Pill buttons |
+
+### 5.7 Breakpoints
+
+| Name | Value |
+|---|---|
+| `mobile` | 393px |
+| `phablet` | 500px |
+| `tablet` | 800px |
+| `desktop` | 1000px |
+| `wide` | 1220px |
+| `xwide` | 1440px |
+
+### 5.8 Motion & Elevation
+
+| Token | Value | Usage |
+|---|---|---|
+| Standard transition | `0.3s ease` | Nav, cards, slideshows — opacity, transform, colour, bg |
+| UI transition | `0.4s ease` | Button/link colour and background |
+| `--shadow-hairline` | `0 1px 0 0 #CFCFCF` | Subtle separators |
+| `--shadow-card` | `0 12px 13px 19.3px rgba(0,0,0,.25)` | Raised cards |
+| `--shadow-overlay` | `0 16px 31.6px 0 rgba(0,0,0,.25)` | Modals and overlays |
+
+> Keep visible `:focus` states on all interactive elements.
+
+### 5.9 Button Variants
+
+| Variant | Utilities |
+|---|---|
+| Default | `bg-action text-action-ink hover:bg-action-hover` |
+| Strong | `bg-action-strong text-action-on-strong hover:bg-action-strong-hover` |
+| Brand | `bg-brand text-ink hover:bg-brand-soft` |
+| Subtle | `bg-action-subtle text-ink` |
+| Dark | `bg-ink text-surface hover:text-brand-soft` |
+| White | `bg-surface text-ink hover:bg-brand-soft` |
+
+### 5.10 Tailwind v4 globals.css
+
+```css
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand:        #2d8988;
+  --color-brand-strong: #1e6b6a;
+  --color-brand-soft:   #5aacab;
+  --color-brand-wash:   #eaf4f4;
+
+  /* Ink and neutrals */
+  --color-ink:            #253b3b;
+  --color-ink-muted:      #636363;
+  --color-line:           #cfcfcf;
+  --color-surface:        #ffffff;
+  --color-surface-subtle: #f4f4f5;
+  --color-on-brand:       #ffffff;
+
+  /* Flag CTA only */
+  --color-flag-red:  #ce1126;
+  --color-flag-gold: #c09300;
+  --color-flag-ink:  #000000;
+
+  /* Semantic button roles */
+  --color-action:              #5aacab;
+  --color-action-hover:        #2d8988;
+  --color-action-ink:          #253b3b;
+  --color-action-strong:       #2d8988;
+  --color-action-strong-hover: #1e6b6a;
+  --color-action-on-strong:    #ffffff;
+  --color-action-subtle:       #eaf4f4;
+
+  /* Fonts */
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-body:    "Times New Roman", Times, Georgia, serif;
+  --font-ui:      "Century Gothic", "Avant Garde", "Trebuchet MS", sans-serif;
+  --font-widget:  "Outfit", "Lato", sans-serif;
+  --font-icon:    "IcoMoon", sans-serif;
+
+  /* Type scale */
+  --text-display: 60px; --text-display--line-height: 1.4;
+  --text-h1: 60px;      --text-h1--line-height: 1.4;
+  --text-h2: 40px;      --text-h2--line-height: 1.4;
+                        --text-h2--letter-spacing: 2px;
+  --text-h3: 28px;      --text-h3--line-height: 1.4;
+  --text-h4: 22px;      --text-h4--line-height: 1.4;
+  --text-h5: 18px;      --text-h5--line-height: 1.4;
+  --text-h6: 16px;      --text-h6--line-height: 1.4;
+  --text-body:    16px; --text-body--line-height: 26px;
+  --text-ui:      14px; --text-ui--line-height: 1.4;
+  --text-caption: 12px; --text-caption--line-height: 1.4;
+
+  /* Spacing (5px base) */
+  --spacing: 5px;
+  --spacing-xs:  5px;
+  --spacing-sm:  10px;
+  --spacing-md:  20px;
+  --spacing-lg:  30px;
+  --spacing-xl:  40px;
+  --spacing-2xl: 50px;
+  --spacing-3xl: 60px;
+  --spacing-button-x:      23px;
+  --spacing-button-top:    13px;
+  --spacing-button-bottom: 10px;
+
+  /* Radii */
+  --radius-none:    0;
+  --radius-xs:      3px;
+  --radius-control: 8px;
+  --radius-card:    10px;
+  --radius-pill:    300px;
+
+  /* Containers */
+  --container-content: 1180px;
+  --container-wide:    1204px;
+  --container-page:    1440px;
+
+  /* Breakpoints */
+  --breakpoint-mobile:  393px;
+  --breakpoint-phablet: 500px;
+  --breakpoint-tablet:  800px;
+  --breakpoint-desktop: 1000px;
+  --breakpoint-wide:    1220px;
+  --breakpoint-xwide:   1440px;
+
+  /* Motion */
+  --ease-ui: ease;
+
+  /* Elevation */
+  --shadow-hairline: 0 1px 0 0 #cfcfcf;
+  --shadow-card:     0 12px 13px 19.3px rgb(0 0 0 / 0.25);
+  --shadow-overlay:  0 16px 31.6px 0 rgb(0 0 0 / 0.25);
+}
+
+@utility duration-fast { transition-duration: 300ms; }
+@utility duration-ui   { transition-duration: 400ms; }
+```
+
+---
+
+## 6. Page-by-Page Specifications
+
+### Home (/)
+
+Fixed layout. Purpose: immediate first impression, drive admissions enquiries and navigation into five sections.
+
+| # | Section | Description | Status |
+|---|---|---|---|
+| 1 | Hero / Slideshow | Full-bleed image slideshow. School name, tagline. Slide navigation arrows. Autoplay. | Fixed |
+| 2 | Five Section Quick Links | Cards for Explore, Join, Learn, Experience, Connect. Each: icon, label, link. | Fixed |
+| 3 | Latest News | Dynamic — 3 most recent published articles from CMS. | Dynamic |
+| 4 | Social Links | Links to official social channels with icons. | Fixed |
+
+### Section Landing Pages (×5)
+
+Applies to: `/explore/` · `/join/` · `/learn/` · `/experience/` · `/connect/`
+
+Each landing page has a consistent structure: hero banner, section overview paragraph, and a grid of cards linking to its sub-pages.
+
+### Learn — Programme Pages (×3+)
+
+Applies to: Elementary · Middle School · High School · IB · Student Support · Service Learning · Scholarship
+
+**Template: Programme Page**
+
+| Section | Status |
+|---|---|
+| Hero — stage title, grade range, background image | Fixed |
+| Programme Overview — description, age range, curriculum summary | Fixed |
+| Tabs Block — subjects, learning approach, outcomes | Optional |
+| Image Gallery — classroom and activity photos | Optional |
+| Documents List — guides, handbooks | Optional |
+| CTA Banner — link to Admissions | Optional |
+
+### News Listing (/connect/news-stories/)
+
+Auto-generated. All published articles, paginated. Filter by category. Each article: cover image, headline, date, excerpt, Read More link.
+
+### News Article (/connect/news-stories/[slug]/)
+
+| Section | Status |
+|---|---|
+| Article Header — cover image, title, date, category | Fixed |
+| Rich Text Body | Fixed |
+| Image Gallery | Optional |
+| Related News — 3 articles same category | Dynamic |
+
+### Admissions (/join/admissions/)
+
+| Section | Status |
+|---|---|
+| Hero | Fixed |
+| Rich Text — intro to process | Fixed |
+| Accordion — step-by-step application steps | Optional |
+| Documents List — required documents | Optional |
+| CTA Banner — book a visit | Fixed |
+
+### Careers (/join/careers/)
+
+| Section | Status |
+|---|---|
+| Hero | Fixed |
+| Rich Text — why work at MHIS | Fixed |
+| Open Positions — dynamic block from CMS Careers module | Dynamic |
+| CTA Banner — send CV | Fixed |
+
+### Contact (/connect/contact/)
+
+Fixed layout.
+- Contact info + embedded Google Map (side by side)
+- Contact form: name, email, phone, subject, message
+- Book a Visit form: name, email, preferred date, children, grade level
+- Social links bar
+- Hours: Sun–Wed 7:45 AM–2:30 PM · Thu 7:45 AM–12:30 PM
+
+---
+
+## 7. CMS Specification
+
+### Admin Panel
+
+Accessible at `/admin`. Protected by Firebase Auth. Only authorised school staff.
+
+### Admin Roles
+
+| Role | Permissions |
+|---|---|
+| Super Admin | Full access — pages, content, users, all modules, settings |
+| Content Editor | Create, edit, draft. Cannot delete pages. |
+| Media Manager | Media Library only |
+
+### CMS Modules
+
+| Module | Key Fields |
+|---|---|
+| Pages Manager | slug, title, SEO fields (meta title, description, OG image), template, status, section builder |
+| News Manager | title, slug, cover image, category, date, body (Rich Text), gallery, status |
+| Events Manager | title, date, time, location, cover image, description, documents, status |
+| Gallery Manager | albums with photos + captions |
+| Staff Manager | name, title, department, photo, bio |
+| Careers Manager | title, department, type, description, deadline, status (open/closed) |
+| Documents Manager | upload and tag downloadable files |
+| Media Library | centralised repository, search, filter, bulk operations |
+| Website Settings | contact info, social links, hours, Maps embed, accreditation logos |
+
+### Template System
+
+| Template | Use Cases | Fixed Sections |
+|---|---|---|
+| Standard Page | Most content pages | Hero |
+| Programme Page | Academic stage pages | Hero + Programme Overview |
+| Landing Page | Section landings, campaigns | Hero (full-screen) + CTA Banner |
+| News Article | All news articles | Article Header + Rich Text + Related News |
+| Event Page | All events | Event Header + Description |
+| Gallery Page | Photo gallery listing | Title + Album Grid |
+
+### Section Types
+
+| Type | Variants | Key Fields |
+|---|---|---|
+| Hero | full-screen / centered / split | title, subtitle, bg image/video, CTA |
+| Rich Text | narrow / wide / two-column | WYSIWYG body |
+| Image + Text | image-left / image-right / image-top | title, body, image, optional CTA |
+| Stats Row | light / dark / accent | repeatable: number + label |
+| Features Grid | 2-col / 3-col / 4-col | repeatable: title + description + icon |
+| Tabs Block | horizontal / vertical | repeatable: label + body + image |
+| Accordion | default / compact | repeatable: question + answer |
+| Image Gallery | grid / masonry / carousel | images + captions |
+| Video Section | full-width / contained | YouTube/Vimeo URL |
+| Documents List | default / compact | from Documents Manager |
+| CTA Banner | light / dark / accent | title, subtitle, button text + URL |
+| Staff Grid | grid / list | from Staff Manager, filter toggle |
+| Latest News *(Dynamic)* | 3-col / 2-col featured | count, category filter |
+| Open Positions *(Dynamic)* | card-list / table | department filter |
+
+### Live Preview & Publish Workflow
+
+- Two-panel editor — left: content form, right: real-time page preview
+- Preview updates as admin types — no manual refresh
+- Toggle Desktop / Tablet / Mobile preview modes
+- Section reorder via drag & drop — preview updates instantly
+- Statuses: **Draft** (not public) → **Published** (live) → **Archived** (hidden, not deleted)
+- Auto-save every 30 seconds to Draft
+- Version history — every published version saved, admin can restore any previous version
+- Soft delete — recoverable within 30 days
+
+---
+
+## 8. Technical Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Framework | Next.js 15 (App Router) | Routing, SSG/SSR, SEO, image optimisation |
+| Language | TypeScript | Type safety throughout |
+| Styling | Tailwind CSS v4 | All brand tokens in globals.css @theme block |
+| Hosting | Cloudflare Workers | Serverless edge deployment |
+| CDN | Cloudflare CDN | Asset delivery |
+| Storage | Cloudflare R2 | Images, documents, media uploads |
+| Database | Firebase Firestore | CMS content, pages, news, events |
+| Auth | Firebase Auth | CMS admin login and sessions |
+| Rich Text | TipTap | WYSIWYG editor in CMS |
+| Drag & Drop | dnd-kit | Section reordering in page builder |
+| Animations | Framer Motion | Scroll-triggered, hover, transitions |
+| Forms | Next.js API routes | Contact + appointment forms |
+| Analytics | Google Analytics 4 | Visitor tracking |
+
+### Project Structure
+
+```text
+mhis-website/
+├── app/
+│   ├── globals.css                    ← Tailwind v4 @theme tokens
+│   ├── layout.tsx                     ← Root layout: Navbar + Footer
+│   ├── page.tsx                       ← Home
+│   ├── explore/
+│   │   ├── page.tsx
+│   │   ├── our-school/page.tsx
+│   │   ├── ics-way/page.tsx
+│   │   ├── history/page.tsx
+│   │   ├── leadership/page.tsx
+│   │   ├── governance/page.tsx
+│   │   └── safeguarding/page.tsx
+│   ├── join/
+│   │   ├── page.tsx
+│   │   ├── admissions/
+│   │   │   ├── page.tsx
+│   │   │   └── tuition/page.tsx
+│   │   └── careers/page.tsx
+│   ├── learn/
+│   │   ├── page.tsx
+│   │   ├── elementary/page.tsx
+│   │   ├── middle-school/page.tsx
+│   │   ├── high-school/
+│   │   │   ├── page.tsx
+│   │   │   └── university-representative/page.tsx
+│   │   ├── ib/page.tsx
+│   │   ├── student-support/page.tsx
+│   │   ├── service-learning/page.tsx
+│   │   └── scholarship/page.tsx
+│   ├── experience/
+│   │   ├── page.tsx
+│   │   ├── activities/page.tsx
+│   │   ├── our-campus/page.tsx
+│   │   ├── parent-community/page.tsx
+│   │   ├── host-country/page.tsx
+│   │   └── trips/page.tsx
+│   ├── connect/
+│   │   ├── page.tsx
+│   │   ├── alumni/page.tsx
+│   │   ├── news-stories/
+│   │   │   ├── page.tsx
+│   │   │   ├── ics-news/page.tsx
+│   │   │   └── [slug]/page.tsx
+│   │   ├── social-media/page.tsx
+│   │   └── contact/page.tsx
+│   ├── calendar/page.tsx
+│   ├── search-results/page.tsx
+│   ├── login/page.tsx
+│   ├── privacy-policy/page.tsx
+│   ├── accessibility-statement/page.tsx
+│   ├── site-map/page.tsx
+│   ├── not-found.tsx
+│   └── admin/                         ← CMS (Firebase Auth protected)
+│
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── NavDropdown.tsx
+│   │   ├── MobileMenu.tsx
+│   │   └── Footer.tsx
+│   ├── sections/                      ← One file per section type
+│   │   ├── HeroSection.tsx
+│   │   ├── RichTextSection.tsx
+│   │   ├── ImageTextSection.tsx
+│   │   ├── StatsSection.tsx
+│   │   ├── FeaturesGrid.tsx
+│   │   ├── TabsBlock.tsx
+│   │   ├── AccordionSection.tsx
+│   │   ├── GallerySection.tsx
+│   │   ├── VideoSection.tsx
+│   │   ├── DocumentsListSection.tsx
+│   │   ├── CTABannerSection.tsx
+│   │   ├── StaffGridSection.tsx
+│   │   ├── LatestNewsSection.tsx
+│   │   ├── OpenPositionsSection.tsx
+│   │   └── SectionRenderer.tsx        ← Routes section.type → component
+│   ├── ui/
+│   │   ├── Button.tsx                 ← All 6 variants
+│   │   ├── Card.tsx
+│   │   ├── SectionLabel.tsx
+│   │   ├── Breadcrumb.tsx
+│   │   └── Tag.tsx
+│   └── motion/
+│       ├── FadeIn.tsx
+│       ├── SlideIn.tsx
+│       └── StaggerContainer.tsx
+│
+├── lib/
+│   ├── navigation.ts                  ← Single source: full hierarchy
+│   ├── constants/                     ← All text content, one file per page
+│   └── utils.ts
+│
+└── public/
+    ├── images/
+    ├── videos/
+    └── fonts/
+```
+
+---
+
+## 9. Non-Functional Requirements
+
+### Performance
+- Lighthouse Performance ≥ 90 · LCP < 2.5s on mobile · CLS < 0.1
+- Images served in WebP, lazy-loaded below fold · Hero images priority-loaded
+- Static content cached at Cloudflare edge
+
+### SEO
+- Configurable meta title, description, OG image per page (via CMS)
+- Canonical URLs on all pages
+- JSON-LD structured data on Home
+- Sitemap.xml auto-generated on every publish
+- Robots.txt: index all public pages, block /admin
+- Semantic HTML throughout — correct H1→H2→H3 hierarchy
+
+### Security
+- HTTPS via Cloudflare SSL (automatic)
+- CMS protected by Firebase Auth
+- Firestore writes restricted to authenticated admin sessions
+- Forms validated server-side before processing
+
+### Accessibility
+- WCAG 2.1 AA colour contrast on all text
+- Visible focus states on all interactive elements
+- Keyboard navigation throughout
+- Descriptive alt text on all images (managed via CMS Media Library)
+- Semantic HTML elements (nav, main, section, article, header, footer)
+- Fully responsive: 360px → 1440px+ · No horizontal scroll at any breakpoint
+
+---
+
+## 10. Implementation Plan
+
+| Day | Phase | Tasks | Output |
+|---|---|---|---|
+| 1 | Foundation | Next.js 15 setup · Tailwind v4 globals.css with all tokens · `lib/navigation.ts` hierarchy · folder structure · public assets | Clean project, all tokens defined |
+| 2 | Foundation | UI primitives (Button ×6, Card, SectionLabel, Breadcrumb) · Animation wrappers (FadeIn, SlideIn, StaggerContainer — 300ms/400ms) · Navbar + NavDropdown + MobileMenu + Footer — all from navigation.ts | Core components done |
+| 3 | Public Website | Home page (all 4 sections) · Five section landing pages · SectionRenderer component | Home + landings done |
+| 4 | Public Website | All content sub-pages · Dynamic routes for news [slug] · Utility pages (Calendar, Search, Privacy, Sitemap, 404) · URL aliases and redirects | Full site done |
+| 5 | CMS | Firebase Firestore + Auth · Admin dashboard (protected) · Pages Manager · Template Selector · Section Builder + dnd-kit drag & drop · Live Preview (desktop/tablet/mobile toggle) | CMS foundation |
+| 6 | CMS | News / Events / Gallery / Staff / Careers / Documents / Media Library / Website Settings · Draft–Publish workflow · Version history · Soft delete | CMS complete |
+| 7 | Launch | Visual QA · Animation QA · Lighthouse audit · Cloudflare Workers deployment · Domain + SSL · Admin training session | Site live 🚀 |
+| 8–10 | Buffer | School feedback · Revisions rounds 1 & 2 · Final SEO polish · Handover + source code delivery | Sign-off |
+
+---
+
+## 11. Build Rules
+
+1. Build all components from scratch — the design tokens are the only specification.
+2. All navigation generated from one typed array in `lib/navigation.ts`.
+3. Use teal tokens for all buttons — never Tailwind's default red/yellow/blue palette.
+4. Flag red `#CE1126` and gold `#C09300` used only in the header flag CTA.
+5. Headings are weight **400** — never bold. Only UI/button labels are **700** uppercase.
+6. Keep the **5px spacing base** and the **300ms/400ms ease** motion timings.
+7. Preserve visible `:focus` states on all interactive elements.
+8. All text content lives in `lib/constants/` — never hardcoded in components.
+9. Default to Server Components. Add `'use client'` only when genuinely needed.
+10. Push `'use client'` as deep as possible — keep parent components as Server Components.
+
+---
+
+## 12. Out of Scope
+
+- Online admissions application or student registration system
+- Classter SIS / Toddle LMS integration beyond links
+- Parent portal or secure family login
+- Payment gateway or fee collection
+- Mobile application (iOS or Android)
+- Arabic version of the website
+- Live chat or chatbot
+- Email newsletter or marketing automation
+- Social media integration beyond static links
+- Domain purchase or renewal (school's responsibility)
+- Professional email setup (school's responsibility)
+- Content not supplied by school before the agreed deadline
+- Second school website (separate contract)
