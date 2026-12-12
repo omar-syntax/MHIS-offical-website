@@ -99,7 +99,6 @@ export function AdmissionsApplicationAccordion() {
       ariaLabel="Application process"
       items={items}
       plain
-      showBottomRibbon={false}
     />
   );
 }
