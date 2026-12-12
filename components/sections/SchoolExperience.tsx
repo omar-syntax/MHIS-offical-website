@@ -211,7 +211,7 @@ export function SchoolExperience({
 
                 <div
                   id={`${id}-panel-body-${item.id}`}
-                  className={`relative h-auto max-h-0 overflow-hidden opacity-0 transition-[max-height,opacity,margin-bottom] duration-[600ms] ease-out min-[1000px]:h-[615px] min-[1000px]:max-h-none min-[1000px]:overflow-visible min-[1000px]:opacity-100 ${
+                  className={`relative bg-brand-wash h-auto max-h-0 overflow-hidden opacity-0 transition-[max-height,opacity,margin-bottom] duration-[600ms] ease-out min-[1000px]:h-[615px] min-[1000px]:max-h-none min-[1000px]:overflow-visible min-[1000px]:opacity-100 ${
                     active ? "mb-[10px] max-h-[1400px] opacity-100" : "mb-0"
                   }`}
                 >
