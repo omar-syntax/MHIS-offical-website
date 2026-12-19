@@ -51,7 +51,6 @@ function DiamondCardIcon({ name }: { readonly name: DiamondCardIconName }) {
 }
 
 function DiamondCard({ item, index }: { readonly item: DiamondCardCarouselItem; readonly index: number }) {
-  const titleClassName = item.title.length > 20 ? "text-[18px] leading-[19px]" : "text-[24px] leading-[23px]";
   const textColorClass = item.image ? "text-white" : "text-ink";
   const card = (
     <div className="group absolute left-1/2 top-1/2 h-[228px] w-[228px] -translate-x-1/2 -translate-y-1/2 rotate-45 outline-none">
@@ -74,10 +73,10 @@ function DiamondCard({ item, index }: { readonly item: DiamondCardCarouselItem; 
       <div className={`pointer-events-none absolute left-1/2 top-1/2 z-30 flex h-[322px] w-[322px] -translate-x-1/2 -translate-y-1/2 rotate-[-45deg] items-center justify-center text-center ${item.image ? "text-white" : "text-ink"}`}>
         <div className={`flex h-[180px] w-[170px] flex-col items-center justify-center ${item.start === "one" ? "scale-[1.9118] transition-transform duration-300 group-hover:scale-100 group-focus-within:scale-100" : ""}`}>
           {item.icon ? <DiamondCardIcon name={item.icon} /> : null}
-          {item.value ? <strong className="font-display text-[40px] font-normal leading-none text-brand-soft">{item.value}</strong> : null}
+          {item.value ? <strong className="font-ui text-[24px] font-extrabold leading-[23px] text-ink">{item.value}</strong> : null}
           {!item.iconOnly ? (
             <>
-              <h3 className={`mt-3 max-w-[170px] font-ui font-extrabold uppercase ${textColorClass} ${titleClassName}`}>
+              <h3 className={`mt-2 max-w-[170px] font-ui text-[14px] font-medium leading-5 normal-case ${textColorClass}`}>
                 {(item.titleLines ?? [item.title]).map((line, lineIndex) => <span key={`${line}-${lineIndex}`} className="block">{line}</span>)}
               </h3>
               <p className={`mt-2 max-w-[175px] overflow-hidden font-ui text-[14px] font-medium leading-5 ${textColorClass} ${item.start ? "max-h-0 opacity-0 transition-[max-height,opacity] duration-300 group-hover:max-h-[180px] group-hover:opacity-100 group-focus-within:max-h-[180px] group-focus-within:opacity-100" : ""}`}>
@@ -143,7 +142,7 @@ export function DiamondCardCarousel({ items, title = "Benefits for Overseas Hire
   }
 
   return (
-    <section className={`mt-20 w-full overflow-visible ${className}`.trim()} aria-labelledby={showHeading ? headingId : undefined} aria-label={showHeading ? undefined : ariaLabel}>
+    <section className={`diamond-card-carousel mt-20 w-full overflow-visible ${className}`.trim()} aria-labelledby={showHeading ? headingId : undefined} aria-label={showHeading ? undefined : ariaLabel}>
       {showHeading ? (
         <div className="text-center">
           <SectionHeading id={headingId}>{title}</SectionHeading>

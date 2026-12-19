@@ -146,7 +146,11 @@ export function SecondaryNavigation({ items, label = "Section navigation" }: Sec
           </ul>
         </nav>
       </div>
-    </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[url('/assets/ribbon-pattern.svg')] bg-repeat-x [background-position:center_center] [background-size:auto_12px]"
+      />
+      </div>
       <section className="relative z-10 mx-auto mt-5 block w-full max-w-[1180px] min-[800px]:hidden" aria-label={`${label} mobile`}>
         <div className="px-5">
           <div className="relative overflow-hidden rounded-[3px] bg-ink">

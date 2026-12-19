@@ -1,10 +1,10 @@
 
 
 import { FeaturedImageAccordion, type FeaturedImageAccordionItem } from "@/components/sections/FeaturedImageAccordion";
-import { ImageButton } from "@/components/ui/ImageButton";
+import { ImageButtonPostGrid, type ImageButtonPostGridItem } from "@/components/sections/ImageButtonPostGrid";
 import { FeaturedTitle } from "@/components/sections/FeaturedTitle";
 import { WideRibbonVideo } from "@/components/sections/WideRibbonVideo";
-import { PromotionCards } from "@/components/sections/PromotionCards";
+import { ImageNavigationGrid } from "@/components/sections/ImageNavigationGrid";
 import { mediaUrl } from "@/lib/media";
 
 const learningItems: readonly FeaturedImageAccordionItem[] = [
@@ -102,8 +102,8 @@ const elementaryWelcomeVideo = {
 
 export function ElementaryIntroduction() {
   return (
-    <section className="elementary-intro elementary-intro--featured" aria-labelledby="elementary-intro-title">
-      <div className="elementary-intro__inner">
+    <section className="featured-video-introduction featured-video-introduction--full-bleed" aria-labelledby="elementary-intro-title">
+      <div className="featured-video-introduction__inner">
         <FeaturedTitle title="Elementary School" subtitle="Discover MHIS" titleId="elementary-intro-title" />
 
         <WideRibbonVideo
@@ -134,35 +134,21 @@ export function ElementaryLearningApproaches() {
 
 
 
-type NewsItem = {
-  readonly title: string;
-  readonly date: string;
-  readonly dateTime: string;
-  readonly image: string;
-  readonly href: string;
-  readonly external?: boolean;
-};
+const elementaryNews: readonly ImageButtonPostGridItem[] = [
 
-const elementaryNews: readonly NewsItem[] = [
   {
     title: "Why Belonging Matters: Elementary School Edition",
-    date: "Nov 18 2026",
-    dateTime: "2026-11-18",
     image: mediaUrl("/images/elementary-students-event.jpg"),
     href: "/connect/news-stories/",
   },
   {
     title: "Watch Here: Learning Outside the Classroom with our Early Years Learners!",
-    date: "Nov 2 2026",
-    dateTime: "2026-11-02",
     image: mediaUrl("/images/elementary-student-play-area-3.jpg"),
     href: "https://www.instagram.com/p/DfHtsxhRqBz/",
     external: true,
   },
   {
     title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!",
-    date: "Oct 9 2026",
-    dateTime: "2026-10-09",
     image: mediaUrl("/images/students-community-heart-activity.jpg"),
     href: "https://www.instagram.com/p/DeRILadx7YU/",
     external: true,
@@ -172,35 +158,21 @@ const elementaryNews: readonly NewsItem[] = [
 
 export function ElementaryNews() {
   return (
-    <section className="elementary-news" aria-labelledby="elementary-news-title">
-      <h2 id="elementary-news-title">Elementary School News and Happenings</h2>
-      <div className="elementary-news__grid">
-        {elementaryNews.map((item) => (
-          <article key={item.title}>
-            <ImageButton
-              title={item.title}
-              description={item.date}
-              image={item.image}
-              href={item.href}
-              external={item.external}
-              className="elementary-news__card"
-            />
-          </article>
-        ))}
-      </div>
-      <button type="button" className="elementary-news__more">
-        More News
-      </button>
-    </section>
+    <ImageButtonPostGrid
+      title="Elementary School News and Happenings"
+      titleId="elementary-news-title"
+      items={elementaryNews}
+      moreHref="/connect/news-stories/"
+    />
   );
 }
 
 const promotions = [
-  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), variant: "yellow" as const },
-  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), variant: "green" as const },
-  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), variant: "yellow" as const },
+  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), alt: "MHIS admissions" },
+  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), alt: "MHIS students participating in activities" },
+  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), alt: "MHIS elementary students learning together" },
 ];
 
 export function ElementaryPromotions() {
-  return <PromotionCards items={promotions} ariaLabel="Elementary School links" className="elementary-promotions" />;
+  return <ImageNavigationGrid items={promotions} ariaLabel="Elementary School links" className="elementary-promotions mb-[120px]" />;
 }

@@ -17,7 +17,6 @@ type ImageHeroSlideshowProps = {
   readonly autoplayMs?: number;
   readonly showControls?: boolean;
   readonly showArrows?: boolean;
-  readonly showDots?: boolean;
   readonly pauseSide?: "left" | "right";
   readonly fullViewport?: boolean;
   readonly staticAspectRatio?: number;
@@ -43,7 +42,6 @@ export function ImageHeroSlideshow({
   autoplayMs = 10000,
   showControls = true,
   showArrows = true,
-  showDots = false,
   pauseSide = "left",
   fullViewport = true,
   staticAspectRatio = 2.057,
@@ -144,26 +142,6 @@ export function ImageHeroSlideshow({
               </div>
             ) : null}
 
-            {showDots ? (
-              <div className="hero-slide-dots pointer-events-auto absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 min-[550px]:bottom-5" aria-label="Choose slide">
-                {slides.map((slide, index) => {
-                  const isCurrent = index === activeIndex;
-
-                  return (
-                    <button
-                      key={slide.image}
-                      type="button"
-                      aria-label={`Show slide ${index + 1}`}
-                      aria-current={isCurrent ? "true" : undefined}
-                      className={`hero-slide-dot h-2 w-2 rounded-full border-0 p-0 transition-[background-color,transform] duration-fast ${
-                        isCurrent ? "scale-125 bg-ink" : "bg-[#cfcfcf]"
-                      }`}
-                      onClick={() => setActiveIndex(index)}
-                    />
-                  );
-                })}
-              </div>
-            ) : null}
           </div>
         ) : null}
       </div>

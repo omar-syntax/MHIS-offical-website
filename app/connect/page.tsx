@@ -1,7 +1,8 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import { ConnectPage } from "@/components/pages/ConnectPage";
+import { mainNavMetadata } from "@/components/pages/MainNavPage";
 
 export const metadata = mainNavMetadata("/connect/");
 
 export default function ConnectRoute() {
-  return <MainNavPage href="/connect/" />;
+  return <ConnectPage />;
 }

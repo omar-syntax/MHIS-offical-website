@@ -20,9 +20,10 @@ type CascadingMediaCarouselProps = {
   readonly title: string;
   readonly ariaLabel: string;
   readonly className?: string;
+  readonly headingClassName?: string;
 };
 
-export function CascadingMediaCarousel({ items, title, ariaLabel, className = "" }: CascadingMediaCarouselProps) {
+export function CascadingMediaCarousel({ items, title, ariaLabel, className = "", headingClassName = "" }: CascadingMediaCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [playerIndex, setPlayerIndex] = useState<number | null>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
@@ -49,7 +50,9 @@ export function CascadingMediaCarousel({ items, title, ariaLabel, className = ""
 
   return (
     <section className={`relative mt-24 overflow-x-clip overflow-y-visible pb-[108px] ${className}`.trim()} aria-label={ariaLabel}>
-      <div className="text-left"><SectionHeading>{title}</SectionHeading></div>
+      <div className="text-left">
+        <SectionHeading className={headingClassName}>{title}</SectionHeading>
+      </div>
       <div className="relative mx-auto mt-10 h-[594px] w-full max-w-[1200px] overflow-x-clip overflow-y-visible" style={{ perspective: "1200px" }}>
         <div className="absolute inset-0 flex items-center justify-center">
           {items.map((item, index) => {

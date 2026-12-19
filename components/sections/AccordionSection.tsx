@@ -13,11 +13,12 @@ type AccordionSectionProps = {
   readonly items: readonly AccordionSectionItem[];
   readonly ariaLabel: string;
   readonly idPrefix: string;
+  readonly defaultOpenId?: string | null;
   readonly className?: string;
 };
 
-export function AccordionSection({ items, ariaLabel, idPrefix, className = "" }: AccordionSectionProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
+export function AccordionSection({ items, ariaLabel, idPrefix, defaultOpenId = null, className = "" }: AccordionSectionProps) {
+  const [openId, setOpenId] = useState<string | null>(defaultOpenId);
 
   return (
     <section className={className} aria-label={ariaLabel}>

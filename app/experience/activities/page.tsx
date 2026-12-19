@@ -1,7 +1,8 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import { ActivitiesPage } from "@/components/pages/ActivitiesPage";
+import { mainNavMetadata } from "@/components/pages/MainNavPage";
 
 export const metadata = mainNavMetadata("/experience/activities/");
 
 export default function ActivitiesRoute() {
-  return <MainNavPage href="/experience/activities/" />;
+  return <ActivitiesPage />;
 }

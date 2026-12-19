@@ -159,7 +159,7 @@ export function Navbar() {
       <header
         ref={headerRef}
         className={`inset-x-0 top-0 z-[1000] text-on-brand transition-[background-color,transform] duration-[500ms] ease-out ${
-          stickyPossible ? "fixed" : "absolute"
+          stickyPossible ? "fixed" : isHome ? "absolute" : "relative"
         } ${
           stickyPossible
             ? stickyActive
@@ -284,7 +284,7 @@ export function Navbar() {
           />
         </div>
       </header>
-      {!isHome ? <div aria-hidden="true" className="h-[73px] min-[900px]:h-[117px]" /> : null}
+      {!isHome && stickyPossible ? <div aria-hidden="true" className="h-[64px] min-[900px]:h-[90px]" /> : null}
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} />
     </>

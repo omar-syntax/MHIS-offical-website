@@ -1,6 +1,7 @@
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
+import { ContentDivider } from "@/components/sections/ContentBlocks";
 import {
   MiddleSchoolIntroduction,
   MiddleSchoolLearningApproaches,
@@ -29,13 +30,13 @@ export function MiddleSchoolPage() {
       />
       <SecondaryNavigation items={secondaryItems} label="Learn section navigation" />
       <BreadcrumbNavigation items={[{ label: "Learn", href: "/learn/" }, { label: "Middle School" }]} />
+      <MiddleSchoolIntroduction />
+      <MiddleSchoolLearningApproaches />
       <div className="elementary-page__body">
-        <MiddleSchoolIntroduction />
-        <MiddleSchoolLearningApproaches />
         <MiddleSchoolPrincipalFeature />
         <MiddleSchoolStatistics />
         <MiddleSchoolTestimonials />
-        <div className="middle-school-divider" aria-hidden="true" />
+        <ContentDivider />
         <MiddleSchoolNews />
         <MiddleSchoolPromotions />
       </div>

@@ -1,9 +1,10 @@
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
+import { ContentDivider } from "@/components/sections/ContentBlocks";
+import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import {
   GraduationPathways,
-  HighSchoolDivider,
   HighSchoolDocuments,
   HighSchoolLearningAccordion,
   HighSchoolNews,
@@ -13,7 +14,6 @@ import {
   HighSchoolTestimonials,
   HighSchoolWelcome,
   IbCandidateDisclaimer,
-  UniversityLogoMarquee,
   UniversityRepresentative,
 } from "@/components/sections/HighSchoolPageSections";
 import { siteNavigation } from "@/lib/navigation";
@@ -36,18 +36,18 @@ export function HighSchoolPage() {
       <SecondaryNavigation items={secondaryItems} label="Learn section navigation" />
       <BreadcrumbNavigation items={[{ label: "Learn", href: "/learn/" }, { label: "High School" }]} />
 
-      <div className="pb-16">
-        <HighSchoolWelcome />
-        <HighSchoolDocuments />
-        <HighSchoolLearningAccordion />
-        <GraduationPathways />
-        <HighSchoolDivider />
+      <HighSchoolWelcome />
+      <HighSchoolDocuments />
+      <HighSchoolLearningAccordion />
+      <GraduationPathways />
+      <div className="elementary-page__body pb-16">
+        <ContentDivider />
         <HighSchoolPrincipalFeature />
         <HighSchoolStatistics />
         <HighSchoolTestimonials />
         <HighSchoolNews />
         <UniversityRepresentative />
-        <UniversityLogoMarquee />
+        <PartnersMarquee ariaLabel="University and learning partners" backgroundClassName="bg-transparent" />
         <HighSchoolPromotions />
         <IbCandidateDisclaimer />
       </div>

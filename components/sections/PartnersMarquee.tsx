@@ -20,6 +20,7 @@ type PartnersMarqueeProps = {
   readonly secondsPerLogo?: number;
   readonly ariaLabel?: string;
   readonly className?: string;
+  readonly backgroundClassName?: string;
 };
 
 function PartnerItem({ partner }: { partner: PartnerLogo }) {
@@ -67,6 +68,7 @@ export function PartnersMarquee({
   secondsPerLogo = 9,
   ariaLabel = "Our partners",
   className = "",
+  backgroundClassName = "bg-brand-wash",
 }: PartnersMarqueeProps) {
   const measureRef = useRef<HTMLDivElement>(null);
   const trackX = useMotionValue(0);
@@ -120,7 +122,7 @@ export function PartnersMarquee({
   return (
     <section
       aria-label={ariaLabel}
-      className={`relative z-[1] w-full bg-brand-wash pt-[max(88px,calc(88px_+_(98_-_88)_*_(100vw_-_393px)_/_(800_-_393)))] pb-[max(88px,calc(88px_+_(98_-_88)_*_(100vw_-_393px)_/_(800_-_393)))] min-[800px]:pt-[calc(98px_+_(109_-_98)_*_(100vw_-_800px)_/_(1220_-_800))] min-[800px]:pb-[calc(98px_+_(109_-_98)_*_(100vw_-_800px)_/_(1220_-_800))] min-[1220px]:pt-[109px] min-[1220px]:pb-[109px] ${className}`}
+      className={`relative z-[1] w-full ${backgroundClassName} pt-[max(88px,calc(88px_+_(98_-_88)_*_(100vw_-_393px)_/_(800_-_393)))] pb-[max(88px,calc(88px_+_(98_-_88)_*_(100vw_-_393px)_/_(800_-_393)))] min-[800px]:pt-[calc(98px_+_(109_-_98)_*_(100vw_-_800px)_/_(1220_-_800))] min-[800px]:pb-[calc(98px_+_(109_-_98)_*_(100vw_-_800px)_/_(1220_-_800))] min-[1220px]:pt-[109px] min-[1220px]:pb-[109px] ${className}`}
     >
       <div className={isVisible ? "opacity-100" : "opacity-0"}>
         <div className="flex h-[60px] w-full overflow-hidden">

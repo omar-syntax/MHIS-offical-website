@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-type ImageButtonVariant = "explore" | "athletics";
+export type ImageButtonVariant = "explore" | "athletics";
 
 type ImageButtonProps = {
   readonly title: string;

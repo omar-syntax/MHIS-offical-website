@@ -4,18 +4,21 @@ import { useRef, useState, type ReactNode } from "react";
 
 type WideRibbonVideoSource = {
   readonly source: string;
+  readonly dashUrl?: string;
   readonly poster: string;
   readonly ariaLabel?: string;
+  readonly controls?: boolean;
 };
 
 type WideRibbonVideoProps = {
   readonly title: string;
   readonly description: ReactNode;
   readonly video: WideRibbonVideoSource;
+  readonly tone?: "soft" | "brand";
   readonly className?: string;
 };
 
-export function WideRibbonVideo({ title, description, video, className = "" }: WideRibbonVideoProps) {
+export function WideRibbonVideo({ title, description, video, tone = "soft", className = "" }: WideRibbonVideoProps) {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const inlineVideoRef = useRef<HTMLVideoElement>(null);
 
@@ -35,7 +38,7 @@ export function WideRibbonVideo({ title, description, video, className = "" }: W
   };
 
   return (
-    <article className={`wide-ribbon-video welcome-card ${className}`.trim()}>
+    <article className={`wide-ribbon-video ${tone === "brand" ? "wide-ribbon-video--brand" : ""} ${className}`.trim()}>
       <header className="wide-ribbon-video__copy welcome-card__copy">
         <h2>{title}</h2>
         {description}
@@ -43,10 +46,12 @@ export function WideRibbonVideo({ title, description, video, className = "" }: W
 
       <div className="wide-ribbon-video__media welcome-card__media group">
         <video
-          ref={inlineVideoRef}
+          controls={video.controls}
+          controlsList={video.controls ? "nodownload" : undefined}
           playsInline
           preload="metadata"
           poster={video.poster}
+          data-dash-url={video.dashUrl}
           className="relative z-[2]"
           aria-label={video.ariaLabel ?? title}
           onClick={toggleInlineVideo}

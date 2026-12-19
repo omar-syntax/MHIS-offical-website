@@ -1,17 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState, type ReactNode } from "react";
+import { ResponsiveContentTabs, type ResponsiveContentTabItem } from "@/components/sections/ResponsiveContentTabs";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
 import { mediaUrl } from "@/lib/media";
 
-type SupportPanel = {
-  readonly id: "who" | "what" | "commitment" | "affiliations" | "support";
-  readonly title: string;
-  readonly content: ReactNode;
-};
+type SupportPanel = ResponsiveContentTabItem;
 
 const supportPanels: readonly SupportPanel[] = [
   {
@@ -72,88 +67,15 @@ const supportPanels: readonly SupportPanel[] = [
   },
 ];
 
-function SupportContent({ panel, labelledBy, id }: { readonly panel: SupportPanel; readonly labelledBy?: string; readonly id: string }) {
-  return (
-    <div id={id} aria-labelledby={labelledBy} className="support-content max-w-[70ch] font-ui text-base leading-[1.75] text-ink [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_li]:mb-3 [&_p]:mb-5 [&_p:last-child]:mb-0 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6">
-      {panel.content}
-    </div>
-  );
-}
 
 export function StudentSupportTabs() {
-  const [activeId, setActiveId] = useState<SupportPanel["id"]>("who");
-  const activePanel = supportPanels.find((panel) => panel.id === activeId) ?? supportPanels[0];
-
   return (
-    <section className="mx-auto mb-20 mt-16 w-[min(calc(100%-40px),1180px)] min-[800px]:mb-28" aria-labelledby="support-tabs-title">
-      <h2 id="support-tabs-title" className="sr-only">Student Support Services information</h2>
-
-      <nav className="hidden flex-wrap gap-x-8 gap-y-2 border-b border-border min-[600px]:flex" role="tablist" aria-label="Student Support Services">
-        {supportPanels.map((panel) => {
-          const active = panel.id === activeId;
-          return (
-            <button
-              key={panel.id}
-              id={`support-tab-${panel.id}`}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              aria-controls={`support-panel-${panel.id}`}
-              onClick={() => setActiveId(panel.id)}
-              className={`relative border-0 bg-transparent px-0 py-3 font-serif text-xl font-normal text-muted transition-colors duration-300 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft focus-visible:ring-offset-2 ${active ? "text-ink" : ""}`}
-            >
-              {panel.title}
-              <span className={`absolute inset-x-0 bottom-0 h-1 origin-left bg-brand transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`} aria-hidden="true" />
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="hidden min-[600px]:block">
-        <AnimatePresence initial={false} mode="wait">
-          <motion.div
-            key={activePanel.id}
-            id={`support-panel-${activePanel.id}`}
-            role="tabpanel"
-            aria-labelledby={`support-tab-${activePanel.id}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="pt-8"
-          >
-            <SupportContent id={`support-desktop-content-${activePanel.id}`} panel={activePanel} labelledBy={`support-tab-${activePanel.id}`} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="min-[600px]:hidden">
-        {supportPanels.map((panel) => {
-          const active = panel.id === activeId;
-          return (
-            <article key={panel.id} className="border-b border-border">
-              <button
-                id={`support-mobile-heading-${panel.id}`}
-                type="button"
-                aria-expanded={active}
-                aria-controls={`support-mobile-content-${panel.id}`}
-                onClick={() => setActiveId(panel.id)}
-                className={`relative block w-full border-0 bg-transparent py-5 pr-8 text-left font-serif text-2xl font-normal text-muted transition-colors duration-300 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft ${active ? "text-brand" : ""}`}
-              >
-                <span className="absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2" aria-hidden="true">
-                  <span className="absolute left-0 top-1/2 h-px w-4 bg-current" />
-                  <span className={`absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-current transition-transform duration-300 ${active ? "scale-y-0" : "scale-y-100"}`} />
-                </span>
-                {panel.title}
-              </button>
-              <div id={`support-mobile-content-${panel.id}`} hidden={!active} className="pb-7">
-                <SupportContent id={`support-mobile-content-copy-${panel.id}`} panel={panel} labelledBy={`support-mobile-heading-${panel.id}`} />
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+    <ResponsiveContentTabs
+      title="Student Support Services information"
+      items={supportPanels}
+      ariaLabel="Student Support Services"
+      contentClassName="support-content max-w-[70ch] font-ui text-base leading-[1.75] text-ink [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_li]:mb-3 [&_p]:mb-5 [&_p:last-child]:mb-0 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6"
+    />
   );
 }
 

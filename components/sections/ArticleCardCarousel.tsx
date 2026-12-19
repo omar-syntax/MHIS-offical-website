@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -18,14 +18,34 @@ type ArticleCardCarouselProps = {
   readonly title: string;
   readonly id: string;
   readonly items: readonly ArticleCardCarouselItem[];
+  readonly desktopVisibleCount?: 3 | 4;
   readonly className?: string;
 };
 
-const visibleCount = 3;
-
-export function ArticleCardCarousel({ title, id, items, className = "" }: ArticleCardCarouselProps) {
+export function ArticleCardCarousel({ title, id, items, desktopVisibleCount = 3, className = "" }: ArticleCardCarouselProps) {
+  const [visibleCount, setVisibleCount] = useState<number>(desktopVisibleCount);
   const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      setVisibleCount(window.innerWidth < 701 ? 1 : desktopVisibleCount);
+    };
+
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
+    return () => window.removeEventListener("resize", updateVisibleCount);
+  }, [desktopVisibleCount]);
+
   const maxIndex = Math.max(0, items.length - visibleCount);
+
+  useEffect(() => {
+    setIndex((current) => Math.min(current, maxIndex));
+  }, [maxIndex]);
+
+  const cardWidthClass = desktopVisibleCount === 4
+    ? "min-[701px]:min-w-[calc((100%_-_60px)/4)]"
+    : "min-[701px]:min-w-[calc((100%_-_40px)/3)]";
+  const trackStyle = { "--article-visible-count": visibleCount } as CSSProperties;
 
   return (
     <section className={`mt-20 ${className}`.trim()} aria-labelledby={id}>
@@ -36,12 +56,13 @@ export function ArticleCardCarousel({ title, id, items, className = "" }: Articl
       <div className="mt-8 overflow-hidden">
         <motion.div
           className="flex gap-5"
-          animate={{ x: `calc(-${index} * (33.333% + 6.666px))` }}
+          style={trackStyle}
+          animate={{ x: `calc(-${index} * ((100% + 20px) / var(--article-visible-count)))` }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           {items.map((item) => (
-            <Link key={item.title} href={item.href} className="group block min-w-full no-underline min-[701px]:min-w-[calc((100%_-_40px)/3)]">
-              <Image src={item.image} alt="" width={900} height={600} className="h-[250px] w-full object-cover" />
+            <Link key={item.title} href={item.href} className={`group block min-w-full no-underline ${cardWidthClass}`}>
+              <Image src={item.image} alt="" width={900} height={600} className="h-[250px] w-full object-cover transition-transform duration-500 group-hover:scale-105 group-focus-visible:scale-105" />
               <h3 className="mt-4 font-display text-xl font-normal leading-tight text-ink transition-colors group-hover:text-brand group-focus-visible:text-brand">{item.title}</h3>
               <time className="mt-2 block font-ui text-xs text-ink-muted" dateTime={item.date}>{formatDate(item.date)}</time>
             </Link>

@@ -11,8 +11,8 @@ export type FeaturedImageAccordionItem = {
   readonly description: ReactNode;
   readonly image: string;
   readonly video?: string;
-  readonly href: string;
-  readonly actionLabel: ReactNode;
+  readonly href?: string;
+  readonly actionLabel?: ReactNode;
   readonly variant: "red" | "yellow" | "green";
 };
 
@@ -24,6 +24,20 @@ type FeaturedImageAccordionProps = {
   readonly ariaLabel: string;
   readonly className?: string;
 };
+
+function AccordionMedia({ item }: { item: FeaturedImageAccordionItem }) {
+  return (
+    <div className="relative h-full w-full">
+      {item.video ? (
+        <video className="h-full w-full object-cover object-center" controls muted playsInline poster={item.image}>
+          <source src={item.video} type="video/mp4" />
+        </video>
+      ) : (
+        <Image src={item.image} alt="" fill sizes="(min-width: 1000px) 57vw, 100vw" className="object-cover object-center" />
+      )}
+    </div>
+  );
+}
 
 export function FeaturedImageAccordion({
   eyebrow = "",
@@ -46,7 +60,7 @@ export function FeaturedImageAccordion({
     <section className={sectionClassName} aria-labelledby={showHeading ? `${ariaLabel}-title` : undefined} aria-label={showHeading ? undefined : ariaLabel}>
       {showHeading ? (
         <div className="relative z-[100] mx-auto mb-[58px] w-[90%] max-w-[1204px] px-0 text-center max-[999px]:w-[calc(100%-20px)] max-[999px]:max-w-none min-[1000px]:mb-[42px]">
-          <p className="mb-[7px] font-ui text-[15px] font-bold uppercase tracking-[2.4px] text-ink-muted min-[1000px]:text-[19px] min-[1000px]:tracking-[3px]">{eyebrow}</p>
+          {eyebrow ? <p className="mb-[7px] font-ui text-[15px] font-bold uppercase tracking-[2.4px] text-ink-muted min-[1000px]:text-[19px] min-[1000px]:tracking-[3px]">{eyebrow}</p> : null}
           <h2 id={`${ariaLabel}-title`} className="m-0 font-serif text-[44px] font-normal leading-[50px] text-ink min-[1000px]:text-[clamp(50px,5.7vw,70px)] min-[1000px]:leading-[1.06]">{title}</h2>
         </div>
       ) : null}
@@ -113,20 +127,16 @@ export function FeaturedImageAccordion({
                   </div>
 
                   <div className="relative -ml-[10px] h-[420px] w-[calc(100%+20px)] overflow-hidden min-[1000px]:absolute min-[1000px]:inset-0 min-[1000px]:m-0 min-[1000px]:h-full min-[1000px]:w-full">
-                    {item.video ? (
-                      <video className="h-full w-full object-cover object-center" controls muted playsInline poster={item.image}>
-                        <source src={item.video} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <Image src={item.image} alt="" fill sizes="(min-width: 1000px) 57vw, 100vw" className="object-cover object-center" />
-                    )}
+                    <AccordionMedia item={item} />
                   </div>
 
                 </div>
 
-                <DiamondButton href={item.href} variant={item.variant} ariaLabel={`Discover more about ${item.label}`} className={`!absolute bottom-[-41px] right-0 z-[20] min-[500px]:bottom-[-9px] min-[500px]:right-[-19px] min-[1000px]:bottom-[-67px] min-[1000px]:right-[-36px] ${active ? "" : "max-[999px]:hidden"}`}>
-                  {item.actionLabel}
-                </DiamondButton>
+                {item.href && item.actionLabel ? (
+                  <DiamondButton href={item.href} variant={item.variant} ariaLabel={`Discover more about ${item.label}`} className={`!absolute bottom-[-41px] right-0 z-[20] min-[500px]:bottom-[-9px] min-[500px]:right-[-19px] min-[1000px]:bottom-[-67px] min-[1000px]:right-[-36px] ${active ? "" : "max-[999px]:hidden"}`}>
+                    {item.actionLabel}
+                  </DiamondButton>
+                ) : null}
               </article>
             );
           })}

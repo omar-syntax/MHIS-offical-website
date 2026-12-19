@@ -7,6 +7,7 @@ export type ImageNavigationItem = {
   readonly href: string;
   readonly image: string;
   readonly alt: string;
+  readonly variant?: "red" | "yellow" | "green" | "blue";
 };
 
 type ImageNavigationGridProps = {
@@ -24,7 +25,7 @@ export function ImageNavigationGrid({ items, ariaLabel, className = "" }: ImageN
             <Image src={item.image} alt={item.alt} fill sizes="(min-width: 751px) 33vw, 100vw" className="object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
           </div>
-          <DiamondButton href={item.href} variant="yellow" ariaLabel={`Explore ${item.title}`} className="mt-5">
+          <DiamondButton href={item.href} variant={item.variant ?? "yellow"} ariaLabel={`Explore ${item.title}`} className="mt-5">
             {item.title}
           </DiamondButton>
         </article>

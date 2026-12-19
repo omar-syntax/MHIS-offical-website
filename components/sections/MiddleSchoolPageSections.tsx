@@ -1,32 +1,36 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
-import Link from "next/link";
 
 import { FeaturedImageAccordion, type FeaturedImageAccordionItem } from "@/components/sections/FeaturedImageAccordion";
-import { PromotionCards } from "@/components/sections/PromotionCards";
+import { FeaturedTitle } from "@/components/sections/FeaturedTitle";
+import { CascadingMediaCarousel, type CascadingMediaItem } from "@/components/sections/CascadingMediaCarousel";
+import { DiamondCardCarousel, type DiamondCardCarouselItem } from "@/components/sections/DiamondCardCarousel";
+import { ImageButtonPostGrid, type ImageButtonPostGridItem } from "@/components/sections/ImageButtonPostGrid";
+import { ImageNavigationGrid, type ImageNavigationItem } from "@/components/sections/ImageNavigationGrid";
+import { ImageQuoteSection } from "@/components/sections/ImageQuoteSection";
+import { WideRibbonVideo } from "@/components/sections/WideRibbonVideo";
 import { mediaUrl } from "@/lib/media";
+
+const middleWelcomeVideo = {
+  poster: mediaUrl("/images/elementary-friends-play-area.jpg"),
+  source: "https://resources.finalsite.net/videos/t_video_mp4_1080/v1730266951/icsaddiseduet/j6cxne9jilgzdhm025oq/KristineA_2ndTake_Final_WebOptimized_1.mp4",
+} as const;
 
 export function MiddleSchoolIntroduction() {
   return (
-    <section className="elementary-intro middle-intro">
-      <header className="elementary-section-heading">
-        <p>Discover MHIS</p>
-        <h1>Middle School</h1>
-        <span aria-hidden="true" />
-      </header>
-      <article className="elementary-welcome-card middle-welcome-card">
-        <div className="elementary-welcome-card__content">
-          <h2>Welcome!</h2>
-          <p>Our Middle School is a vibrant learning community where students are encouraged to develop critical thinking, agency, and a global perspective. We are committed to helping students grow into principled global citizens through inquiry-based learning and community engagement.</p>
-        </div>
-        <div className="elementary-welcome-card__media">
-          <video controls muted playsInline preload="metadata" poster={mediaUrl("/images/elementary-friends-play-area.jpg")}>
-            <source src="https://resources.finalsite.net/videos/t_video_mp4_1080/v1730266951/icsaddiseduet/j6cxne9jilgzdhm025oq/KristineA_2ndTake_Final_WebOptimized_1.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </article>
+    <section className="featured-video-introduction featured-video-introduction--full-bleed" aria-labelledby="middle-intro-title">
+      <div className="featured-video-introduction__inner">
+        <FeaturedTitle title="Middle School" subtitle="Discover MHIS" titleId="middle-intro-title" />
+        <WideRibbonVideo
+          title="Welcome!"
+          description={
+            <p>
+              Our Middle School is a vibrant learning community where students are encouraged to develop critical thinking,
+              agency, and a global perspective. We are committed to helping students grow into principled global citizens
+              through inquiry-based learning and community engagement.
+            </p>
+          }
+          video={middleWelcomeVideo}
+        />
+      </div>
     </section>
   );
 }
@@ -71,114 +75,105 @@ const learningItems: readonly FeaturedImageAccordionItem[] = [
 ];
 
 export function MiddleSchoolLearningApproaches() {
-  return <FeaturedImageAccordion eyebrow="Learning Approaches" title="Learning at Middle School" items={learningItems} ariaLabel="middle-learning" className="featured-image-accordion--wash" />;
+  return (
+    <FeaturedImageAccordion
+      eyebrow="Learning Approaches"
+      title="Learning at Middle School"
+      items={learningItems}
+      ariaLabel="middle-learning"
+    />
+  );
 }
 
 export function MiddleSchoolPrincipalFeature() {
   return (
-    <section className="elementary-principal-feature middle-principal-feature">
-      <div className="elementary-principal-feature__image">
-        <Image src={mediaUrl("/images/students-sports-bench.png")} alt="Nicole Schmidt, Middle School Principal" width={257} height={257} />
-      </div>
-      <blockquote>
-        <p>“At MHIS, we aim to nurture, challenge and empower our Middle School students. We want our Middle School to be a place of growth and joy, where learning is meaningful, relationships are strong and everyone is proud to be part of the journey.”</p>
-        <cite>Nicole Schmidt<br />Middle School Principal</cite>
-      </blockquote>
-    </section>
+    <ImageQuoteSection
+      image={mediaUrl("/images/students-sports-bench.png")}
+      imageAlt="Nicole Schmidt, Middle School Principal"
+      quote="At MHIS, we aim to nurture, challenge and empower our Middle School students. We want our Middle School to be a place of growth and joy, where learning is meaningful, relationships are strong and everyone is proud to be part of the journey."
+      attribution="Nicole Schmidt"
+      role="Middle School Principal"
+      ariaLabel="Middle School principal quote"
+    />
   );
 }
 
-type MiddleStat = { readonly value: string; readonly label: string; readonly detail: string; readonly image: string };
-const middleStats: readonly MiddleStat[] = [
-  { value: "220+", label: "Students", detail: "From Grade 6 to 8", image: mediaUrl("/images/school-community-event.jpg") },
-  { value: "65", label: "After-School Activities", detail: "To Enhance the School Experience", image: mediaUrl("/images/middle-school-students-group.jpg") },
-  { value: "41", label: "Nationalities", detail: "Represented Among Students", image: mediaUrl("/images/elementary-student-play-area.jpg") },
-  { value: "7", label: "Sports Teams", detail: "To Compete Against Other Schools", image: mediaUrl("/images/elementary-friends-event.jpg") },
+const middleStats: readonly DiamondCardCarouselItem[] = [
+  { value: "220+", title: "Students", description: "From Grade 6 to 8", tone: "bg-brand", image: mediaUrl("/images/school-community-event.jpg"), icon: "backpack" },
+  { value: "65", title: "After-School Activities", description: "To Enhance the School Experience", tone: "bg-brand", image: mediaUrl("/images/middle-school-students-group.jpg"), icon: "robot" },
+  { value: "41", title: "Nationalities", description: "Represented Among Students", tone: "bg-brand", image: mediaUrl("/images/elementary-student-play-area.jpg"), icon: "globe" },
+  { value: "7", title: "Sports Teams", description: "To Compete Against Other Schools", tone: "bg-brand", image: mediaUrl("/images/elementary-friends-event.jpg"), icon: "jersey" },
 ];
 
 export function MiddleSchoolStatistics() {
   return (
-    <section className="elementary-statistics middle-statistics" aria-label="Middle School statistics">
-      {middleStats.map((stat) => (
-        <article key={stat.label} className="elementary-stat-tile" tabIndex={0}>
-          <div className="elementary-stat-tile__background" style={{ backgroundImage: `linear-gradient(rgb(37 59 59 / 49%), rgb(37 59 59 / 49%)), url(${stat.image})` }} />
-          <div className="elementary-stat-tile__inner">
-            <strong>{stat.value}</strong>
-            <h2>{stat.label}</h2>
-            <p>{stat.detail}</p>
-          </div>
-        </article>
-      ))}
-    </section>
+    <DiamondCardCarousel
+      items={middleStats}
+      title="Middle School statistics"
+      headingId="middle-school-statistics-title"
+      showHeading={false}
+      ariaLabel="Middle School statistics"
+    />
   );
 }
 
-type Testimonial = { readonly name: string; readonly image: string; readonly href: string };
-const middleTestimonials: readonly Testimonial[] = [
-  { name: "Liyou", image: mediaUrl("/images/elementary-student-inflatable-play.jpg"), href: "#video-liyou" },
-  { name: "Rayyan", image: mediaUrl("/images/elementary-students-event.jpg"), href: "#video-rayyan" },
-  { name: "Francesca", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), href: "#video-francesca" },
-  { name: "Robert", image: mediaUrl("/images/students-community-heart-activity.jpg"), href: "#video-robert" },
-  { name: "Rania", image: mediaUrl("/images/elementary-student-play-area-2.jpg"), href: "#video-rania" },
+const middleTestimonials: readonly CascadingMediaItem[] = [
+  { id: "liyou", label: "Liyou", description: "Student testimonial", image: mediaUrl("/images/elementary-student-inflatable-play.jpg") },
+  { id: "rayyan", label: "Rayyan", description: "Student testimonial", image: mediaUrl("/images/elementary-students-event.jpg") },
+  { id: "francesca", label: "Francesca", description: "Student testimonial", image: mediaUrl("/images/elementary-student-play-area-3.jpg") },
+  { id: "robert", label: "Robert", description: "Student testimonial", image: mediaUrl("/images/students-community-heart-activity.jpg") },
+  { id: "rania", label: "Rania", description: "Student testimonial", image: mediaUrl("/images/elementary-student-play-area-2.jpg") },
 ];
 
 export function MiddleSchoolTestimonials() {
-  const [index, setIndex] = useState(0);
-  const maxIndex = Math.max(0, middleTestimonials.length - 3);
-
   return (
-    <section className="elementary-testimonials middle-testimonials" aria-labelledby="middle-testimonials-title">
-      <h2 id="middle-testimonials-title">Student Voices</h2>
-      <div className="elementary-testimonials__carousel">
-        <button type="button" aria-label="Previous testimonial" onClick={() => setIndex((current) => Math.max(0, current - 1))}>‹</button>
-        <div className="elementary-testimonials__viewport">
-          <div className="elementary-testimonials__track" style={{ transform: `translateX(calc(-${index} * (33.333% + 7.333px)))` }}>
-            {middleTestimonials.map((testimonial) => (
-              <Link key={testimonial.name} href={testimonial.href} className="elementary-testimonial-card">
-                <Image src={testimonial.image} alt={`${testimonial.name} testimonial`} fill sizes="(min-width: 701px) 33vw, 100vw" />
-                <span className="elementary-testimonial-card__overlay" />
-                <span className="elementary-testimonial-card__content"><strong>{testimonial.name}</strong><small>Student testimonial</small></span>
-                <span className="elementary-testimonial-card__play" aria-hidden="true">▶</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-        <button type="button" aria-label="Next testimonial" onClick={() => setIndex((current) => Math.min(maxIndex, current + 1))}>›</button>
-      </div>
-    </section>
+    <CascadingMediaCarousel
+      items={middleTestimonials}
+      title="Student Voices"
+      ariaLabel="Middle School student voices"
+    />
   );
 }
 
-const middleNews = [
-  { title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!", date: "Oct 9, 2026", image: mediaUrl("/images/students-community-heart-activity.jpg"), href: "https://www.instagram.com/" },
-  { title: "Celebrating Languages and Diversity at MHIS", date: "Sep 24, 2026", image: mediaUrl("/images/elementary-students-event.jpg"), href: "/connect/news-stories/" },
-  { title: "MHIS Teacher Launches Seventh Travel Book", date: "Aug 20, 2026", image: mediaUrl("/images/elementary-student-play-area-3.jpg"), href: "/connect/news-stories/" },
-] as const;
+const middleNews: readonly ImageButtonPostGridItem[] = [
+  {
+    title: "#EverydayMHIS: Making birdhouses with our Early Years and Middle School learners!",
+    description: "Oct 9, 2026",
+    image: mediaUrl("/images/students-community-heart-activity.jpg"),
+    href: "https://www.instagram.com/",
+    external: true,
+  },
+  {
+    title: "Celebrating Languages and Diversity at MHIS",
+    description: "Sep 24, 2026",
+    image: mediaUrl("/images/elementary-students-event.jpg"),
+    href: "/connect/news-stories/",
+  },
+  {
+    title: "MHIS Teacher Launches Seventh Travel Book",
+    description: "Aug 20, 2026",
+    image: mediaUrl("/images/elementary-student-play-area-3.jpg"),
+    href: "/connect/news-stories/",
+  },
+];
 
 export function MiddleSchoolNews() {
   return (
-    <section className="elementary-news middle-news" aria-labelledby="middle-news-title">
-      <h2 id="middle-news-title">Middle School News and Happenings</h2>
-      <div className="elementary-news__grid">
-        {middleNews.map((item) => (
-          <article key={item.title}>
-            <Link href={item.href}><Image src={item.image} alt={item.title} width={600} height={900} /></Link>
-            <h3><Link href={item.href}>{item.title}</Link></h3>
-            <time>{item.date}</time>
-          </article>
-        ))}
-      </div>
-      <button type="button" className="elementary-news__more">More News</button>
-    </section>
+    <ImageButtonPostGrid
+      title="Middle School News and Happenings"
+      titleId="middle-school-news-title"
+      items={middleNews}
+      moreHref="/connect/news-stories/"
+    />
   );
 }
 
-const middlePromotions = [
-  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), variant: "yellow" as const },
-  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), variant: "green" as const },
-  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), variant: "yellow" as const },
+const middlePromotions: readonly ImageNavigationItem[] = [
+  { title: "Join us: Admissions", href: "/join/admissions/", image: mediaUrl("/images/early-years-group-activity.jpg"), alt: "MHIS admissions", variant: "yellow" },
+  { title: "Activities Program", href: "/experience/activities/", image: mediaUrl("/images/field-day-student.png"), alt: "MHIS students participating in activities", variant: "green" },
+  { title: "The IB at MHIS", href: "/learn/ib/", image: mediaUrl("/images/elementary-friends-play-area.jpg"), alt: "MHIS elementary students learning together", variant: "yellow" },
 ];
 
 export function MiddleSchoolPromotions() {
-  return <PromotionCards items={middlePromotions} ariaLabel="Middle School links" className="middle-promotions" />;
+  return <ImageNavigationGrid items={middlePromotions} ariaLabel="Middle School links" className="mb-[120px]" />;
 }
