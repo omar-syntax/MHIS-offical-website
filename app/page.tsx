@@ -6,6 +6,8 @@ import { CampusSlideshow } from "@/components/sections/CampusSlideshow";
 import { AthleticsActivities } from "@/components/sections/AthleticsActivities";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
+import { HomeSocialNews } from "@/components/sections/HomeSocialNews";
+
 export default function HomePage() {
   return (
     <main id="main-content">
@@ -17,6 +19,7 @@ export default function HomePage() {
       <AthleticsActivities />
       <Testimonials />
       <PartnersMarquee />
+      <HomeSocialNews />
     </main>
   );
 }

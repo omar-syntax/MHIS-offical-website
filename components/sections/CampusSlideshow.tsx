@@ -195,7 +195,7 @@ export function CampusSlideshow() {
                     <div className="relative min-[800px]:absolute min-[800px]:bottom-[clamp(47px,calc(-4.06vw_+_96px),64px)] min-[800px]:left-[clamp(203px,calc(5.31vw_+_160.5px),237px)] min-[800px]:right-[100px] min-[800px]:pb-[28px]">
                       <div className="pointer-events-none absolute inset-x-[-40vw] bottom-[-90px] top-[-303px] z-[1] hidden bg-[linear-gradient(to_bottom,transparent_0%,#000_530px,#000_100%)] opacity-[0.9] min-[800px]:block" />
                       <h2
-                        className={`relative z-[10] m-0 mb-2 max-w-[800px] font-serif text-[clamp(38px,calc(6.63vw_+_12px),65px)] font-normal leading-[1.06] text-ink transition-[opacity,transform] duration-[1000ms] ease-out min-[800px]:text-white ${
+                        className={`relative z-[10] m-0 mb-2 max-w-[800px] font-serif text-[clamp(38px,calc(6.63vw_+_12px),65px)] font-normal leading-[1.06] text-ink transition-[opacity,transform] duration-[1000ms] ease-out min-[800px]:!text-white ${
                           visible && active
                             ? "translate-y-0 opacity-100 delay-[400ms]"
                             : "translate-y-10 opacity-0"
