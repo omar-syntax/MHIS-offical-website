@@ -1,7 +1,12 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import type { Metadata } from "next";
 
-export const metadata = mainNavMetadata("/connect/news-stories/");
+import { NewsStoriesPage } from "@/components/pages/NewsStoriesPage";
+
+export const metadata: Metadata = {
+  title: "School News",
+  description: "Stories, achievements, and moments from across the MHIS community.",
+};
 
 export default function SchoolNewsRoute() {
-  return <MainNavPage href="/connect/news-stories/" />;
+  return <NewsStoriesPage />;
 }
