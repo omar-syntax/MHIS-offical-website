@@ -13,7 +13,7 @@ export function ArrowLink({ children, href = "#", target, rel }: ArrowLinkProps)
       href={href}
       target={target}
       rel={rel}
-      className="group relative mb-[10px] ml-[6px] inline-block bg-brand px-[25px] pb-[23px] pl-[44px] pt-[23px] font-ui text-[12px] font-bold uppercase leading-normal text-ink no-underline shadow-none transition-[background-color,box-shadow] duration-[300ms] ease-out hover:bg-brand-soft hover:text-ink hover:shadow-[5px_4px_10.3px_rgba(0,0,0,0.25)] focus-visible:bg-brand-soft focus-visible:text-ink focus-visible:shadow-[5px_4px_10.3px_rgba(0,0,0,0.25)]"
+      className="group relative mb-[10px] ml-[6px] inline-block w-fit bg-brand px-[25px] pb-[23px] pl-[44px] pt-[23px] font-ui text-[12px] font-bold uppercase leading-normal text-ink no-underline shadow-none transition-[background-color,box-shadow] duration-[300ms] ease-out hover:bg-brand-soft hover:text-ink hover:shadow-[5px_4px_10.3px_rgba(0,0,0,0.25)] focus-visible:bg-brand-soft focus-visible:text-ink focus-visible:shadow-[5px_4px_10.3px_rgba(0,0,0,0.25)]"
     >
       <span className="relative z-[1]">{children}</span>
       <span
