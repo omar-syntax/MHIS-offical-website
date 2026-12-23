@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   /* Brand */
@@ -362,7 +362,7 @@ h6 {
 }
 
 .content-quote::before {
-  content: "“";
+  content: "â€œ";
   display: block;
   position: absolute;
   top: 0;
@@ -4210,6 +4210,12 @@ h6 {
   margin: 0;
 }
 
+.news-stories-grid__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
 .news-story-page {
   padding-bottom: 60px;
 }
@@ -4649,7 +4655,7 @@ h6 {
 }
 
 .toggle-news-close__icon::after {
-  content: "×";
+  content: "Ã—";
   position: absolute;
   inset: 0;
   display: grid;
@@ -4925,5 +4931,697 @@ h6 {
 
   .news-overlay-card__title {
     font-size: 24px;
+  }
+}
+
+/* Parent Portal page */
+.parent-portal-page-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  width: min(calc(100% - 40px), 1180px);
+  margin: 0 auto 80px;
+}
+
+.parent-portal-intro-section {
+  display: flex;
+  justify-content: center;
+}
+
+.parent-portal-intro {
+  max-width: 980px;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: calc(38px + (56 - 38) * (100vw - 393px) / (800 - 393));
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: calc(48px + (60 - 48) * (100vw - 393px) / (800 - 393));
+  text-align: center;
+}
+
+@media (min-width: 800px) {
+  .parent-portal-intro {
+    font-size: clamp(56px, calc(3.333vw + 29.33px), 70px);
+    line-height: clamp(60px, calc(3.333vw + 33.33px), 74px);
+  }
+}
+
+.parent-portal-section-title {
+  margin: 0 0 24px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 1px;
+}
+
+.parent-portal-portals__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 32px;
+}
+
+.parent-portal-main__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.parent-portal-featured-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.parent-portal-featured-news__image {
+  display: block;
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  background: #dfeaea;
+}
+
+.parent-portal-featured-news__image img {
+  transition: transform 0.35s ease;
+}
+
+.parent-portal-featured-news__image:hover img,
+.parent-portal-featured-news__image:focus-visible img {
+  transform: scale(1.03);
+}
+
+.parent-portal-featured-news__date {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5f7272;
+}
+
+.parent-portal-featured-news__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.parent-portal-featured-news__title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.parent-portal-featured-news__title a:hover,
+.parent-portal-featured-news__title a:focus-visible {
+  color: #3f8f8e;
+}
+
+.parent-portal-featured-news__excerpt {
+  margin: 0 0 24px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.parent-portal-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.parent-portal-link-list li {
+  border-bottom: 1px solid rgba(37, 59, 59, 0.12);
+}
+
+.parent-portal-link-list__link {
+  display: block;
+  padding: 14px 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.parent-portal-link-list__link:hover,
+.parent-portal-link-list__link:focus-visible {
+  color: #3f8f8e;
+  padding-left: 4px;
+}
+
+.parent-portal-contact-table-wrap {
+  overflow-x: auto;
+}
+
+.parent-portal-contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.parent-portal-contact-table th,
+.parent-portal-contact-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(37, 59, 59, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.parent-portal-contact-table th {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5f7272;
+}
+
+.parent-portal-contact-table a,
+.parent-portal-note a,
+.parent-portal-bullet-list a {
+  color: #2d7f7e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.parent-portal-note {
+  margin: 20px 0 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+
+.parent-portal-stay-connected {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.parent-portal-subheading {
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.parent-portal-bullet-list {
+  margin: 0;
+  padding-left: 20px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.parent-portal-bullet-list li + li {
+  margin-top: 8px;
+}
+
+.parent-portal-resources__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.parent-portal-resource-group {
+  padding: 24px 22px;
+  background: #f7fbfb;
+  border-top: 4px solid var(--color-brand-soft);
+}
+
+.parent-portal-resource-group:nth-child(2) {
+  border-top-color: #d9b44a;
+}
+
+.parent-portal-resource-group:nth-child(3) {
+  border-top-color: #5aacab;
+}
+
+.parent-portal-resource-group:nth-child(4) {
+  border-top-color: #ce5a67;
+}
+
+.parent-portal-resource-group__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+@media (max-width: 999px) {
+  .parent-portal-resources__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parent-portal-main__inner,
+  .parent-portal-featured-news {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 699px) {
+  .parent-portal-page-sections {
+    width: min(calc(100% - 30px), 1180px);
+    gap: 52px;
+    margin-bottom: 56px;
+  }
+
+  .parent-portal-resources__grid,
+  .parent-portal-stay-connected {
+    grid-template-columns: 1fr;
+  }
+
+  .parent-portal-featured-news__image {
+    min-height: 260px;
+  }
+}
+
+
+
+
+/* Tuition & Fees page */
+.tuition-fees-page__body {
+  width: min(calc(100% - 40px), 1180px);
+  margin: 0 auto 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.tuition-fees-divider {
+  margin: 0;
+}
+
+.tuition-fees-divider--green .horizontal-rule,
+.tuition-fees-divider--green {
+  border-color: rgba(44, 111, 82, 0.35);
+}
+
+.tuition-fees-info__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: stretch;
+}
+
+.tuition-fees-info__content {
+  padding: 10px 0;
+}
+
+.tuition-fees-info__text {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.tuition-fees-info__text p {
+  margin: 0;
+}
+
+.tuition-fees-info__media {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  background: #dfeaea;
+}
+
+.tuition-fees-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tuition-fees-fact {
+  padding: 28px 22px;
+  background: #f7fbfb;
+  border-top: 5px solid var(--color-brand);
+  min-height: 170px;
+}
+
+.tuition-fees-fact--blue {
+  background: #e7f2ef;
+  border-top-color: #5aacab;
+}
+
+.tuition-fees-fact--yellow {
+  background: #f3ecd2;
+  border-top-color: #d9b44a;
+}
+
+.tuition-fees-fact--green {
+  background: #eef5f1;
+  border-top-color: #4c8b6a;
+}
+
+.tuition-fees-fact__value {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.tuition-fees-fact__label {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #5f7272;
+}
+
+.tuition-fees-schedules__intro {
+  max-width: 900px;
+  margin: 18px 0 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.tuition-fees-schedules__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.tuition-fees-table-wrap {
+  overflow-x: auto;
+}
+
+.tuition-fees-table__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.tuition-fees-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  background: #fff;
+}
+
+.tuition-fees-table th,
+.tuition-fees-table td {
+  padding: 14px 16px;
+  border: 1px solid rgba(37, 59, 59, 0.16);
+  text-align: left;
+}
+
+.tuition-fees-table th {
+  background: #f7fbfb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #5f7272;
+}
+
+.tuition-fees-table td:last-child,
+.tuition-fees-table th:last-child {
+  white-space: nowrap;
+}
+
+.tuition-fees-schedules__note {
+  margin-top: 24px;
+  padding: 22px 24px;
+  background: #f7fbfb;
+  border-left: 5px solid #d9b44a;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+
+.tuition-fees-schedules__note p {
+  margin: 0;
+}
+
+.tuition-fees-schedules__note p + p {
+  margin-top: 10px;
+}
+
+.tuition-fees-includes__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: stretch;
+}
+
+.tuition-fees-includes__list {
+  margin: 20px 0 0;
+  padding-left: 20px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.tuition-fees-includes__list li + li {
+  margin-top: 10px;
+}
+
+.tuition-fees-includes__cta {
+  margin-top: 28px;
+}
+
+.tuition-fees-includes__media {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  background: #dfeaea;
+}
+
+.tuition-fees-notes .admissions-accordion,
+.tuition-fees-notes {
+  width: 100%;
+}
+
+@media (max-width: 999px) {
+  .tuition-fees-info__inner,
+  .tuition-fees-schedules__grid,
+  .tuition-fees-includes__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .tuition-fees-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tuition-fees-includes__media {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 699px) {
+  .tuition-fees-page__body {
+    width: min(calc(100% - 30px), 1180px);
+    gap: 42px;
+    margin-bottom: 56px;
+  }
+
+  .tuition-fees-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .tuition-fees-info__media {
+    min-height: 260px;
+  }
+}
+
+/* New Family Experience page */
+.new-family-page__body {
+  width: min(calc(100% - 40px), 1180px);
+  margin: 0 auto 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.new-family-anchor {
+  margin-top: 36px;
+  scroll-margin-top: 110px;
+}
+
+.new-family-anchor-target {
+  position: relative;
+  top: -110px;
+  height: 0;
+}
+
+.new-family-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.new-family-intro__text {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+
+.new-family-intro__text p { margin: 0; }
+
+.new-family-intro__card {
+  padding: 28px 24px;
+  background: #f7fbfb;
+  border-top: 5px solid var(--color-brand);
+}
+
+.new-family-intro__card-label {
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #5f7272;
+}
+
+.new-family-intro__card-text {
+  margin: 0 0 22px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+
+.new-family-resources__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.new-family-resources__grid .arrow-link,
+.new-family-resources__grid a {
+  justify-self: start;
+}
+
+.new-family-contact__grid,
+.new-family-community__grid,
+.new-family-academics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.new-family-contact__card,
+.new-family-community__card,
+.new-family-academics__card {
+  padding: 26px 24px;
+  background: #f7fbfb;
+  border-top: 5px solid var(--color-brand-soft);
+}
+
+.new-family-contact__card:nth-child(2),
+.new-family-community__card:nth-child(2),
+.new-family-academics__card:nth-child(2) {
+  border-top-color: #5aacab;
+  background: #eef7f6;
+}
+
+.new-family-contact__card:nth-child(3),
+.new-family-community__card:nth-child(3),
+.new-family-academics__card:nth-child(3) {
+  border-top-color: #d9b44a;
+  background: #fbf7ea;
+}
+
+.new-family-contact__card-title,
+.new-family-academics__card-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.new-family-contact__card p,
+.new-family-community__card p,
+.new-family-academics__card p {
+  margin: 0 0 14px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+
+.new-family-contact__card p:last-child,
+.new-family-community__card p:last-child,
+.new-family-academics__card p:last-child {
+  margin-bottom: 0;
+}
+
+.new-family-section {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 999px) {
+  .new-family-intro,
+  .new-family-contact__grid,
+  .new-family-community__grid,
+  .new-family-academics__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .new-family-resources__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 699px) {
+  .new-family-page__body {
+    width: min(calc(100% - 30px), 1180px);
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+
+  .new-family-resources__grid {
+    grid-template-columns: 1fr;
   }
 }

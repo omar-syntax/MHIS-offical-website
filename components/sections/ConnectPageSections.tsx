@@ -1,6 +1,6 @@
+import { DecorativeRuleLink } from "@/components/ui/DecorativeRuleLink";
 import { ImageButton } from "@/components/ui/ImageButton";
 import { mediaUrl } from "@/lib/media";
-
 type ConnectPromoRowProps = {
   readonly imageSide: "left" | "right";
   readonly image: string;
@@ -39,6 +39,7 @@ function ConnectPromoRow({
     <section className="connect-promo-row__text-column" aria-labelledby={`${imageTitle.toLowerCase().replaceAll(" ", "-")}-text-title`}>
       <h2 id={`${imageTitle.toLowerCase().replaceAll(" ", "-")}-text-title`}>{textTitle}</h2>
       <p>{text}</p>
+      <DecorativeRuleLink href={imageHref}>{imageTitle}</DecorativeRuleLink>
     </section>
   );
 

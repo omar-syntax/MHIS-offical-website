@@ -1,4 +1,3 @@
-import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { ExperienceActions, ExperienceFeatureRows, experienceHeroSlides } from "@/components/sections/ExperiencePageSections";
@@ -20,7 +19,14 @@ export function ExperiencePage() {
         staticAspectRatio={2.057}
       />
       <SecondaryNavigation items={secondaryItems} label="Experience section navigation" />
-      <BreadcrumbNavigation items={[{ label: "Experience" }]} />
+      <section
+        className="content-section mx-auto max-w-[1180px] px-5 pb-0 pt-[43px] min-[500px]:pt-[60px]"
+        aria-labelledby="experience-page-title"
+      >
+        <h1 id="experience-page-title" className="page-title">
+          Experience
+        </h1>
+      </section>
       <ExperienceFeatureRows />
       <ExperienceActions />
     </main>

@@ -118,7 +118,7 @@ export const utilityNavigation = [
 export const headerActions = [
   { label: "Apply", href: "/nav-cta-header-apply/" },
   { label: "Careers", href: "/nav-cta-header-careers/" },
-  { label: "Portal", href: "/nav-cta-header-portal/" },
+  { label: "Portal", href: "/parentportal/" },
   { label: "Calendar", href: "/calendar/" },
 ] as const satisfies readonly HeaderAction[];
 

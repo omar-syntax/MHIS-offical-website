@@ -1,4 +1,3 @@
-import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
 import { ConnectPageSections } from "@/components/sections/ConnectPageSections";
@@ -27,7 +26,14 @@ export function ConnectPage() {
         staticAspectRatio={2.057}
       />
       <SecondaryNavigation items={secondaryItems} label="Connect section navigation" />
-      <BreadcrumbNavigation items={[{ label: "Home", href: "/" }, { label: "Connect" }]} />
+      <section
+        className="content-section mx-auto max-w-[1180px] px-5 pb-0 pt-[43px] min-[500px]:pt-[60px]"
+        aria-labelledby="connect-page-title"
+      >
+        <h1 id="connect-page-title" className="page-title">
+          Connect
+        </h1>
+      </section>
       <ConnectPageSections />
     </main>
   );
