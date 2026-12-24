@@ -1,7 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/explore/governance/");
+
 import { GovernancePage } from "@/components/pages/GovernancePage";
 
-export const metadata = { title: "Governance" };
-
 export default function GovernanceRoute() {
-  return <GovernancePage />;
+  return (
+    <>
+      <PageJsonLd path="/explore/governance/" />
+      <GovernancePage />
+    </>
+  );
 }

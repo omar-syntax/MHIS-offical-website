@@ -1,12 +1,15 @@
-﻿import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/parentportal/");
 
 import { ParentPortalPage } from "@/components/pages/ParentPortalPage";
 
-export const metadata: Metadata = {
-  title: "Parent Portal",
-  description: "Information headquarters for MHIS families — resources, contacts, news, and key links.",
-};
-
 export default function ParentPortalRoute() {
-  return <ParentPortalPage />;
+  return (
+    <>
+      <PageJsonLd path="/parentportal/" />
+      <ParentPortalPage />
+    </>
+  );
 }

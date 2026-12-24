@@ -2,7 +2,6 @@ import Link from "next/link";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { partnerLogos } from "@/lib/constants/partners";
 import { PartnerLogoStrip } from "@/components/ui/PartnerLogoStrip";
-import { mediaUrl } from "@/lib/media";
 type SocialIconName = "facebook" | "instagram" | "linkedin" | "portal";
 
 const utilityLinks = [

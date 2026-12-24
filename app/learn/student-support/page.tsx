@@ -1,9 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/learn/student-support/");
+
 import { StudentSupportPage } from "@/components/pages/StudentSupportPage";
 
-export const metadata = {
-  title: "Student Support Services",
-};
-
 export default function StudentSupportRoute() {
-  return <StudentSupportPage />;
+  return (
+    <>
+      <PageJsonLd path="/learn/student-support/" />
+      <StudentSupportPage />
+    </>
+  );
 }

@@ -1,8 +1,15 @@
-import { HistoryPage } from "@/components/pages/HistoryPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/explore/history/");
+export const metadata = getRouteMetadata("/explore/history/");
+
+import { HistoryPage } from "@/components/pages/HistoryPage";
 
 export default function HistoryRoute() {
-  return <HistoryPage />;
+  return (
+    <>
+      <PageJsonLd path="/explore/history/" />
+      <HistoryPage />
+    </>
+  );
 }

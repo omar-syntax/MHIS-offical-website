@@ -1,7 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/join/");
+
 import { JoinPage } from "@/components/pages/JoinPage";
 
-export const metadata = { title: "Join" };
-
 export default function JoinRoute() {
-  return <JoinPage />;
+  return (
+    <>
+      <PageJsonLd path="/join/" />
+      <JoinPage />
+    </>
+  );
 }

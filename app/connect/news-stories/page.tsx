@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/connect/news-stories/");
 
 import { NewsStoriesPage } from "@/components/pages/NewsStoriesPage";
 
-export const metadata: Metadata = {
-  title: "School News",
-  description: "Stories, achievements, and moments from across the MHIS community.",
-};
-
 export default function SchoolNewsRoute() {
-  return <NewsStoriesPage />;
+  return (
+    <>
+      <PageJsonLd path="/connect/news-stories/" />
+      <NewsStoriesPage />
+    </>
+  );
 }

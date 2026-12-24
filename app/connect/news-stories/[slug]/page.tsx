@@ -1,17 +1,20 @@
-import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/seo/StructuredData";
 
 import { NewsStoryPage } from "@/components/pages/NewsStoryPage";
-import { getNewsStoryBySlug, getNewsStoryParams } from "@/lib/news";
+import { getNewsStoryBySlug, getNewsStoryParams, getNewsStoryHref } from "@/lib/news";
+import { getNewsStoryMetadata } from "@/lib/seo/routes";
 
 type NewsStoryRouteProps = {
   readonly params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getNewsStoryParams();
 }
 
-export async function generateMetadata({ params }: NewsStoryRouteProps): Promise<Metadata> {
+export async function generateMetadata({ params }: NewsStoryRouteProps) {
   const { slug } = await params;
   const story = getNewsStoryBySlug(slug);
 
@@ -19,14 +22,22 @@ export async function generateMetadata({ params }: NewsStoryRouteProps): Promise
     return {};
   }
 
-  return {
-    title: story.title,
-    description: story.excerpt,
-  };
+  return getNewsStoryMetadata(story);
 }
 
 export default async function NewsStoryRoute({ params }: NewsStoryRouteProps) {
   const { slug } = await params;
 
-  return <NewsStoryPage slug={slug} />;
+  const story = getNewsStoryBySlug(slug);
+
+  if (!story) {
+    return <NewsStoryPage slug={slug} />;
+  }
+
+  return (
+    <>
+      <PageJsonLd path={getNewsStoryHref(story)} />
+      <NewsStoryPage slug={slug} />
+    </>
+  );
 }

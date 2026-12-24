@@ -1,7 +1,14 @@
-import { ParentCommunityPage } from "@/components/pages/ParentCommunityPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
-export const metadata = mainNavMetadata("/experience/parent-community/");
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
+export const metadata = getRouteMetadata("/experience/parent-community/");
+
+import { ParentCommunityPage } from "@/components/pages/ParentCommunityPage";
 export default function ParentCommunityRoute() {
-  return <ParentCommunityPage />;
+  return (
+    <>
+      <PageJsonLd path="/experience/parent-community/" />
+      <ParentCommunityPage />
+    </>
+  );
 }

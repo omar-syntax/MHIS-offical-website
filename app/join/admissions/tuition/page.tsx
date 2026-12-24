@@ -1,12 +1,15 @@
-﻿import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/join/admissions/tuition/");
 
 import { TuitionFeesPage } from "@/components/pages/TuitionFeesPage";
 
-export const metadata: Metadata = {
-  title: "Tuition and Fees",
-  description: "Tuition and fees information for Manaret Heliopolis International School, including published schedules, inclusions, and key notes for families.",
-};
-
 export default function TuitionRoute() {
-  return <TuitionFeesPage />;
+  return (
+    <>
+      <PageJsonLd path="/join/admissions/tuition/" />
+      <TuitionFeesPage />
+    </>
+  );
 }

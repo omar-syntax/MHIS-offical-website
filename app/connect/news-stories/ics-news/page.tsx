@@ -1,7 +1,15 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/connect/news-stories/ics-news/");
+export const metadata = getRouteMetadata("/connect/news-stories/ics-news/");
+
+import { MainNavPage } from "@/components/pages/MainNavPage";
 
 export default function MhisNewsRoute() {
-  return <MainNavPage href="/connect/news-stories/ics-news/" />;
+  return (
+    <>
+      <PageJsonLd path="/connect/news-stories/ics-news/" />
+      <MainNavPage href="/connect/news-stories/ics-news/" />
+    </>
+  );
 }

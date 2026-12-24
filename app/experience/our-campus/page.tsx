@@ -1,7 +1,14 @@
-import { OurCampusPage } from "@/components/pages/OurCampusPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
-export const metadata = mainNavMetadata("/experience/our-campus/");
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
+export const metadata = getRouteMetadata("/experience/our-campus/");
+
+import { OurCampusPage } from "@/components/pages/OurCampusPage";
 export default function OurCampusRoute() {
-  return <OurCampusPage />;
+  return (
+    <>
+      <PageJsonLd path="/experience/our-campus/" />
+      <OurCampusPage />
+    </>
+  );
 }

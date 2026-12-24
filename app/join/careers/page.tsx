@@ -1,7 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/join/careers/");
+
 import { CareersPage } from "@/components/pages/CareersPage";
 
-export const metadata = { title: "Careers" };
-
 export default function CareersRoute() {
-  return <CareersPage />;
+  return (
+    <>
+      <PageJsonLd path="/join/careers/" />
+      <CareersPage />
+    </>
+  );
 }

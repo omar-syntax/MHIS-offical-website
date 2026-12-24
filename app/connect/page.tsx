@@ -1,8 +1,15 @@
-import { ConnectPage } from "@/components/pages/ConnectPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/connect/");
+export const metadata = getRouteMetadata("/connect/");
+
+import { ConnectPage } from "@/components/pages/ConnectPage";
 
 export default function ConnectRoute() {
-  return <ConnectPage />;
+  return (
+    <>
+      <PageJsonLd path="/connect/" />
+      <ConnectPage />
+    </>
+  );
 }

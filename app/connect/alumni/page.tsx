@@ -1,8 +1,15 @@
-import { AlumniPage } from "@/components/pages/AlumniPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/connect/alumni/");
+export const metadata = getRouteMetadata("/connect/alumni/");
+
+import { AlumniPage } from "@/components/pages/AlumniPage";
 
 export default function AlumniRoute() {
-  return <AlumniPage />;
+  return (
+    <>
+      <PageJsonLd path="/connect/alumni/" />
+      <AlumniPage />
+    </>
+  );
 }

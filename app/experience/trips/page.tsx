@@ -1,8 +1,15 @@
-import { TripsPage } from "@/components/pages/TripsPage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/experience/trips/");
+export const metadata = getRouteMetadata("/experience/trips/");
+
+import { TripsPage } from "@/components/pages/TripsPage";
 
 export default function TripsRoute() {
-  return <TripsPage />;
+  return (
+    <>
+      <PageJsonLd path="/experience/trips/" />
+      <TripsPage />
+    </>
+  );
 }

@@ -1,9 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/learn/ib/");
+
 import { InternationalBaccalaureatePage } from "@/components/pages/InternationalBaccalaureatePage";
 
-export const metadata = {
-  title: "International Baccalaureate",
-};
-
 export default function InternationalBaccalaureateRoute() {
-  return <InternationalBaccalaureatePage />;
+  return (
+    <>
+      <PageJsonLd path="/learn/ib/" />
+      <InternationalBaccalaureatePage />
+    </>
+  );
 }

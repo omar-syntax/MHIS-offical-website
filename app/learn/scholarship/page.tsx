@@ -1,9 +1,15 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/learn/scholarship/");
+
 import { ScholarshipPage } from "@/components/pages/ScholarshipPage";
 
-export const metadata = {
-  title: "Scholarship",
-};
-
 export default function ScholarshipRoute() {
-  return <ScholarshipPage />;
+  return (
+    <>
+      <PageJsonLd path="/learn/scholarship/" />
+      <ScholarshipPage />
+    </>
+  );
 }

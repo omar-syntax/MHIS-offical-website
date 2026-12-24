@@ -16,7 +16,7 @@ const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/MHISAbaba", external: true },
   { label: "Instagram", href: "https://www.instagram.com/mhis.school/", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/manaret-heliopolis-international-school/", external: true },
-  { label: "MHIS Portal", href: "/mhis-portal/", external: false },
+  { label: "MHIS Portal", href: "/parentportal/", external: false },
 ] as const;
 
 type TabKey = "social" | "news";

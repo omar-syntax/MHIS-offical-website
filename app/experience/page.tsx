@@ -1,8 +1,15 @@
-import { ExperiencePage } from "@/components/pages/ExperiencePage";
-import { mainNavMetadata } from "@/components/pages/MainNavPage";
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
 
-export const metadata = mainNavMetadata("/experience/");
+export const metadata = getRouteMetadata("/experience/");
+
+import { ExperiencePage } from "@/components/pages/ExperiencePage";
 
 export default function ExperienceRoute() {
-  return <ExperiencePage />;
+  return (
+    <>
+      <PageJsonLd path="/experience/" />
+      <ExperiencePage />
+    </>
+  );
 }

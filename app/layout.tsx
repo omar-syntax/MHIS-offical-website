@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { SiteFrame } from "@/components/layout/SiteFrame";
-import { siteContent } from "@/lib/constants/site";
+import { OrganizationJsonLd } from "@/components/seo/StructuredData";
+import { rootMetadata } from "@/lib/seo/metadata";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: siteContent.shortName,
-    template: `%s | ${siteContent.shortName}`,
-  },
-  description: siteContent.description,
-};
+export const metadata = rootMetadata;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -20,6 +14,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <link rel="preconnect" href="https://cdn.rabta-eg.app" />
         <link rel="dns-prefetch" href="https://cdn.rabta-eg.app" />
+        <OrganizationJsonLd />
       </head>
       <body>
         <SiteFrame>{children}</SiteFrame>

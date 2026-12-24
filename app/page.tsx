@@ -1,3 +1,8 @@
+import { PageJsonLd } from "@/components/seo/StructuredData";
+import { getRouteMetadata } from "@/lib/seo/routes";
+
+export const metadata = getRouteMetadata("/");
+
 import { HomepageHero } from "@/components/sections/HomepageHero";
 import { HomepageIntro } from "@/components/sections/HomepageIntro";
 import { FactsAndFigures } from "@/components/sections/FactsAndFigures";
@@ -11,6 +16,7 @@ import { HomeSocialNews } from "@/components/sections/HomeSocialNews";
 export default function HomePage() {
   return (
     <main id="main-content">
+      <PageJsonLd path="/" />
       <HomepageHero />
       <HomepageIntro />
       <FactsAndFigures />

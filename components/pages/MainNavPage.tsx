@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import {
@@ -18,11 +17,11 @@ import { siteNavigation, type NavigationItem } from "@/lib/navigation";
 import { mediaUrl } from "@/lib/media";
 
 const placeholderSlides: readonly ImageHeroSlide[] = [
-  { image: mediaUrl("/images/elementary-block-building.jpg"), alt: "Students at MHIS" },
-  { image: mediaUrl("/images/elementary-blocks-learning.jpg"), alt: "Students working together" },
-  { image: mediaUrl("/images/students-collaborative-learning.jpg"), alt: "Life on the MHIS campus" },
-  { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "Students on the school grounds" },
-  { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus garden" },
+  { image: mediaUrl("/images/elementary-block-building.jpg"), alt: "MHIS learners building and exploring in the classroom" },
+  { image: mediaUrl("/images/elementary-blocks-learning.jpg"), alt: "MHIS students collaborating in hands-on learning" },
+  { image: mediaUrl("/images/students-collaborative-learning.jpg"), alt: "MHIS community members working together on campus" },
+  { image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "MHIS students enjoying a school community event" },
+  { image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "MHIS campus life and outdoor activities" },
 ];
 
 function findNavigationTrail(
@@ -47,13 +46,6 @@ function findNavigationTrail(
   }
 
   return null;
-}
-
-export function mainNavMetadata(href: string): Metadata {
-  const trail = findNavigationTrail(href);
-  const title = trail?.[trail.length - 1]?.label;
-
-  return title ? { title } : {};
 }
 
 type MainNavPageProps = {
