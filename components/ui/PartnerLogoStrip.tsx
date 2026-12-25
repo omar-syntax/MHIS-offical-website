@@ -52,7 +52,13 @@ function LogoItem({ item, variant }: { readonly item: LogoStripItem; readonly va
   return (
     <li key={item.src} className="flex min-h-[40px] items-center justify-center">
       {item.href ? (
-        <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.alt}>
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={item.alt}
+          className="inline-flex cursor-pointer items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-soft focus-visible:ring-offset-2"
+        >
           {logo}
         </a>
       ) : (

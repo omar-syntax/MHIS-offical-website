@@ -3,6 +3,7 @@ type SearchFormProps = {
   readonly className?: string;
   readonly inputClassName?: string;
   readonly buttonClassName?: string;
+  readonly defaultValue?: string;
 };
 
 export function SearchForm({
@@ -10,6 +11,7 @@ export function SearchForm({
   className = "",
   inputClassName = "",
   buttonClassName = "",
+  defaultValue = "",
 }: SearchFormProps) {
   return (
     <form
@@ -26,6 +28,7 @@ export function SearchForm({
         name="q"
         type="search"
         placeholder="search for something..."
+        defaultValue={defaultValue}
         autoComplete="off"
         className={inputClassName}
       />
