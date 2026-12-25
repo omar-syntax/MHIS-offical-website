@@ -405,7 +405,7 @@ const contactSections: PageSection[] = [
     variant: "narrow",
     title: "Find us in Nasr City",
     body:
-      "<p>Hazem Salah Street, Extension of Mostafa El Nahas Street, Nasr City, Cairo, Egypt 11351.</p><p><strong>Email:</strong> info@mhischool.net<br /><strong>Phone:</strong> +251 11-318-5286 · +251 932-196-227</p><p><strong>Office hours:</strong> Sunday–Wednesday, 7:45 AM–2:30 PM · Thursday, 7:45 AM–12:30 PM</p>",
+      "<p>Hazem Salah Street, Extension of Mostafa El Nahas Street, Nasr City, Cairo, Egypt 11351.</p><p><strong>Email:</strong> info@mhischool.net<br /><strong>Phone:</strong> (+2) (0) 224 71 33 32 · (+2) (0) 224 70 04 07 · (+2) 01004595449</p><p><strong>Office hours:</strong> Sunday–Wednesday, 07:30–14:30 · Thursday, 07:30–12:30</p>",
   }),
   section("cta", {
     variant: "light",
@@ -471,7 +471,7 @@ const ourSchoolPage = page({
 
 const missionPage = page({
   title: "Mission, Vision & Values",
-  slug: "/explore/ics-way/",
+  slug: "/explore/our-values/",
   template: "standard",
   status: "published",
   summary: "Mission, vision, and the four priorities of the MHIS strategic plan.",
@@ -479,7 +479,7 @@ const missionPage = page({
   seo: seo(
     "Mission, Vision & Values | MHIS",
     "The mission, vision, and strategic priorities that shape learning at Manaret Heliopolis International School.",
-    "/explore/ics-way/",
+    "/explore/our-values/",
     mediaUrl("/images/student-ice-cream-event.jpg"),
   ),
   updatedAt: "2026-11-22T08:15:00.000Z",
@@ -612,105 +612,12 @@ const pages: CmsPage[] = [
   contactPage,
 ];
 
-const news: NewsPost[] = [
-  {
-    id: id("news"),
-    title: "Why Belonging Matters: High School Edition",
-    slug: "/connect/news-stories/why-belonging-matters/",
-    category: "High School",
-    date: "2026-10-29",
-    author: "Chris Clark",
-    excerpt:
-      "How advisory, student voice, and a deliberate focus on belonging shape the High School experience.",
-    body:
-      "<p>Belonging is not a soft extra at MHIS. It is the condition that makes hard learning possible.</p><p>In the High School, advisory groups, student leadership, and house activities create repeated opportunities for students to be known and to contribute.</p><p>This term, students reflected on the moments when they felt most connected and named the small actions that make a community feel open to everyone.</p>",
-    cover: mediaUrl("/images/elementary-student-play-area-2.jpg"),
-    gallery: [mediaUrl("/images/elementary-student-play-area-2.jpg"), mediaUrl("/images/elementary-student-play-area-3.jpg")],
-    status: "published",
-    updatedAt: "2026-10-29T12:00:00.000Z",
-  },
-  {
-    id: id("news"),
-    title: "Watch ISSEA Live! MHIS Learners Volleyball, Track and Arts in Action!",
-    slug: "/connect/news-stories/issea-live/",
-    category: "Athletics",
-    date: "2026-10-29",
-    author: "Chris Clark",
-    excerpt:
-      "Follow MHIS learners as they represent the school at ISSEA volleyball, track, and arts events.",
-    body:
-      "<p>MHIS learners are competing and performing at ISSEA this week. Follow the live streams and results as the teams represent the school across volleyball, track, and the arts.</p>",
-    cover: mediaUrl("/images/elementary-students-play-area.jpg"),
-    gallery: [mediaUrl("/images/elementary-students-play-area.jpg"), mediaUrl("/images/early-years-group-activity.jpg")],
-    status: "published",
-    updatedAt: "2026-10-29T10:30:00.000Z",
-  },
-  {
-    id: id("news"),
-    title: "Celebrating Languages and Diversity at MHIS",
-    slug: "/connect/news-stories/languages-diversity/",
-    category: "School Life",
-    date: "2026-09-24",
-    author: "Mariam Adel",
-    excerpt:
-      "A week of language, food, music, and stories from the many cultures that make up the MHIS community.",
-    body:
-      "<p>Languages and Diversity Week brought the MHIS community together around the cultures represented in our classrooms.</p><p>Students shared languages, food, music, and family stories, and younger learners interviewed older students about the places they call home.</p>",
-    cover: mediaUrl("/images/students-community-heart-activity.jpg"),
-    gallery: [mediaUrl("/images/students-community-heart-activity.jpg"), mediaUrl("/images/student-ice-cream-event.jpg"), mediaUrl("/images/elementary-student-inflatable-play.jpg")],
-    status: "published",
-    updatedAt: "2026-09-24T16:00:00.000Z",
-  },
-  {
-    id: id("news"),
-    title: "University Representatives Visit the Class of 2027",
-    slug: "/connect/news-stories/university-representatives-2027/",
-    category: "University Guidance",
-    date: "2026-11-12",
-    author: "Chris Clark",
-    excerpt:
-      "Students met representatives from universities across Europe and North America during the autumn visit programme.",
-    body:
-      "<p>The university guidance programme welcomed representatives to campus for a series of small-group sessions with the Class of 2027.</p><p>Students asked about course structure, admissions expectations, and life on campus, and left with a clearer sense of the choices ahead.</p>",
-    cover: mediaUrl("/images/elementary-student-play-area-3.jpg"),
-    gallery: [mediaUrl("/images/elementary-student-play-area-3.jpg")],
-    status: "published",
-    updatedAt: "2026-11-12T15:20:00.000Z",
-  },
-  {
-    id: id("news"),
-    title: "Grade 5 Exhibition: Small Actions, Real Change",
-    slug: "/connect/news-stories/grade-5-exhibition/",
-    category: "Academics",
-    date: "2026-11-18",
-    author: "Mariam Adel",
-    excerpt:
-      "Grade 5 students presented their exhibition projects, turning inquiry into action for their community.",
-    body:
-      "<p>Grade 5 students shared the results of their exhibition inquiry this week, presenting research and action projects to families and the wider school community.</p><p>Projects ranged from waste reduction to reading partnerships, each chosen and led by students.</p>",
-    cover: mediaUrl("/images/elementary-student-inflatable-play.jpg"),
-    gallery: [mediaUrl("/images/elementary-student-inflatable-play.jpg"), mediaUrl("/images/school-community-event.jpg")],
-    status: "draft",
-    updatedAt: "2026-12-06T11:45:00.000Z",
-  },
-  {
-    id: id("news"),
-    title: "A Warm Welcome to the 2026–27 Academic Year",
-    slug: "/connect/news-stories/welcome-2026-27/",
-    category: "Community",
-    date: "2026-09-01",
-    author: "Amira Haddad",
-    excerpt:
-      "A message of welcome to new and returning families as the 2026–27 school year begins.",
-    body:
-      "<p>Welcome back to returning families and welcome to the many new families joining MHIS this year.</p><p>This year begins with a clear focus on belonging, learning, and the everyday moments that make a school feel like a community.</p>",
-    cover: mediaUrl("/images/student-school-event-smile.jpg"),
-    gallery: [mediaUrl("/images/student-school-event-smile.jpg"), mediaUrl("/images/elementary-ball-pit-play.jpg")],
-    status: "published",
-    updatedAt: "2026-09-01T08:00:00.000Z",
-  },
-];
-
+/**
+ * No recent MHIS news articles are currently published on mhischool.net/news/
+ * (only legacy WordPress placeholder posts remain), so the public news feed
+ * starts empty rather than displaying invented school stories.
+ */
+const news: NewsPost[] = [];
 const events: CmsEvent[] = [
   {
     id: id("event"),
@@ -753,13 +660,13 @@ const events: CmsEvent[] = [
   },
   {
     id: id("event"),
-    title: "ISSEA Volleyball & Track",
+    title: "School Sports Day",
     date: "2027-01-22",
     time: "08:00",
     location: "MHIS Sports Complex",
     cover: mediaUrl("/images/elementary-students-play-area.jpg"),
     description:
-      "MHIS hosts visiting ISSEA schools for a weekend of volleyball and track. Volunteers and spectators welcome.",
+      "MHIS students take part in a school sports event focused on participation, teamwork, and fun.",
     documents: [],
     status: "draft",
     updatedAt: "2026-12-06T16:20:00.000Z",
@@ -798,11 +705,11 @@ const albums: Album[] = [
   },
   {
     id: id("album"),
-    title: "ISSEA 2026",
+    title: "Athletics 2026",
     date: "2026-10-29",
     cover: mediaUrl("/images/elementary-students-play-area.jpg"),
     photos: [
-      { id: id("photo"), src: mediaUrl("/images/elementary-students-play-area.jpg"), alt: "MHIS students at ISSEA", caption: "Team MHIS" },
+      { id: id("photo"), src: mediaUrl("/images/elementary-students-play-area.jpg"), alt: "MHIS students at athletics", caption: "Team MHIS" },
       { id: id("photo"), src: mediaUrl("/images/early-years-group-activity.jpg"), alt: "Athletics at MHIS", caption: "On the field" },
       { id: id("photo"), src: mediaUrl("/images/field-day-student.png"), alt: "Field day", caption: "Field day" },
       { id: id("photo"), src: mediaUrl("/images/elementary-student-play-area-2.jpg"), alt: "MHIS students", caption: "Supporting the team" },
@@ -1062,7 +969,7 @@ const media: MediaAsset[] = [
   { id: id("media"), name: "campus-exterior.jpg", src: mediaUrl("/images/student-school-event-smile.jpg"), alt: "The MHIS campus", kind: "image", size: 2488320, dimensions: "2400 × 1600", tags: ["campus", "hero"], uploadedAt: "2026-11-20T10:00:00.000Z" },
   { id: id("media"), name: "elementary-classroom.jpg", src: mediaUrl("/images/student-ice-cream-event.jpg"), alt: "MHIS students learning together", kind: "image", size: 1843200, dimensions: "1800 × 1200", tags: ["elementary", "learning"], uploadedAt: "2026-11-20T10:00:00.000Z" },
   { id: id("media"), name: "high-school-students.jpg", src: mediaUrl("/images/elementary-student-play-area-2.jpg"), alt: "High School students at MHIS", kind: "image", size: 1622016, dimensions: "1800 × 1200", tags: ["high-school", "students"], uploadedAt: "2026-11-20T10:00:00.000Z" },
-  { id: id("media"), name: "athletics-team.jpg", src: mediaUrl("/images/elementary-students-play-area.jpg"), alt: "MHIS athletics team", kind: "image", size: 1720320, dimensions: "1800 × 1200", tags: ["athletics", "issea"], uploadedAt: "2026-11-20T10:00:00.000Z" },
+  { id: id("media"), name: "athletics-team.jpg", src: mediaUrl("/images/elementary-students-play-area.jpg"), alt: "MHIS athletics team", kind: "image", size: 1720320, dimensions: "1800 × 1200", tags: ["athletics"], uploadedAt: "2026-11-20T10:00:00.000Z" },
   { id: id("media"), name: "languages-diversity.jpg", src: mediaUrl("/images/students-community-heart-activity.jpg"), alt: "Celebrating languages and diversity", kind: "image", size: 1589248, dimensions: "1800 × 1200", tags: ["community", "news"], uploadedAt: "2026-11-20T10:00:00.000Z" },
   { id: id("media"), name: "campus-walkway.jpg", src: mediaUrl("/images/elementary-ball-pit-play.jpg"), alt: "A walkway on the MHIS campus", kind: "image", size: 2097152, dimensions: "2400 × 1600", tags: ["campus"], uploadedAt: "2026-11-20T10:00:00.000Z" },
   { id: id("media"), name: "field-day.png", src: mediaUrl("/images/field-day-student.png"), alt: "Students at field day", kind: "image", size: 1258291, dimensions: "1600 × 1200", tags: ["athletics", "events"], uploadedAt: "2026-10-05T09:00:00.000Z" },
@@ -1117,27 +1024,22 @@ const settings: WebsiteSettings = {
   shortName: "MHIS",
   tagline: "An IB World School in Nasr City, Cairo.",
   email: "info@mhischool.net",
-  phonePrimary: "+251 11-318-5286",
-  phoneSecondary: "+251 932-196-227",
+  phonePrimary: "(+2) (0) 224 71 33 32",
+  phoneSecondary: "(+2) (0) 224 70 04 07",
   address:
     "Hazem Salah Street, Extension of Mostafa El Nahas Street, Nasr City, Cairo, Egypt 11351",
   mapEmbed:
     "https://www.google.com/maps?q=Manaret+Heliopolis+International+School+Nasr+City+Cairo&output=embed",
   hours: [
-    { id: id("hours"), days: "Sunday – Wednesday", time: "7:45 AM – 2:30 PM" },
-    { id: id("hours"), days: "Thursday", time: "7:45 AM – 12:30 PM" },
+    { id: id("hours"), days: "Sunday – Wednesday", time: "07:30 – 14:30" },
+    { id: id("hours"), days: "Thursday", time: "07:30 – 12:30" },
     { id: id("hours"), days: "Friday – Saturday", time: "Closed" },
   ],
   social: [
     { id: id("social"), label: "Facebook", href: "https://www.facebook.com/MHISCHOOL" },
-    { id: id("social"), label: "Instagram", href: "https://www.instagram.com/mhis.school/" },
-    {
-      id: id("social"),
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/manaret-heliopolis-international-school/home/",
-    },
+    { id: id("social"), label: "LinkedIn", href: "https://www.linkedin.com/company/manaret-heliopolis-international-school" },
   ],
-  accreditations: ["IB", "CIS", "MSA", "AISA", "College Board", "SENIA", "SPAN"],
+  accreditations: ["IB"],
   lastPublishedAt: "2026-12-06T14:20:00.000Z",
 };
 

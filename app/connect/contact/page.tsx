@@ -1,7 +1,9 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import type { Metadata } from "next";
 
-export const metadata = mainNavMetadata("/connect/contact/");
+import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
+import { siteContent } from "@/lib/constants/site";
+
+export const metadata: Metadata = { title: "Contact MHIS" };
 
 export default function ContactRoute() {
-  return <MainNavPage href="/connect/contact/" />;
-}
+  return <main id="main-content" className="overflow-hidden bg-surface text-ink"><BreadcrumbNavigation items={[{ label: "Connect", href: "/connect/" }, { label: "Contact" }]} /><section className="mx-auto w-[min(calc(100%-40px),1180px)] py-16"><h1 className="page-title">Contact MHIS</h1><p className="mt-6 max-w-3xl font-ui text-lg leading-8">Hazem Salah Street, Extension of Mostafa El Nahas Street, Nasr City, 11351 Cairo, Egypt</p><p className="mt-4 font-ui text-lg leading-8"><a href={`mailto:${siteContent.email}`}>{siteContent.email}</a></p><p className="mt-2 font-ui text-lg leading-8"><a href={siteContent.phonePrimaryHref}>{siteContent.phonePrimary}</a><br /><a href={siteContent.phoneSecondaryHref}>{siteContent.phoneSecondary}</a><br /><a href={siteContent.phoneMobileHref}>{siteContent.phoneMobile}</a><br /><a href={siteContent.phoneAdmissionsHref}>{siteContent.phoneAdmissions}</a></p><p className="mt-4 font-ui text-lg leading-8">Office hours: {siteContent.hours}</p></section></main>; }

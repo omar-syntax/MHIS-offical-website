@@ -22,7 +22,7 @@ export const siteNavigation = [
     href: "/explore/",
     children: [
       { label: "Our School", href: "/explore/our-school/" },
-      { label: "Mission, Vision & Values", href: "/explore/ics-way/" },
+      { label: "Mission, Vision & Values", href: "/explore/our-values/" },
       { label: "History", href: "/explore/history/" },
       { label: "Leadership", href: "/explore/leadership/" },
       { label: "Governance", href: "/explore/governance/" },
@@ -54,7 +54,7 @@ export const siteNavigation = [
         href: "/learn/high-school/",
         children: [
           {
-            label: "University Representative",
+            label: "University Guidance",
             href: "/learn/high-school/university-representative/",
           },
         ],
@@ -94,7 +94,7 @@ export const siteNavigation = [
         label: "School News",
         href: "/connect/news-stories/",
         children: [
-          { label: "MHIS News", href: "/connect/news-stories/ics-news/" },
+          { label: "MHIS News", href: "/connect/news-stories/school-news/" },
         ],
       },
       { label: "Social Media", href: "/connect/social-media/" },
@@ -104,20 +104,15 @@ export const siteNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 export const utilityNavigation = [
-  { label: "Calendar", href: "/calendar/" },
   { label: "Search", href: "/search-results/" },
-  { label: "Login", href: "/login/" },
-  { label: "Privacy Policy", href: "/privacy-policy/" },
-  {
-    label: "Accessibility Statement",
-    href: "/accessibility-statement/",
-  },
-  { label: "Site Map", href: "/site-map/" },
+  { label: "Admissions", href: "/join/admissions/" },
+  { label: "Contact", href: "/connect/contact/" },
+  { label: "Parent Portal", href: "/parentportal/" },
 ] as const satisfies readonly NavigationItem[];
 
 export const headerActions = [
-  { label: "Apply", href: "/nav-cta-header-apply/" },
-  { label: "Careers", href: "/nav-cta-header-careers/" },
+  { label: "Apply", href: "/join/admissions/" },
+  { label: "Careers", href: "/join/careers/" },
   { label: "Portal", href: "/parentportal/" },
   { label: "Calendar", href: "/calendar/" },
 ] as const satisfies readonly HeaderAction[];
@@ -127,32 +122,27 @@ export const footerLinkGroups = [
     label: "Visit",
     links: [
       { label: "Admissions", href: "/join/admissions/" },
-      { label: "Calendar", href: "/calendar/" },
+      { label: "Tuition", href: "/join/admissions/tuition/" },
       { label: "Contact", href: "/connect/contact/" },
     ],
   },
   {
     label: "Information",
     links: [
-      { label: "Accessibility", href: "/accessibility-statement/" },
-      { label: "Privacy Policy", href: "/privacy-policy/" },
-      { label: "Site Map", href: "/site-map/" },
+      { label: "Mission, Vision & Values", href: "/explore/our-values/" },
+      { label: "School News", href: "/connect/news-stories/" },
+      { label: "Parent Portal", href: "/parentportal/" },
     ],
   },
 ] as const satisfies readonly FooterLinkGroup[];
 
-export const accreditationNames = [
-  "IB",
-  "CIS",
-  "MSA",
-  "AISA",
-  "College Board",
-  "SENIA",
-  "SPAN",
-] as const;
+/** Only IB programme authorization is independently verified for MHIS. */
+export const accreditationNames = ["IB"] as const;
 
 export const socialLinks = [
-  { label: "Facebook", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "Facebook", href: "https://www.facebook.com/MHISCHOOL/" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/manaret-heliopolis-international-school",
+  },
 ] as const;

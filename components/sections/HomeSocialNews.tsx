@@ -2,22 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { useEffect, useId, useState } from "react";
 import type { TransitionEvent } from "react";
 import { createPortal } from "react-dom";
 
 import { formatDate } from "@/lib/cms/format";
+import { siteContent } from "@/lib/constants/site";
 import { getNewsStoryHref, getPublishedNewsStories, getNewsStorySlug } from "@/lib/news";
+import { socialLinks } from "@/lib/navigation";
 
 const NEWS_PAGE_SIZE = 6;
-
-const socialLinks = [
-  { label: "Facebook", href: "https://www.facebook.com/MHISAbaba", external: true },
-  { label: "Instagram", href: "https://www.instagram.com/mhis.school/", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/manaret-heliopolis-international-school/", external: true },
-  { label: "MHIS Portal", href: "/mhis-portal/", external: false },
-] as const;
 
 type TabKey = "social" | "news";
 
@@ -138,52 +132,22 @@ export function HomeSocialNews() {
             hidden={activeTab !== "social"}
           >
             <div className="news-social-feed-block">
-              <ul
-                className="juicer-feed"
-                data-columns="3"
-                data-feed-id="268621"
-                data-filter="460867,455504"
-                data-per="10"
-                data-style="user"
-              >
-                <noscript>
-                  <a href="https://www.instagram.com/mhis.school/" target="_blank" rel="noopener noreferrer">
-                    View MHIS on Instagram
-                  </a>
-                </noscript>
-              </ul>
+              <p className="news-overlay-card__summary">
+                Follow Manaret Heliopolis International School on our official social media channels for updates from the school community.
+              </p>
             </div>
 
-            <div className="news-social-feed-block">
-              <ul
-                className="juicer-feed"
-                data-columns="4"
-                data-feed-id="268621"
-                data-filter="455504,447854"
-                data-per="8"
-                data-style="user"
-              >
-                <noscript>
-                  <a href="https://www.instagram.com/mhis.school/" target="_blank" rel="noopener noreferrer">
-                    View MHIS on Instagram
-                  </a>
-                </noscript>
-              </ul>
-            </div>
-
-            <nav className="news-social-nav" aria-label="Social links">
+            <nav className="news-social-nav" aria-label="Official MHIS social links">
               <ul className="news-social-nav__list">
                 {socialLinks.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
-                      {link.label}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      MHIS on {link.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
-
-            <Script src="https://www.juicer.io/embed.js" strategy="lazyOnload" />
           </section>
 
           <section
@@ -193,35 +157,62 @@ export function HomeSocialNews() {
             className={`news-tabpanel${activeTab === "news" ? " is-active" : ""}`}
             hidden={activeTab !== "news"}
           >
-            <div className="news-overlay-grid">
-              {newsItems.slice(0, visibleNewsCount).map((story) => {
-                const href = getNewsStoryHref(story);
-                const slug = getNewsStorySlug(story);
-                return (
-                  <article key={story.id} className="news-overlay-card">
-                    <Link href={href} className="news-overlay-card__thumb" aria-label={story.title} onClick={() => setOpen(false)}>
-                      <Image src={story.cover} alt={story.title} fill sizes="(max-width: 699px) 100vw, (max-width: 999px) 50vw, 33vw" className="object-cover" />
-                    </Link>
-                    <h3 className="news-overlay-card__title">
-                      <Link href={href} data-slug={slug} onClick={() => setOpen(false)}>{story.title}</Link>
-                    </h3>
-                    <p className="news-overlay-card__meta">
-                      <span className="news-overlay-card__author">{story.author}</span>
-                      <time dateTime={story.date} className="news-overlay-card__date">{formatDate(story.date)}</time>
-                    </p>
-                    <p className="news-overlay-card__summary">{story.excerpt}</p>
-                  </article>
-                );
-              })}
-            </div>
+            {newsItems.length > 0 ? (
+              <>
+                <div className="news-overlay-grid">
+                  {newsItems.slice(0, visibleNewsCount).map((story) => {
+                    const href = getNewsStoryHref(story);
+                    const slug = getNewsStorySlug(story);
+                    return (
+                      <article key={story.id} className="news-overlay-card">
+                        <Link href={href} className="news-overlay-card__thumb" aria-label={story.title} onClick={() => setOpen(false)}>
+                          <Image src={story.cover} alt={story.title} fill sizes="(max-width: 699px) 100vw, (max-width: 999px) 50vw, 33vw" className="object-cover" />
+                        </Link>
+                        <h3 className="news-overlay-card__title">
+                          <Link href={href} data-slug={slug} onClick={() => setOpen(false)}>{story.title}</Link>
+                        </h3>
+                        <p className="news-overlay-card__meta">
+                          <span className="news-overlay-card__author">{story.author}</span>
+                          <time dateTime={story.date} className="news-overlay-card__date">{formatDate(story.date)}</time>
+                        </p>
+                        <p className="news-overlay-card__summary">{story.excerpt}</p>
+                      </article>
+                    );
+                  })}
+                </div>
 
-            {visibleNewsCount < newsItems.length ? (
-              <div className="news-overlay-more">
-                <button type="button" className="news-overlay-more__button" onClick={() => setVisibleNewsCount((count) => count + NEWS_PAGE_SIZE)}>
-                  Load More
-                </button>
+                {visibleNewsCount < newsItems.length ? (
+                  <div className="news-overlay-more">
+                    <button type="button" className="news-overlay-more__button" onClick={() => setVisibleNewsCount((count) => count + NEWS_PAGE_SIZE)}>
+                      Load More
+                    </button>
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <div className="news-social-feed-block">
+                <h3 className="news-overlay-card__title">School News</h3>
+                <p className="news-overlay-card__summary">
+                  News and announcements are shared through our official channels. Visit the MHIS website or follow us on Facebook and LinkedIn for the latest updates.
+                </p>
+                <nav className="news-social-nav" aria-label="Official MHIS links">
+                  <ul className="news-social-nav__list">
+                    <li>
+                      <a href={siteContent.officialNewsUrl} target="_blank" rel="noopener noreferrer">
+                        MHIS Official News
+                      </a>
+                    </li>
+                    {socialLinks.map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          MHIS on {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               </div>
-            ) : null}
+            )}
           </section>
         </div>
       </div>

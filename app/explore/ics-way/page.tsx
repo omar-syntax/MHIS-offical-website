@@ -1,7 +1,5 @@
-import { MissionVisionValuesPage } from "@/components/pages/MissionVisionValuesPage";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = { title: "Mission, Vision & Values" };
-
-export default function MissionVisionValuesRoute() {
-  return <MissionVisionValuesPage />;
+export default function LegacyMissionVisionRoute() {
+  permanentRedirect("/explore/our-values/");
 }

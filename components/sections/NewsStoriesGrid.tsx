@@ -44,25 +44,13 @@ function NewsStoryCard({ item }: { readonly item: NewsStoriesGridItem }) {
       {isExternal ? (
         <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-stories-grid__thumbnail-link" {...commonLinkProps}>
           <span className="news-stories-grid__thumbnail-clip">
-            <Image
-              src={item.image}
-              alt={item.title}
-              fill
-              sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw"
-              className="news-stories-grid__thumbnail-image"
-            />
+            <Image src={item.image} alt={item.title} fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw" className="news-stories-grid__thumbnail-image" />
           </span>
         </a>
       ) : (
         <Link href={item.href} className="news-stories-grid__thumbnail-link" {...commonLinkProps}>
           <span className="news-stories-grid__thumbnail-clip">
-            <Image
-              src={item.image}
-              alt={item.title}
-              fill
-              sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw"
-              className="news-stories-grid__thumbnail-image"
-            />
+            <Image src={item.image} alt={item.title} fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw" className="news-stories-grid__thumbnail-image" />
           </span>
         </Link>
       )}
@@ -97,23 +85,26 @@ export function NewsStoriesGridSection({
   items,
   moreLabel,
   moreHref,
-  className = "",
+  className = '',
 }: NewsStoriesGridProps) {
   return (
     <section className={`news-stories-grid ${className}`.trim()} aria-labelledby={titleId}>
       <SectionHeading id={titleId} className="news-stories-grid__heading mb-[38px] text-[clamp(34px,4vw,52px)] leading-[1.08]">
         {title}
       </SectionHeading>
-      <div className="news-stories-grid__grid">
-        {items.map((item) => (
-          <NewsStoryCard key={item.slug ?? item.title} item={item} />
-        ))}
-      </div>
-      {moreHref ? (
-        <div className="news-stories-grid__more">
-          <ArrowLink href={moreHref}>{moreLabel ?? "View all news"}</ArrowLink>
+      {items.length > 0 ? (
+        <>
+          <div className="news-stories-grid__grid">
+            {items.map((item) => <NewsStoryCard key={item.slug ?? item.title} item={item} />)}
+          </div>
+          {moreHref ? <div className="news-stories-grid__more"><ArrowLink href={moreHref}>{moreLabel ?? 'View all news'}</ArrowLink></div> : null}
+        </>
+      ) : (
+        <div className="news-stories-grid__empty rounded-[24px] border border-line bg-white/70 p-8 text-center">
+          <p className="m-0 font-ui text-base leading-7 text-ink-muted">No school news is currently published. Please check back later or follow MHIS on Facebook and LinkedIn for updates.</p>
+          {moreHref ? <div className="mt-6"><ArrowLink href={moreHref}>{moreLabel ?? 'View all news'}</ArrowLink></div> : null}
         </div>
-      ) : null}
+      )}
     </section>
   );
 }

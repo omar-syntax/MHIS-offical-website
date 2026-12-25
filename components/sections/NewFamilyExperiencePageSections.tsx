@@ -1,6 +1,4 @@
-﻿import type { ReactNode } from "react";
-
-import { AccordionSection, type AccordionSectionItem } from "@/components/sections/AccordionSection";
+﻿import { AccordionSection, type AccordionSectionItem } from "@/components/sections/AccordionSection";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ContentDivider } from "@/components/sections/ContentBlocks";
 import { DiamondButton } from "@/components/ui/DiamondButton";

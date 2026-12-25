@@ -1,7 +1,7 @@
-import { MainNavPage, mainNavMetadata } from "@/components/pages/MainNavPage";
+import type { Metadata } from "next";
 
-export const metadata = mainNavMetadata("/learn/high-school/university-representative/");
+import { UniversityRepresentative } from "@/components/sections/HighSchoolPageSections";
 
-export default function UniversityRepresentativeRoute() {
-  return <MainNavPage href="/learn/high-school/university-representative/" />;
-}
+export const metadata: Metadata = { title: "University Guidance" };
+
+export default function UniversityRepresentativeRoute() { return <UniversityRepresentative />; }

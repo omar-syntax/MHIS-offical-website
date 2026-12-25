@@ -48,7 +48,7 @@ const resourceGroups = [
     title: "Policies & Community",
     links: [
       { label: "Safeguarding", href: "/explore/safeguarding/" },
-      { label: "Mission, Vision & Values", href: "/explore/ics-way/" },
+      { label: "Mission, Vision & Values", href: "/explore/our-values/" },
       { label: "Governance", href: "/explore/governance/" },
       { label: "Leadership", href: "/explore/leadership/" },
       { label: "Service Learning", href: "/learn/service-learning/" },
@@ -60,7 +60,7 @@ const resourceGroups = [
       { label: "School News", href: "/connect/news-stories/" },
       { label: "Social Media", href: "/connect/social-media/" },
       { label: "Alumni", href: "/connect/alumni/" },
-      { label: "MHIS Portal", href: "https://mhischool.net/parentportal", external: true },
+      { label: "MHIS Portal", href: "/parentportal/", external: true },
     ],
   },
 ] as const;
@@ -117,9 +117,9 @@ const communicationItems: readonly AccordionSectionItem[] = [
           <h4 className="parent-portal-subheading">Official Channels</h4>
           <ul className="parent-portal-bullet-list">
             <li><Link href="/connect/news-stories/">School News</Link> — stories, achievements, and updates from across MHIS.</li>
-            <li><Link href="/connect/social-media/">Social Media</Link> — follow MHIS on Instagram, Facebook, and LinkedIn.</li>
+            <li><Link href="/connect/social-media/">Social Media</Link> — follow MHIS on Facebook and LinkedIn.</li>
             <li><Link href="/calendar/">Calendar</Link> — key dates and school events.</li>
-            <li><a href="https://mhischool.net/parentportal" target="_blank" rel="noopener noreferrer">MHIS Portal</a> — parent portal access.</li>
+            <li><a href="/parentportal/" target="_blank" rel="noopener noreferrer">MHIS Portal</a> — parent portal access.</li>
           </ul>
         </div>
         <div>

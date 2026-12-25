@@ -21,7 +21,7 @@ const secondaryItems = exploreNavigation?.children ?? [];
 const missionLinks: readonly SchoolImageButton[] = [
   {
     title: "Mission & Vision",
-    href: "/explore/ics-way/",
+    href: "/explore/our-values/",
     image: mediaUrl("/images/elementary-block-building.jpg"),
     variant: "green",
   },
