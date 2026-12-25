@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import { SchoolExperience, type SchoolExperienceItem } from "@/components/sections/SchoolExperience";
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import { siteContent } from "@/lib/constants/site";
 import { mediaUrl } from "@/lib/media";
 
 type ApplicationPanel = {
@@ -20,62 +21,65 @@ const applicationPanels: readonly ApplicationPanel[] = [
     image: mediaUrl("/images/students-collaborative-learning.jpg"),
     copy: (
       <>
-        <p>We recognize the joys and challenges of transition, whether to a new school in the same city or to a new continent, country, culture and school. Our admissions team is here to support you through your family&apos;s transition, and we strive to make the process welcoming and transparent.</p>
-        <p><em>We highly recommend applying early to ensure space availability, to avoid delays in starting school and to support your family&apos;s transition into MHIS.</em></p>
+        <p>Admissions are open for the 2026/27 academic year for Pre-K to Grade 12 (PYP 1 – DP 2). Places are limited and subject to a successful application, admissions assessment, and parent interview.</p>
+        <p><em>We recommend applying early and contacting the Admissions Office to confirm current space availability in the desired grade.</em></p>
       </>
     ),
     action: { label: "Tuition and fees", href: "/join/admissions/tuition/", variant: "yellow" },
   },
   {
-    title: "Applying to Early Years 3 and 4",
+    title: "Age and Grade Placement",
     image: mediaUrl("/images/elementary-block-building.jpg"),
     copy: (
       <>
-        <p>Early Years 3 and Early Years 4 include students from ages 3 to 5.</p>
-        <p><strong>Applications Open:</strong> 1 November for the next school year</p>
-        <p><strong>Starting School:</strong> EY3 and EY4 students may start school at any time</p>
-        <p><strong>Deadline:</strong> None</p>
+        <p>Placement is guided by the student&apos;s age in October and by the results of the admissions assessment and previous school records.</p>
+        <p>Pre-K is for children aged 2.6 in October, K1 for age 3.6, and K2 for age 4.6. Age must be appropriate for the grade level requested.</p>
+        <p><a className="text-brand underline underline-offset-4" href={siteContent.officialAdmissionsUrl} target="_blank" rel="noopener noreferrer">Review the official admissions information</a> for the full age and grade guide.</p>
       </>
     ),
-    action: { label: "More Information", href: "#", variant: "red" },
+    action: { label: "Age and fees guide", href: "/join/admissions/tuition/", variant: "red" },
   },
   {
-    title: "Applying from within Egypt",
+    title: "Assessment and Interview",
     image: mediaUrl("/images/middle-school-students-group.jpg"),
     copy: (
       <>
-        <p>Applicants already living or attending school in Egypt are considered local applicants. The local applicant process is designed to support a planned and positive transition.</p>
-        <p><strong>Applications Open:</strong> 1 November for the next school year</p>
-        <p><strong>Starting School:</strong> August enrollment only</p>
-        <p><strong>Deadline:</strong> 15 May for the next school year</p>
+        <p>Although no academic prerequisites are required for acceptance into PYP 1, prospective students at this level are interviewed; they must be toilet-trained and able to speak and follow simple instructions.</p>
+        <p>All other prospective students take relevant assessment tests, including entrance exams in English and Mathematics, and take part in an interview with both parents.</p>
+        <p>Appointments for assessment testing can be made by contacting the Admissions Office by phone or email.</p>
       </>
     ),
-    action: { label: "More Information", href: "#", variant: "yellow" },
+    action: { label: "Contact Admissions", href: "/connect/contact/", variant: "yellow" },
   },
   {
-    title: "Applying from outside of Egypt",
+    title: "Required Documents",
     image: mediaUrl("/images/school-community-event.jpg"),
     copy: (
       <>
-        <p>Applicants living outside Egypt are international applicants. International applications are considered in order of receipt of all application requirements. Applicants are admitted on a space-available basis.</p>
-        <p><strong>Applications Open:</strong> 1 November for the next school year</p>
-        <p><strong>Starting School:</strong> Open throughout the school year for Early Years 5 to grade 8. Contact the school for grades 9–12.</p>
-        <p><strong>Deadline:</strong> None</p>
+        <p>The following documents are required as part of registration:</p>
+        <ul className="list-disc pl-6">
+          <li>Completed Registration Form (or submitted online registration)</li>
+          <li>Copies of transcripts of previous school work</li>
+          <li>Original birth certificate, or copy of passport for foreign students</li>
+          <li>Medical certificate/report</li>
+          <li>Admissions Payment Form, signed by the Administration and both parents</li>
+          <li>Six passport photos (4×6)</li>
+        </ul>
       </>
     ),
-    action: { label: "More Information", href: "#", variant: "green" },
+    action: { label: "Official admissions", href: siteContent.officialAdmissionsUrl, variant: "green" },
   },
   {
-    title: "Space Availability",
+    title: "Transport and School Uniform",
     image: mediaUrl("/images/early-years-group-activity.jpg"),
     copy: (
       <>
-        <p>Spaces may be limited in some grade levels and in some student support services programs. Families whose children may need special services are encouraged to contact the school early.</p>
-        <p>As an international community school, MHIS was founded for the children of the international community. Spaces for Egyptian citizen students are therefore limited.</p>
-        <p>Contact the Admissions Office for current space availability.</p>
+        <p>MHIS buses are equipped with safety belts and a matron to assist students. Parents requiring bus transport can request a form from reception after the parent interview.</p>
+        <p>The school uniform consists of dark grey trousers and a dark green school polo shirt for all sections.</p>
+        <p>Contact the Admissions Office for current space availability and enrolment questions.</p>
       </>
     ),
-    action: { label: "Email Admissions", href: "mailto:info@mhischool.net", variant: "yellow" },
+    action: { label: "Email Admissions", href: `mailto:${siteContent.email}`, variant: "yellow" },
   },
 ];
 
@@ -116,51 +120,50 @@ type NextStepPanel = {
 const nextStepPanels: readonly NextStepPanel[] = [
   {
     id: "application",
-    tab: "Online Application",
-    title: "Online Application",
+    tab: "Application",
+    title: "Submit Your Application",
     image: mediaUrl("/images/student-school-event-smile.jpg"),
     imageAlt: "Student using a laptop at MHIS",
     copy: (
       <>
-        <p>We recommend completing the initial application form on a computer. You will need electronic passport-style photos of the applicant and parents/guardians to submit the application form.</p>
-        <p>You can access your account and stay up-to-date with your child&apos;s application through the OpenApply mobile app: <a className="text-brand underline underline-offset-4" href="https://apps.apple.com/us/app/openapply/id1595515256">iOS (Apple)</a> or <a className="text-brand underline underline-offset-4" href="https://play.google.com/store/apps/details?id=com.fariaedu.openapply&pli=1">Android</a>.</p>
+        <p>Begin by completing the Registration Form or submitting an online registration through the official MHIS admissions page, and provide copies of transcripts of previous school work.</p>
+        <p>Appointments for assessment testing are arranged by contacting the Admissions Office through the school phone numbers or email address.</p>
       </>
     ),
-    action: { label: "Start your application", href: "#" },
+    action: { label: "Apply now", href: siteContent.officialAdmissionsUrl },
   },
   {
     id: "requirements",
-    tab: "Application Requirements",
+    tab: "Documents",
     title: "Application Requirements",
     image: mediaUrl("/images/students-community-heart-activity.jpg"),
     imageAlt: "Students learning together at MHIS",
-    copy: <p>After submitting the application form, you will see a personalized Checklist of application requirements. Parents are responsible for obtaining the application requirements.</p>,
+    copy: <p>Submit the completed registration form, previous school transcripts, original birth certificate or copy of passport for foreign students, medical certificate, Admissions Payment Form, and six passport photos (4×6).</p>,
     action: { label: "Tuition and Fees", href: "/join/admissions/tuition/" },
   },
   {
     id: "review",
-    tab: "Application Review and Feedback",
-    title: "Application Review and Feedback",
+    tab: "Assessment",
+    title: "Assessment & Parent Interview",
     image: mediaUrl("/images/elementary-friends-event.jpg"),
     imageAlt: "MHIS students collaborating",
     copy: (
       <>
-        <p>After all admissions requirements are received, the Admissions Committee will review the applicant&apos;s file and provide an admissions decision, or request additional information. This can include internal and/or external assessments, applicant interviews or observations, additional information from the applicant&apos;s current school and any other information that allows MHIS to make the best decision for the applicant.</p>
-        <p>During the school year, when school is in session, the Admissions Committee provides feedback within two weeks of receipt of a completed application.</p>
+        <p>Prospective students in PYP 1 are interviewed. All other prospective students take relevant assessment tests, including entrance exams in English and Mathematics, to determine whether they have attained the minimum expected standard for each subject.</p>
+        <p>Both parents take part in an interview with the school.</p>
       </>
     ),
   },
   {
     id: "decision",
-    tab: "Admissions Decision",
-    title: "Admissions Decision",
+    tab: "Placement",
+    title: "Admissions Decision & Placement",
     image: mediaUrl("/images/pyp8-graduate-0519.jpg"),
     imageAlt: "MHIS students participating in school life",
     copy: (
       <>
-        <p>If an applicant is accepted and a space is available, the family will receive an offer of acceptance requesting completion of the Enrollment Contract to confirm the space.</p>
-        <p>If an applicant is accepted but no space is available, the applicant is placed on the wait list or wait pool, based on the Applicant Priority Guidelines.</p>
-        <p>If the Admissions Committee determines that the school is unable to provide the appropriate academic program, supports and/or environment for the applicant, the family will be notified that the application is not accepted. The admissions team can provide recommendations for alternative schooling options in Cairo.</p>
+        <p>Test results and former school records are used to assist in class placement scheduling. MHIS makes final placement decisions and may use various strategies to help bring a student to the required level; special academic support is offered at the discretion of the school.</p>
+        <p>Admission may be declined for reasons including incomplete transcripts or records, low admission test scores or poor academic records, a history of disciplinary or substance abuse problems, or when classes have reached maximum enrolment numbers.</p>
       </>
     ),
   },
@@ -172,9 +175,8 @@ const nextStepPanels: readonly NextStepPanel[] = [
     imageAlt: "Students participating in an MHIS activity",
     copy: (
       <>
-        <p>Once the completed Enrollment Contract is received, the applicant&apos;s space at MHIS is confirmed.</p>
-        <p>If applying for enrollment at a future date, the Admissions Office will stay in touch with your family to support your transition and start of school.</p>
-        <p>If applying for immediate enrollment, the Admissions Office will initiate the internal enrollment processes and will organize your family orientation prior to your first day of school.</p>
+        <p>Once the Admissions Payment Form is completed and signed by both the Administration and the parent, the family can prepare for the start of school.</p>
+        <p>Thursday Extra Curricular Activities run from 12:30 pm to 2:45 pm, and school buses are available on request after the parent interview.</p>
       </>
     ),
     action: { label: "New Family Experience", href: "/newfamilyexperience/" },

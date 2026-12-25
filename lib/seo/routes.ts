@@ -36,7 +36,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       "Learn about MHIS, a private IB World School in Nasr City, Cairo, serving an international community of families with children from age 3 to Grade 12.",
     srOnlyH1: "Our School",
   },
-  "/explore/ics-way/": {
+  "/explore/our-values/": {
     title: "Mission, Vision & Values | MHIS",
     description:
       "Read the mission, vision and strategic priorities that guide learning, inclusion and global citizenship at Manaret Heliopolis International School.",
@@ -111,9 +111,10 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     srOnlyH1: "High School",
   },
   "/learn/high-school/university-representative/": {
-    title: "University Representatives | MHIS High School",
+    title: "University Guidance | MHIS High School",
     description:
       "Information for university representatives and MHIS families about campus visits and higher education guidance at Manaret Heliopolis International School.",
+    srOnlyH1: "University Guidance",
   },
   "/learn/ib/": {
     title: "International Baccalaureate at MHIS | IB World School in Cairo",
@@ -183,10 +184,11 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       "Read the latest news, stories and announcements from across the Manaret Heliopolis International School community in Cairo.",
     srOnlyH1: "School News & Stories",
   },
-  "/connect/news-stories/ics-news/": {
-    title: "MHIS News | Latest School Announcements",
+  "/connect/news-stories/school-news/": {
+    title: "School News | MHIS Latest Announcements",
     description:
       "Browse recent MHIS news and community updates covering academic life, events and achievements at Manaret Heliopolis International School.",
+    srOnlyH1: "School News",
   },
   "/connect/social-media/": {
     title: "MHIS Social Media Channels",

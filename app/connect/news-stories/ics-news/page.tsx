@@ -1,15 +1,5 @@
-import { PageJsonLd } from "@/components/seo/StructuredData";
-import { getRouteMetadata } from "@/lib/seo/routes";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = getRouteMetadata("/connect/news-stories/ics-news/");
-
-import { MainNavPage } from "@/components/pages/MainNavPage";
-
-export default function MhisNewsRoute() {
-  return (
-    <>
-      <PageJsonLd path="/connect/news-stories/ics-news/" />
-      <MainNavPage href="/connect/news-stories/ics-news/" />
-    </>
-  );
+export default function LegacySchoolNewsRoute() {
+  permanentRedirect("/connect/news-stories/school-news/");
 }

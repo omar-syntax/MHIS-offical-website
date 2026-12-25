@@ -1,3 +1,4 @@
+import { getNewsStoryBySlug } from "@/lib/news";
 import { SITE_URL, canonicalPath, absoluteUrl, siteSeo } from "@/lib/seo/config";
 import { createBreadcrumbList, getRouteSeo } from "@/lib/seo/routes";
 
@@ -55,6 +56,7 @@ export function OrganizationJsonLd() {
             image: organization.image,
             description: organization.description,
             email: organization.email,
+            telephone: organization.telephone,
             address: {
               "@type": "PostalAddress",
               ...organization.address,
@@ -86,14 +88,18 @@ export function PageJsonLd({ path }: { readonly path: string }) {
   const canonical = absoluteUrl(canonicalPath(path));
   const seo = getRouteSeo(path);
   const breadcrumb = createBreadcrumbList(path);
+  const storySlug = path.split("/").filter(Boolean).at(-1);
+  const story = path.startsWith("/connect/news-stories/") && storySlug
+    ? getNewsStoryBySlug(storySlug)
+    : undefined;
 
   const graph: Record<string, unknown>[] = [
     {
-      "@type": "WebPage",
+      "@type": story ? "Article" : "WebPage",
       "@id": `${canonical}#webpage`,
       url: canonical,
-      name: seo?.title ?? siteSeo.name,
-      description: seo?.description ?? siteSeo.description,
+      name: story ? `${story.title} | MHIS News` : (seo?.title ?? siteSeo.name),
+      description: story ? story.excerpt : (seo?.description ?? siteSeo.description),
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",

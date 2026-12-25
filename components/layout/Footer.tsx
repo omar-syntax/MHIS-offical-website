@@ -2,14 +2,15 @@ import Link from "next/link";
 import { DecorativeRibbon } from "@/components/ui/DecorativeRibbon";
 import { partnerLogos } from "@/lib/constants/partners";
 import { PartnerLogoStrip } from "@/components/ui/PartnerLogoStrip";
+import { siteContent } from "@/lib/constants/site";
 type SocialIconName = "facebook" | "instagram" | "linkedin" | "portal";
 
 const utilityLinks = [
-  { label: "Site map", href: "/site-map/" },
-  { label: "Accessibility", href: "/accessibility-statement/" },
-  { label: "Privacy Policy", href: "/privacy-policy/" },
-  { label: "Calendar", href: "/calendar/" },
   { label: "Admissions", href: "/join/admissions/" },
+  { label: "Tuition", href: "/join/admissions/tuition/" },
+  { label: "Contact", href: "/connect/contact/" },
+  { label: "Parent Portal", href: "/parentportal/" },
+  { label: "Search", href: "/search-results/" },
 ] as const;
 
 const socialLinks: readonly {
@@ -20,23 +21,23 @@ const socialLinks: readonly {
 }[] = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/MHISCHOOL",
+    href: siteContent.facebookUrl,
     icon: "facebook",
     external: true,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/mhis.school/",
+    href: siteContent.instagramUrl,
     icon: "instagram",
     external: true,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/manaret-heliopolis-international-school/home/",
+    href: siteContent.linkedinUrl,
     icon: "linkedin",
     external: true,
   },
-  { label: "MHIS Portal", href: "#", icon: "portal" },
+  { label: "Parent Portal", href: "/parentportal/", icon: "portal" },
 ];
 
 function SocialIcon({ name }: { name: SocialIconName }) {
@@ -51,9 +52,9 @@ function SocialIcon({ name }: { name: SocialIconName }) {
   if (name === "instagram") {
     return (
       <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.8]" aria-hidden="true" focusable="false">
-        <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
         <circle cx="12" cy="12" r="4" />
-        <circle cx="17.4" cy="6.7" r=".8" className="fill-current stroke-none" />
+        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
       </svg>
     );
   }
@@ -99,17 +100,25 @@ export function Footer() {
             </h2>
 
             <address className="m-0 font-ui text-[clamp(14px,1.4vw,16px)] font-bold not-italic leading-[2.1]">
-              Hazem Salah Street, Extension of Mostafa El Nahas Street, Nasr City, Cairo Egypt 11351
+              {siteContent.address}
             </address>
 
             <div className="mt-[18px] font-ui text-[clamp(14px,1.4vw,16px)] font-bold leading-[2.1]">
-              <a className="underline decoration-ink underline-offset-[0.1875em] transition-colors duration-fast hover:decoration-transparent focus-visible:decoration-transparent" href="mailto:info@mhischool.net">
-                info@mhischool.net
+              <a className="underline decoration-ink underline-offset-[0.1875em] transition-colors duration-fast hover:decoration-transparent focus-visible:decoration-transparent" href={`mailto:${siteContent.email}`}>
+                {siteContent.email}
               </a>
               <p className="m-0 mt-3">
-                +251 11-318-5286
+                <a className="no-underline hover:underline" href={siteContent.phonePrimaryHref}>
+                  {siteContent.phonePrimary}
+                </a>
                 <br />
-                +251 932-196-227
+                <a className="no-underline hover:underline" href={siteContent.phoneSecondaryHref}>
+                  {siteContent.phoneSecondary}
+                </a>
+                <br />
+                <a className="no-underline hover:underline" href={siteContent.phoneMobileHref}>
+                  {siteContent.phoneMobile}
+                </a>
               </p>
             </div>
 

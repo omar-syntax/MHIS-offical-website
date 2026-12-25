@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: NewsStoryRouteProps) {
 
 export default async function NewsStoryRoute({ params }: NewsStoryRouteProps) {
   const { slug } = await params;
-
   const story = getNewsStoryBySlug(slug);
 
   if (!story) {

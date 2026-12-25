@@ -46,6 +46,7 @@ export const siteSeo = {
     description:
       "An IB World School in Nasr City, Cairo, serving students from age 3 to Grade 12 across the IB Primary Years, Middle Years and Diploma Programmes.",
     email: "info@mhischool.net",
+    telephone: "+20 2 2471 3332",
     address: {
       streetAddress: "Hazem Salah Street, Extension of Mostafa El Nahas Street",
       addressLocality: "Nasr City",
@@ -54,8 +55,8 @@ export const siteSeo = {
       addressCountry: "EG",
     },
     /**
-     * Only profiles verified on the live official website (mhischool.net).
-     * Telephone and geo coordinates are intentionally omitted until confirmed.
+     * Only profiles and contact details verified on the live official website
+     * (mhischool.net) and the IB school directory. Geo coordinates are omitted.
      */
     sameAs: [
       "https://www.facebook.com/MHISCHOOL/",

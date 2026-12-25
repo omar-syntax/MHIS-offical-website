@@ -1,26 +1,7 @@
 "use client";
 
-import Script from "next/script";
-
 import { ArrowLink } from "@/components/ui/ArrowLink";
-
-const socialLinks = [
-  {
-    label: "Instagram: @MHIS",
-    href: "https://www.instagram.com/mhis.school/",
-    external: true,
-  },
-  {
-    label: "MHIS on Facebook",
-    href: "https://www.facebook.com/MHISAbaba",
-    external: true,
-  },
-  {
-    label: "MHIS on LinkedIn",
-    href: "https://www.linkedin.com/company/manaret-heliopolis-international-school/",
-    external: true,
-  },
-] as const;
+import { socialLinks } from "@/lib/navigation";
 
 export function SocialMediaPageSections() {
   return (
@@ -32,7 +13,7 @@ export function SocialMediaPageSections() {
               MHIS Social Media Accounts
             </h2>
             <p className="social-media-accounts__intro">
-              Click the buttons to visit MHIS social media pages. Scroll down to see our latest Instagram updates.
+              Follow Manaret Heliopolis International School on our official social media channels for news, events, and updates from our school community.
             </p>
           </header>
 
@@ -41,43 +22,14 @@ export function SocialMediaPageSections() {
               <ArrowLink
                 key={link.label}
                 href={link.href}
-                target={link.external ? "_blank" : undefined}
-                rel={link.external ? "noopener noreferrer" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {link.label}
+                MHIS on {link.label}
               </ArrowLink>
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="social-media-feed" aria-labelledby="social-media-feed-title">
-        <div className="social-media-feed__inner">
-          <header className="social-media-feed__header">
-            <h2 id="social-media-feed-title" className="social-media-feed__title">
-              Follow MHIS on Instagram
-            </h2>
-          </header>
-
-          <div className="social-media-feed__embed">
-            <ul
-              className="juicer-feed"
-              data-columns="4"
-              data-feed-id="268621"
-              data-filter="779075,460867,455504"
-              data-per="12"
-              data-style="user"
-            >
-              <noscript>
-                <a href="https://www.instagram.com/mhis.school/" target="_blank" rel="noopener noreferrer">
-                  View MHIS on Instagram
-                </a>
-              </noscript>
-            </ul>
-          </div>
-        </div>
-
-        <Script src="https://www.juicer.io/embed.js" strategy="lazyOnload" />
       </section>
     </div>
   );
