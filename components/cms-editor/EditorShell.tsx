@@ -88,7 +88,8 @@ export function EditorShell() {
   const activeViewport = viewportSizes[viewport];
   const previewScale = useMemo(() => {
     if (previewBounds.width <= 0 || previewBounds.height <= 0) return 1;
-    return Math.min(previewBounds.width / activeViewport.width, previewBounds.height / activeViewport.height, 1);
+    const fitScale = Math.min(previewBounds.width / activeViewport.width, previewBounds.height / activeViewport.height, 1);
+    return Math.min(fitScale * 1.35, 1.8);
   }, [activeViewport.height, activeViewport.width, previewBounds.height, previewBounds.width]);
 
   useEffect(() => {

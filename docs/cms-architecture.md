@@ -1,10 +1,11 @@
-# MHIS Visual CMS — Architecture (Milestone 3)
+# MHIS Visual CMS — Architecture (Milestone 5)
 
 ## Status
 - Milestone 1 complete: old experimental CMS removed; public site preserved; build/typecheck passing.
 - Milestone 2 complete: typed content model and component registry foundation.
 - Milestone 3 complete: real visual editor with iframe canvas, selection/inline editing, section tree, registry-driven inspector, undo/redo and responsive preview. Edits currently live in browser memory; persistence, auth, media management and publishing follow in later milestones.
 - Milestone 4 in progress: Cloudflare R2 media API, direct-upload client, and media library shell are in place; live verification still depends on deployed Worker bindings/secrets.
+- Milestone 5 started: Firestore content schema/path helpers, chunking strategy, validation helpers, and unconfigured content-store scaffolding are in repo.
 
 ## Constraints / Existing Infrastructure (verified in repo)
 - Framework: Next.js 15 (App Router) + React 19 + TypeScript (`package.json`).
@@ -78,11 +79,15 @@ Single source of truth for 15 bound section types, each with `type`, `label`, `c
 - **Editor shell** (`components/cms-editor/EditorShell.tsx`): owns live `PageDocument` state, per-page undo/redo (Ctrl+Z / Ctrl+Shift+Z), route switcher with honest Editable/Preview badges, responsive viewport modes, section tree with drag/drop (`components/cms-editor/SectionTree.tsx`), and registry-driven contextual inspector (`components/cms-editor/InspectorFields.tsx`) supporting text, multiline text, rich text (bold/italic/links/lists), number, boolean, select, media key/alt, link, and repeatable list items with add/remove/reorder.
 - **Unbound routes**: render the real public page read-only with an explicit status notice; no fake editing is offered.
 
-### Firestore/R2 publishing direction (for next milestones)
-- Firestore (source of truth): `sites/mhis/pages/{pageId}/draft|published`, `sites/mhis/global/*`, `sites/mhis/revisions/*`, publish metadata.
-- R2 (public delivery/cache): versioned published JSON snapshots (e.g. `cms/published/pages/{pageId}.json`, `cms/published/global.json`) served via CDN/cache; public app reads snapshots/static artifacts, not Firestore.
-- Media: R2 objects under existing bucket/prefixes; CDN URLs via `cdn.rabta-eg.app`.
+### Firestore content architecture (Milestone 5)
+- **Config**: `lib/cms/firestore.ts` parses Firestore env and exposes `CmsFirestoreConfig` / `CmsContentStore` abstractions.
+- **Page storage**: page metadata lives in one document (`sites/mhis/pages/{pageId}/core`); draft/published sections are chunked into subcollection docs (`draftChunks`, `publishedChunks`) to avoid oversized documents while keeping reads predictable.
+- **Global content**: site navigation/settings live in `sites/mhis/globalContent/core`.
+- **Revisions**: each revision gets a small root doc under `sites/mhis/revisions/{revisionId}` plus chunk docs for recoverable snapshots.
+- **Publishing metadata**: per-page/global publish status is tracked separately to support safe publish and restore workflows.
+- **Validation**: typed validators reject malformed page/global/revision payloads before any write.
+- R2 (public delivery/cache): versioned published JSON snapshots remain the preferred delivery layer for Milestone 7+; public app should not query Firestore on every request.
 
 ## Next implementation steps
 - Milestone 4: finish deployment wiring, verify browse/upload/delete against the real `mhis` bucket, and document the required Worker secrets/bindings.
-- Milestone 5+: Firestore adapters, auth, draft/autosave/publish, preview, public snapshot delivery.
+- Milestone 5: wire real Firestore adapter/auth and the draft/publish workflow on top of the schema already introduced here.
