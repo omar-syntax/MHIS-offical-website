@@ -25,10 +25,10 @@ type MediaPickerState = {
   current: MediaRef;
 } | null;
 
-const viewportSizes: Record<Viewport, { label: string; width: string }> = {
-  desktop: { label: "Desktop", width: "100%" },
-  tablet: { label: "Tablet", width: "768px" },
-  mobile: { label: "Mobile", width: "390px" },
+const viewportSizes: Record<Viewport, { label: string; width: number; height: number }> = {
+  desktop: { label: "Desktop", width: 1440, height: 1024 },
+  tablet: { label: "Tablet", width: 768, height: 1024 },
+  mobile: { label: "Mobile", width: 390, height: 844 },
 };
 
 const emptyHistory: HistoryStack = { past: [], future: [] };
@@ -51,6 +51,9 @@ export function EditorShell() {
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [frameKey, setFrameKey] = useState(0);
   const [query, setQuery] = useState("");
+  const [sidebarWidth, setSidebarWidth] = useState(320);
+  const [isResizingSidebar, setIsResizingSidebar] = useState(false);
+  const [previewBounds, setPreviewBounds] = useState({ width: 0, height: 0 });
   const [documents, setDocuments] = useState<Record<string, PageDocument | null>>(initialDocuments);
   const [history, setHistory] = useState<HistoryStack>(emptyHistory);
   const [selection, setSelection] = useState<EditorSelection | null>(null);
@@ -58,6 +61,8 @@ export function EditorShell() {
   const [mediaPicker, setMediaPicker] = useState<MediaPickerState>(null);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const previewPaneRef = useRef<HTMLDivElement>(null);
+  const resizeStateRef = useRef<{ startX: number; startWidth: number } | null>(null);
   const currentDocument = documents[selectedPath] ?? null;
 
   const filteredRoutes = useMemo(() => {
@@ -79,6 +84,55 @@ export function EditorShell() {
     [currentDocument, selection?.sectionId],
   );
   const selectedDefinition = selectedSection ? getSectionDefinition(selectedSection.type) : null;
+  const showInspectorSidebar = Boolean(currentDocument && selectedSection && selectedDefinition && selection);
+  const activeViewport = viewportSizes[viewport];
+  const previewScale = useMemo(() => {
+    if (previewBounds.width <= 0 || previewBounds.height <= 0) return 1;
+    return Math.min(previewBounds.width / activeViewport.width, previewBounds.height / activeViewport.height, 1);
+  }, [activeViewport.height, activeViewport.width, previewBounds.height, previewBounds.width]);
+
+  useEffect(() => {
+    if (!isResizingSidebar) return;
+
+    const onPointerMove = (event: PointerEvent) => {
+      const state = resizeStateRef.current;
+      if (!state) return;
+      const delta = event.clientX - state.startX;
+      setSidebarWidth(Math.min(560, Math.max(260, state.startWidth + delta)));
+    };
+
+    const stopResizing = () => {
+      setIsResizingSidebar(false);
+      resizeStateRef.current = null;
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", stopResizing, { once: true });
+    window.addEventListener("pointercancel", stopResizing, { once: true });
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", stopResizing);
+      window.removeEventListener("pointercancel", stopResizing);
+    };
+  }, [isResizingSidebar]);
+
+  useEffect(() => {
+    const element = previewPaneRef.current;
+    if (!element) return;
+
+    const updateBounds = () => {
+      setPreviewBounds({ width: element.clientWidth, height: element.clientHeight });
+    };
+
+    updateBounds();
+    const observer = new ResizeObserver(updateBounds);
+    observer.observe(element);
+    window.addEventListener("resize", updateBounds);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateBounds);
+    };
+  }, [selectedPath]);
 
   const commit = useCallback((next: PageDocument) => {
     setDocuments((previous) => ({ ...previous, [selectedPath]: next }));
@@ -313,205 +367,199 @@ export function EditorShell() {
         </div>
       </header>
 
-      <div className="grid min-h-[calc(100vh-73px)] grid-cols-[300px_minmax(0,1fr)_360px]">
+      <div
+        className="grid min-h-[calc(100vh-73px)]"
+        style={{ gridTemplateColumns: `${sidebarWidth}px 8px minmax(0, 1fr)` }}
+      >
         <aside className="border-r border-[#d7e0df] bg-white">
-          <div className="border-b border-[#e4eaea] p-4">
-            <label htmlFor="cms-page-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Pages</label>
-            <input
-              id="cms-page-search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search pages..."
-              className="w-full rounded-md border border-[#ccd8d7] bg-white px-3 py-2 text-sm text-[#1f2d2d] outline-none ring-0 placeholder:text-[#8a9998] focus:border-[#1f5f5e]"
-            />
-          </div>
-
-          <div className="max-h-[42vh] overflow-auto p-3">
-            {cmsRouteGroups.map((group) => {
-              const items = filteredRoutes.filter((route) => route.group === group);
-              if (items.length === 0) return null;
-              return (
-                <div key={group} className="mb-4">
-                  <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">{group}</p>
-                  <ul className="space-y-1">
-                    {items.map((route) => {
-                      const active = route.path === selectedPath;
-                      const mapped = mappedPaths.has(route.path);
-                      return (
-                        <li key={route.id}>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedPath(route.path)}
-                            className={`flex w-full flex-col rounded-md px-3 py-2 text-left transition-colors ${active ? "bg-[#eaf3f2] text-[#164d4c]" : "text-[#314646] hover:bg-[#f5f8f8]"}`}
-                          >
-                            <span className="flex items-center justify-between gap-2 text-sm font-medium">
-                              {route.label}
-                              <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${mapped ? "bg-[#d9ede8] text-[#164d4c]" : "bg-[#f0f2f2] text-[#7c8d8c]"}`}>
-                                {mapped ? "Editable" : "Preview"}
-                              </span>
-                            </span>
-                            <span className="mt-0.5 text-xs text-[#6f8180]">{route.path}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
+          {showInspectorSidebar && selectedSection && selectedDefinition ? (
+            <div className="flex h-full min-h-0 flex-col">
+              <div className="border-b border-[#e4eaea] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Inspector</p>
+                    <h2 className="mt-1 text-base font-semibold text-[#1f2d2d]">{selectedDefinition.label}</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelection(null)}
+                    className="rounded-md border border-[#ccd8d7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#355050] hover:bg-[#f5f8f8]"
+                  >
+                    Back to pages
+                  </button>
                 </div>
-              );
-            })}
-            {filteredRoutes.length === 0 ? <p className="px-2 py-3 text-sm text-[#6f8180]">No pages match this search.</p> : null}
-          </div>
-
-          {currentDocument ? (
-            <SectionTree
-              sections={currentDocument.sections}
-              selection={selection}
-              onSelect={(sectionId) => selectInParent({ sectionId })}
-              onMove={moveSection}
-              onToggleHidden={toggleHidden}
-              onDuplicate={duplicateSection}
-              onDelete={deleteSection}
-              onAddSection={addSection}
-            />
-          ) : null}
-        </aside>
-
-        <main className="min-w-0 bg-[#eef2f2] p-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Preview</p>
-              <p className="truncate text-sm text-[#355050]">
-                <span className="font-medium text-[#1f2d2d]">{selectedRoute?.label}</span>
-                <span className="mx-2 text-[#9aaaa9]">/</span>
-                <span>{selectedRoute?.path}</span>
-              </p>
-            </div>
-            <p className="text-xs text-[#6a7c7c]">
-              {currentDocument ? "Click to select · Alt+click for section · Double-click text to edit" : "Real public page · read-only until mapped"}
-            </p>
-          </div>
-
-          <div className="flex justify-center overflow-auto rounded-xl border border-[#d2dddc] bg-[#e6ebeb] p-4 min-h-[calc(100vh-170px)]">
-            <div className="bg-white shadow-[0_1px_2px_rgba(20,30,30,0.08)] transition-[width] duration-200" style={{ width: viewportSizes[viewport].width, maxWidth: "100%" }}>
-              <iframe
-                ref={iframeRef}
-                key={`${frameKey}-${frameSrc}`}
-                title={`MHIS preview ${selectedRoute?.label ?? selectedPath}`}
-                src={frameSrc}
-                className="h-[calc(100vh-220px)] min-h-[720px] w-full border-0 bg-white"
-              />
-            </div>
-          </div>
-        </main>
-
-        <aside className="border-l border-[#d7e0df] bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Inspector</p>
-
-          {!currentDocument ? (
-            <div className="mt-4 space-y-4">
-              <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">Selected page</p>
-                <p className="mt-1 text-sm font-medium text-[#1f2d2d]">{selectedRoute?.label}</p>
-                <p className="mt-1 break-all text-xs text-[#607272]">{selectedRoute?.path}</p>
-              </div>
-              <div className="rounded-lg border border-[#e3cfcf] bg-[#fffafa] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a5a5a]">Read-only preview</p>
-                <p className="mt-1 text-sm leading-6 text-[#5f4a4a]">
-                  This route renders the real public page, but no editable document is mapped to it yet. Choose a page marked &ldquo;Editable&rdquo; (Home) to edit live sections.
-                </p>
-              </div>
-            </div>
-          ) : !selectedSection || !selectedDefinition ? (
-            <div className="mt-4 space-y-4">
-              <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">Page document</p>
-                <p className="mt-1 text-sm font-medium text-[#1f2d2d]">{currentDocument.title}</p>
-                <p className="mt-1 break-all text-xs text-[#607272]">{currentDocument.slug}</p>
-                <p className="mt-2 text-xs text-[#6f8180]">{currentDocument.sections.length} sections · in-memory editing</p>
-              </div>
-              <div className="rounded-lg border border-[#e3cfcf] bg-[#fffafa] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a5a5a]">Implementation status</p>
-                <p className="mt-1 text-sm leading-6 text-[#5f4a4a]">
-                  Live visual editing is active in browser memory. Firestore draft persistence, publishing snapshots, authentication and Cloudflare R2 media management require deployment credentials in the next milestones.
-                </p>
-              </div>
-              <p className="text-xs leading-5 text-[#607272]">
-                Select a section in the canvas or the section tree to edit its fields, visibility and order.
-              </p>
-            </div>
-          ) : (
-            <div className="mt-4 space-y-4 max-h-[calc(100vh-140px)] overflow-auto pr-1">
-              <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">{selectedDefinition.category} · {selectedDefinition.rendererKey}</p>
-                <h2 className="mt-1 text-base font-semibold text-[#1f2d2d]">{selectedDefinition.label}</h2>
-                <p className="mt-1 break-all text-[11px] text-[#7c8d8c]">{selectedSection.id}</p>
+                <p className="mt-2 break-all text-xs text-[#607272]">{selectedSection.id}</p>
                 {selection?.fieldPath ? (
                   <p className="mt-2 rounded bg-[#eaf3f2] px-2 py-1 break-all text-[11px] text-[#164d4c]">Field: {selection.fieldPath}</p>
                 ) : null}
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                <button type="button" className="rounded border border-[#ccd8d7] bg-white px-2 py-1 text-xs font-medium text-[#355050] hover:bg-[#f5f8f8]" onClick={() => toggleHidden(selectedSection.id)}>
-                  {selectedSection.settings?.hidden ? "Show section" : "Hide section"}
-                </button>
-                <button type="button" className="rounded border border-[#ccd8d7] bg-white px-2 py-1 text-xs font-medium text-[#355050] hover:bg-[#f5f8f8]" onClick={() => duplicateSection(selectedSection.id)}>
-                  Duplicate
-                </button>
-                <button type="button" className="rounded border border-[#e3c6c6] bg-white px-2 py-1 text-xs font-medium text-[#8a3f3f] hover:bg-[#fff5f5]" onClick={() => deleteSection(selectedSection.id)}>
-                  Delete
-                </button>
-              </div>
+              <div className="min-h-0 flex-1 overflow-auto p-4">
+                <div className="space-y-4">
+                  <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">Section settings</p>
+                    <label className="mt-2 flex items-center gap-2 text-sm text-[#314646]">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(selectedSection.settings?.hidden)}
+                        onChange={() => toggleHidden(selectedSection.id)}
+                      />
+                      Hidden from public page
+                    </label>
+                    <div className="mt-3">
+                      <label htmlFor="cms-anchor-id" className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6a7c7c]">Anchor ID</label>
+                      <input
+                        id="cms-anchor-id"
+                        value={selectedSection.settings?.anchorId ?? ""}
+                        onChange={(event) => updateSectionSettings(selectedSection.id, { anchorId: event.target.value })}
+                        className="w-full rounded-md border border-[#ccd8d7] bg-white px-2.5 py-1.5 text-sm text-[#1f2d2d] outline-none focus:border-[#1f5f5e]"
+                      />
+                    </div>
+                  </div>
 
-              <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3 space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">Section settings</p>
-                <label className="flex items-center gap-2 text-sm text-[#314646]">
-                  <input
-                    type="checkbox"
-                    checked={Boolean(selectedSection.settings?.hidden)}
-                    onChange={() => toggleHidden(selectedSection.id)}
-                  />
-                  Hidden from public page
-                </label>
-                <div>
-                  <label htmlFor="cms-anchor-id" className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6a7c7c]">Anchor ID</label>
-                  <input
-                    id="cms-anchor-id"
-                    value={selectedSection.settings?.anchorId ?? ""}
-                    onChange={(event) => updateSectionSettings(selectedSection.id, { anchorId: event.target.value })}
-                    className="w-full rounded-md border border-[#ccd8d7] bg-white px-2.5 py-1.5 text-sm text-[#1f2d2d] outline-none focus:border-[#1f5f5e]"
-                  />
+                  <div className="space-y-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Content fields</p>
+                    {selectedDefinition.schema.fields.length === 0 ? (
+                      <p className="text-xs leading-5 text-[#6f8180]">This section renders fixed public data; no content fields are editable.</p>
+                    ) : (
+                      selectedDefinition.schema.fields.map((field) => (
+                        <CmsFieldControl
+                          key={field.key}
+                          field={field}
+                          value={getByPath(selectedSection.data, field.key)}
+                          path={field.key}
+                          onChange={(path, value) => updateField(selectedSection.id, path, value)}
+                          onBrowseMedia={(path, kinds, current) => browseMedia(selectedSection.id, path, kinds, current)}
+                          onSelectField={(path) => {
+                            const itemMatch = path.match(/^items\.(\d+)\./);
+                            selectInParent({
+                              sectionId: selectedSection.id,
+                              fieldPath: path,
+                              itemIndex: itemMatch ? Number(itemMatch[1]) : undefined,
+                            });
+                          }}
+                          focusedPath={selection?.sectionId === selectedSection.id ? selection.fieldPath : undefined}
+                        />
+                      ))
+                    )}
+                  </div>
+
+                  <div className="rounded-lg border border-[#dde6e5] bg-[#fafcfc] p-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6a7c7c]">Page context</p>
+                    <p className="mt-1 text-sm font-medium text-[#1f2d2d]">{currentDocument?.title ?? selectedRoute?.label}</p>
+                    <p className="mt-1 break-all text-xs text-[#607272]">{currentDocument?.slug ?? selectedRoute?.path}</p>
+                    <p className="mt-2 text-xs text-[#6f8180]">{currentDocument?.sections.length ?? 0} sections · in-memory editing</p>
+                  </div>
                 </div>
               </div>
-
-              <div className="space-y-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Content fields</p>
-                {selectedDefinition.schema.fields.length === 0 ? (
-                  <p className="text-xs leading-5 text-[#6f8180]">This section renders fixed public data; no content fields are editable.</p>
-                ) : (
-                  selectedDefinition.schema.fields.map((field) => (
-                      <CmsFieldControl
-                        key={field.key}
-                        field={field}
-                        value={getByPath(selectedSection.data, field.key)}
-                        path={field.key}
-                        onChange={(path, value) => updateField(selectedSection.id, path, value)}
-                        onBrowseMedia={(path, kinds, current) => browseMedia(selectedSection.id, path, kinds, current)}
-                        onSelectField={(path) => {
-                          const itemMatch = path.match(/^items\.(\d+)\./);
-                          selectInParent({
-                            sectionId: selectedSection.id,
-                          fieldPath: path,
-                          itemIndex: itemMatch ? Number(itemMatch[1]) : undefined,
-                        });
-                      }}
-                      focusedPath={selection?.sectionId === selectedSection.id ? selection.fieldPath : undefined}
-                    />
-                  ))
-                )}
+            </div>
+          ) : (
+            <div className="flex h-full min-h-0 flex-col">
+              <div className="border-b border-[#e4eaea] p-4">
+                <label htmlFor="cms-page-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">Pages</label>
+                <input
+                  id="cms-page-search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search pages..."
+                  className="w-full rounded-md border border-[#ccd8d7] bg-white px-3 py-2 text-sm text-[#1f2d2d] outline-none ring-0 placeholder:text-[#8a9998] focus:border-[#1f5f5e]"
+                />
               </div>
+
+              <div className="min-h-0 flex-1 overflow-auto p-3">
+                {cmsRouteGroups.map((group) => {
+                  const items = filteredRoutes.filter((route) => route.group === group);
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={group} className="mb-4">
+                      <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6a7c7c]">{group}</p>
+                      <ul className="space-y-1">
+                        {items.map((route) => {
+                          const active = route.path === selectedPath;
+                          const mapped = mappedPaths.has(route.path);
+                          return (
+                            <li key={route.id}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSelectedPath(route.path);
+                                  setSelection(null);
+                                }}
+                                className={`flex w-full flex-col rounded-md px-3 py-2 text-left transition-colors ${active ? "bg-[#eaf3f2] text-[#164d4c]" : "text-[#314646] hover:bg-[#f5f8f8]"}`}
+                              >
+                                <span className="flex items-center justify-between gap-2 text-sm font-medium">
+                                  {route.label}
+                                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${mapped ? "bg-[#d9ede8] text-[#164d4c]" : "bg-[#f0f2f2] text-[#7c8d8c]"}`}>
+                                    {mapped ? "Editable" : "Preview"}
+                                  </span>
+                                </span>
+                                <span className="mt-0.5 text-xs text-[#6f8180]">{route.path}</span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
+                {filteredRoutes.length === 0 ? <p className="px-2 py-3 text-sm text-[#6f8180]">No pages match this search.</p> : null}
+              </div>
+
+              {currentDocument ? (
+                <SectionTree
+                  sections={currentDocument.sections}
+                  selection={selection}
+                  onSelect={(sectionId) => selectInParent({ sectionId })}
+                  onMove={moveSection}
+                  onToggleHidden={toggleHidden}
+                  onDuplicate={duplicateSection}
+                  onDelete={deleteSection}
+                  onAddSection={addSection}
+                />
+              ) : null}
             </div>
           )}
         </aside>
+
+        <button
+          type="button"
+          aria-label="Resize sidebar"
+          title="Resize sidebar"
+          onPointerDown={(event) => {
+            resizeStateRef.current = { startX: event.clientX, startWidth: sidebarWidth };
+            setIsResizingSidebar(true);
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          className={`cursor-col-resize bg-[#d7e0df] transition-colors hover:bg-[#1f5f5e]/40 ${isResizingSidebar ? "bg-[#1f5f5e]/60" : ""}`}
+        />
+
+        <main className="min-w-0 h-full bg-[#eef2f2]">
+          <div ref={previewPaneRef} className="relative h-full w-full overflow-hidden">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div
+                className="relative overflow-hidden bg-white"
+                style={{
+                  width: activeViewport.width * previewScale,
+                  height: activeViewport.height * previewScale,
+                }}
+              >
+                <iframe
+                  ref={iframeRef}
+                  key={`${frameKey}-${frameSrc}`}
+                  title={`MHIS preview ${selectedRoute?.label ?? selectedPath}`}
+                  src={frameSrc}
+                  className="absolute left-0 top-0 border-0 bg-white"
+                  style={{
+                    width: activeViewport.width,
+                    height: activeViewport.height,
+                    transform: `scale(${previewScale})`,
+                    transformOrigin: "top left",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
 
       <MediaLibrary
