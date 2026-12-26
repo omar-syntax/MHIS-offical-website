@@ -86,6 +86,7 @@ Single source of truth for 15 bound section types, each with `type`, `label`, `c
 - **Server init**: `lib/firebase/admin.ts` initializes Firebase Admin from server-only env vars; `lib/firebase/client.ts` exposes the browser-safe public Firebase config.
 - **Admin auth**: Firebase email/password sign-in exchanges an ID token for an httpOnly session cookie at `/api/cms/session/`; `/admin` redirects unauthenticated users to `/admin/login/`.
 - **Access control**: `CMS_ADMIN_EMAILS` is the server-side allowlist used to authorize CMS administrators (`om224367@gmail.com` currently).
+- **Content API**: `/api/cms/content/` handles authenticated load/save/publish/restore operations; `/api/cms/public-content/` serves cacheable published snapshots only.
 - **Page storage**: page metadata lives in one document (`sites/mhis/pages/{pageId}/core`); draft/published sections are chunked into subcollection docs (`draftChunks`, `publishedChunks`) to avoid oversized documents while keeping reads predictable.
 - **Global content**: site navigation/settings live in `sites/mhis/globalContent/core`.
 - **Revisions**: each revision gets a small root doc under `sites/mhis/revisions/{revisionId}` plus chunk docs for recoverable snapshots.

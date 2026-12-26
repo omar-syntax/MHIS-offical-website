@@ -6,6 +6,7 @@ import {
   globalCorePath,
   pageCorePath,
   pageRevisionPath,
+  siteRoot,
   publishingMetadataPath,
   type CmsContentStore,
   type CmsGlobalBundle,
@@ -16,6 +17,7 @@ import {
   type CmsRevisionRecord,
   type CmsRevisionTarget,
   type CmsValidationIssue,
+  splitSectionsForRevision,
   validateCmsGlobalContent,
   validateCmsPageDocument,
   normalizeDocumentId,
@@ -101,6 +103,7 @@ async function saveRevision(
   updatedBy: string,
   note?: string,
   chunkCount = 0,
+  sections?: Parameters<typeof splitSectionsForRevision>[2],
 ): Promise<void> {
   const path = target.scope === "page" ? pageRevisionPath(revisionId) : `${globalCorePath()}/revisions/${revisionId}`;
   await db.doc(path).set({
@@ -116,6 +119,11 @@ async function saveRevision(
     updatedAt,
     updatedBy,
   } satisfies CmsRevisionRecord);
+
+  if (target.scope === "page" && sections) {
+    const chunks = splitSectionsForRevision(target.pageId, revisionId, sections, updatedAt, updatedBy);
+    await replaceCollection(db, `${path}/chunks`, chunks.map((chunk) => ({ id: String(chunk.chunkIndex), data: chunk })));
+  }
 }
 
 function configuredStore(db: Firestore): CmsContentStore {
@@ -156,9 +164,9 @@ function configuredStore(db: Firestore): CmsContentStore {
               updatedBy: core.updatedBy,
             },
         draftUpdatedAt: core.updatedAt,
-        publishedAt: core.updatedAt,
+        publishedAt: publishedChunksSnap.empty ? undefined : core.updatedAt,
         draftUpdatedBy: core.updatedBy,
-        publishedBy: core.updatedBy,
+        publishedBy: publishedChunksSnap.empty ? undefined : core.updatedBy,
         revision: core.contentVersion,
       };
     },
@@ -203,7 +211,7 @@ function configuredStore(db: Firestore): CmsContentStore {
         : [];
 
       await replaceCollection(db, `${pageCorePath(pageId)}/draftChunks`, draftRows);
-      await saveRevision(db, { scope: "page", pageId }, revisionId, "draft-save", version, updatedAt, updatedBy, undefined, draftRows.length);
+      await saveRevision(db, { scope: "page", pageId }, revisionId, "draft-save", version, updatedAt, updatedBy, undefined, draftRows.length, bundle.draft.sections);
       return core;
     },
 
@@ -247,7 +255,7 @@ function configuredStore(db: Firestore): CmsContentStore {
         : [];
 
       await replaceCollection(db, `${pageCorePath(pageId)}/publishedChunks`, publishedRows);
-      await saveRevision(db, { scope: "page", pageId }, revisionId, "publish", version, updatedAt, updatedBy, note, publishedRows.length);
+      await saveRevision(db, { scope: "page", pageId }, revisionId, "publish", version, updatedAt, updatedBy, note, publishedRows.length, bundle.draft.sections);
       await db.doc(publishingMetadataPath({ scope: "page", pageId })).set({
         siteId: CMS_SITE_ID,
         targetScope: "page",
@@ -335,8 +343,13 @@ function configuredStore(db: Firestore): CmsContentStore {
     },
 
     async listRevisions(target, limit = 20) {
-      const collectionPath = target.scope === "page" ? `${pageRevisionPath(target.pageId)}` : `${globalCorePath()}/revisions`;
-      const snapshot = await db.collection(collectionPath).orderBy("updatedAt", "desc").limit(Math.min(limit, 50)).get();
+      const collectionPath = `${siteRoot(CMS_SITE_ID)}/revisions`;
+      const query = db.collection(collectionPath)
+        .where("scope", "==", target.scope)
+        .where("targetId", "==", target.scope === "page" ? normalizeDocumentId(target.pageId) : target.targetId)
+        .orderBy("updatedAt", "desc")
+        .limit(Math.min(limit, 50));
+      const snapshot = await query.get();
       return snapshot.docs.map((doc) => doc.data() as CmsRevisionRecord);
     },
   };

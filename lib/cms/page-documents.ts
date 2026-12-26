@@ -1,4 +1,5 @@
 import type { PageDocument, SectionInstance } from "./types";
+import { cmsRoutes } from "./routes";
 
 /**
  * Initial editable documents seeded from the current public website content.
@@ -144,4 +145,16 @@ export function getInitialPageDocument(path: string): PageDocument | null {
 
 export function listMappedPaths(): string[] {
   return Object.keys(baselineDocuments);
+}
+
+export function createBlankPageDocument(path: string): PageDocument {
+  const route = cmsRoutes.find((entry) => entry.path === normalizeCmsPath(path));
+  return {
+    id: (route?.id ?? normalizeCmsPath(path).replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "")) || "page",
+    slug: normalizeCmsPath(path),
+    title: route?.label ?? "Untitled page",
+    template: "standard",
+    seo: { title: route?.label ?? "Untitled page" },
+    sections: [],
+  };
 }

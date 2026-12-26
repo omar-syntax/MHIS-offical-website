@@ -271,6 +271,27 @@ export function splitPageBundleForFirestore(
   };
 }
 
+export function splitSectionsForRevision(
+  targetId: string,
+  revisionId: string,
+  sections: SectionInstance[],
+  updatedAt: string,
+  updatedBy: string,
+  siteId = CMS_SITE_ID,
+): CmsPageSectionChunkRecord[] {
+  return chunkSectionInstances(sections).map((chunkSections, chunkIndex) => ({
+    siteId,
+    pageId: normalizeDocumentId(targetId),
+    variant: "draft",
+    chunkIndex,
+    sections: chunkSections,
+    revisionId,
+    contentVersion: 0,
+    updatedAt,
+    updatedBy,
+  }));
+}
+
 export function splitGlobalBundleForFirestore(
   bundle: CmsGlobalBundle,
   options: { revisionId: string; updatedAt: string; updatedBy: string; siteId?: string },
