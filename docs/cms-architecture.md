@@ -6,6 +6,7 @@
 - Milestone 3 complete: real visual editor with iframe canvas, selection/inline editing, section tree, registry-driven inspector, undo/redo and responsive preview. Edits currently live in browser memory; persistence, auth, media management and publishing follow in later milestones.
 - Milestone 4 in progress: Cloudflare R2 media API, direct-upload client, and media library shell are in place; live verification still depends on deployed Worker bindings/secrets.
 - Milestone 5 started: Firestore content schema/path helpers, chunking strategy, validation helpers, and unconfigured content-store scaffolding are in repo.
+- Firebase project created via CLI: `mhis-visual-cms`.
 
 ## Constraints / Existing Infrastructure (verified in repo)
 - Framework: Next.js 15 (App Router) + React 19 + TypeScript (`package.json`).
