@@ -7,9 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "firebase:emulators": "firebase emulators:start --only firestore,auth",
+    "firebase:ui": "firebase emulators:start --only firestore,auth,ui",
+    "firebase:deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
     "framer-motion": "^12.43.0",
     "gsap": "^3.15.1",
     "next": "^15.0.0",

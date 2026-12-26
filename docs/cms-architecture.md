@@ -7,11 +7,12 @@
 - Milestone 4 in progress: Cloudflare R2 media API, direct-upload client, and media library shell are in place; live verification still depends on deployed Worker bindings/secrets.
 - Milestone 5 started: Firestore content schema/path helpers, chunking strategy, validation helpers, and unconfigured content-store scaffolding are in repo.
 - Firebase project created via CLI: `mhis-visual-cms`.
+- Development environment now includes server-side Firebase Admin wiring, emulator config, and Firestore adapter scaffolding.
 
 ## Constraints / Existing Infrastructure (verified in repo)
 - Framework: Next.js 15 (App Router) + React 19 + TypeScript (`package.json`).
 - Styling: Tailwind v4 + existing global/site CSS (`app/globals.css`).
-- No Firebase/Firestore/R2 SDKs currently installed in `package.json`.
+- Firebase client/admin SDKs are installed for Milestone 5+ development.
 - `/admin` is a `noindex, nofollow` entry point rendering `EditorShell`.
 - Media is served via `mediaUrl()` / image loader using Cloudflare CDN domain `https://cdn.rabta-eg.app` (`lib/media.ts`, `lib/image-loader.ts`, `next.config.ts`).
 - Existing media keys are rooted at `/images/...` and `/videos/...`.
@@ -82,6 +83,7 @@ Single source of truth for 15 bound section types, each with `type`, `label`, `c
 
 ### Firestore content architecture (Milestone 5)
 - **Config**: `lib/cms/firestore.ts` parses Firestore env and exposes `CmsFirestoreConfig` / `CmsContentStore` abstractions.
+- **Server init**: `lib/firebase/admin.ts` initializes Firebase Admin from server-only env vars; `lib/firebase/client.ts` exposes the browser-safe public Firebase config.
 - **Page storage**: page metadata lives in one document (`sites/mhis/pages/{pageId}/core`); draft/published sections are chunked into subcollection docs (`draftChunks`, `publishedChunks`) to avoid oversized documents while keeping reads predictable.
 - **Global content**: site navigation/settings live in `sites/mhis/globalContent/core`.
 - **Revisions**: each revision gets a small root doc under `sites/mhis/revisions/{revisionId}` plus chunk docs for recoverable snapshots.
@@ -91,4 +93,10 @@ Single source of truth for 15 bound section types, each with `type`, `label`, `c
 
 ## Next implementation steps
 - Milestone 4: finish deployment wiring, verify browse/upload/delete against the real `mhis` bucket, and document the required Worker secrets/bindings.
-- Milestone 5: wire real Firestore adapter/auth and the draft/publish workflow on top of the schema already introduced here.
+- Milestone 5: finish the Firestore adapter/auth layer and the draft/publish workflow on top of the schema already introduced here.
+
+## Development setup
+1. Populate `.env.local` with the server-only Firebase service account values and the public `NEXT_PUBLIC_FIREBASE_*` values once Firebase Auth is enabled.
+2. Run `npm run firebase:emulators` for local Firestore/Auth development.
+3. Use `firebase use mhis-visual-cms` (or the default project in `.firebaserc`) before running deploy commands.
+4. Keep the service account private key server-only; never copy it into any `NEXT_PUBLIC_*` env variable or client bundle.
