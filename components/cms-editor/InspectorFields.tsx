@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { getByPath } from "@/lib/cms/editor-bridge";
-import type { FieldSchema, MediaRef } from "@/lib/cms/types";
+import type { FieldSchema, MediaKind, MediaRef } from "@/lib/cms/types";
 import { mediaUrl } from "@/lib/media";
 
 const inputClass =
@@ -122,10 +122,12 @@ function MediaField({
   value,
   onChange,
   kinds,
+  onBrowse,
 }: {
   value: unknown;
   onChange: (next: MediaRef) => void;
-  kinds?: MediaRef["kind"][];
+  kinds?: MediaKind[];
+  onBrowse?: (current: MediaRef, kinds?: MediaKind[]) => void;
 }) {
   const ref: MediaRef =
     value && typeof value === "object"
@@ -135,7 +137,8 @@ function MediaField({
         }
       : { key: "", alt: "" };
 
-  const previewSrc = ref.key && (kinds ?? ["image"]).includes("image") ? mediaUrl(ref.key) : "";
+  const canPreviewImage = ref.kind === "image" || (kinds ?? ["image"]).includes("image");
+  const previewSrc = ref.key && canPreviewImage ? mediaUrl(ref.key) : "";
 
   return (
     <div className="space-y-2">
@@ -145,14 +148,21 @@ function MediaField({
       ) : null}
       <div>
         <span className={labelClass}>R2 object key</span>
-        <input
-          value={ref.key}
-          onChange={(event) => onChange({ ...ref, key: event.target.value })}
-          placeholder="images/example.jpg"
-          className={inputClass}
-        />
+        <div className="flex gap-2">
+          <input
+            value={ref.key}
+            onChange={(event) => onChange({ ...ref, key: event.target.value })}
+            placeholder="images/example.jpg"
+            className={inputClass}
+          />
+          {onBrowse ? (
+            <button type="button" className={smallButtonClass} onClick={() => onBrowse(ref, kinds)}>
+              Browse
+            </button>
+          ) : null}
+        </div>
         <p className="mt-1 text-[11px] leading-4 text-[#7c8d8c]">
-          Stored on Cloudflare R2 and served via cdn.rabta-eg.app. Media library browsing/upload arrives in Milestone 4.
+          Stored on Cloudflare R2 and served via cdn.rabta-eg.app.
         </p>
       </div>
       <div>
@@ -174,6 +184,7 @@ export function CmsFieldControl({
   path,
   onChange,
   onSelectField,
+  onBrowseMedia,
   focusedPath,
 }: {
   field: FieldSchema;
@@ -181,6 +192,7 @@ export function CmsFieldControl({
   path: string;
   onChange: (path: string, next: unknown) => void;
   onSelectField: (path: string) => void;
+  onBrowseMedia?: (path: string, kinds: MediaKind[] | undefined, current: MediaRef) => void;
   focusedPath?: string;
 }) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -263,6 +275,7 @@ export function CmsFieldControl({
             value={value}
             kinds={field.mediaKinds}
             onChange={(next) => onChange(path, next)}
+            onBrowse={onBrowseMedia ? (current, mediaKinds) => onBrowseMedia(path, mediaKinds, current) : undefined}
           />
         );
 
@@ -339,6 +352,7 @@ export function CmsFieldControl({
                         path={`${itemPath}.${itemField.key}`}
                         onChange={onChange}
                         onSelectField={onSelectField}
+                        onBrowseMedia={onBrowseMedia}
                         focusedPath={focusedPath}
                       />
                     ))}

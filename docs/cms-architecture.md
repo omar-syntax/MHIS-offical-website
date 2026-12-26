@@ -3,7 +3,8 @@
 ## Status
 - Milestone 1 complete: old experimental CMS removed; public site preserved; build/typecheck passing.
 - Milestone 2 complete: typed content model and component registry foundation.
-- Milestone 3 complete: real visual editor with iframe canvas, selection/inline editing, section tree, registry-driven inspector, undo/redo and responsive preview. Edits currently live in browser memory; persistence, auth, media management and publishing follow in Milestones 4–6 when credentials/bindings are available.
+- Milestone 3 complete: real visual editor with iframe canvas, selection/inline editing, section tree, registry-driven inspector, undo/redo and responsive preview. Edits currently live in browser memory; persistence, auth, media management and publishing follow in later milestones.
+- Milestone 4 in progress: Cloudflare R2 media API, direct-upload client, and media library shell are in place; live verification still depends on deployed Worker bindings/secrets.
 
 ## Constraints / Existing Infrastructure (verified in repo)
 - Framework: Next.js 15 (App Router) + React 19 + TypeScript (`package.json`).
@@ -83,5 +84,5 @@ Single source of truth for 15 bound section types, each with `type`, `label`, `c
 - Media: R2 objects under existing bucket/prefixes; CDN URLs via `cdn.rabta-eg.app`.
 
 ## Next implementation steps
-- Milestone 4: Cloudflare R2 media API + media library UI (requires R2 Worker binding/credentials).
+- Milestone 4: finish deployment wiring, verify browse/upload/delete against the real `mhis` bucket, and document the required Worker secrets/bindings.
 - Milestone 5+: Firestore adapters, auth, draft/autosave/publish, preview, public snapshot delivery.

@@ -11,12 +11,19 @@ import {
 import { getInitialPageDocument, listMappedPaths } from "@/lib/cms/page-documents";
 import { getSectionDefinition, sectionRegistry, type SectionType } from "@/lib/cms/registry";
 import { cmsRouteGroups, cmsRoutes } from "@/lib/cms/routes";
-import type { PageDocument, SectionInstance } from "@/lib/cms/types";
+import type { MediaKind, MediaRef, PageDocument, SectionInstance } from "@/lib/cms/types";
 import { CmsFieldControl } from "./InspectorFields";
+import { MediaLibrary } from "./MediaLibrary";
 import { SectionTree } from "./SectionTree";
 
 type Viewport = "desktop" | "tablet" | "mobile";
 type HistoryStack = { past: PageDocument[]; future: PageDocument[] };
+type MediaPickerState = {
+  sectionId: string;
+  fieldPath: string;
+  kinds?: MediaKind[];
+  current: MediaRef;
+} | null;
 
 const viewportSizes: Record<Viewport, { label: string; width: string }> = {
   desktop: { label: "Desktop", width: "100%" },
@@ -48,6 +55,7 @@ export function EditorShell() {
   const [history, setHistory] = useState<HistoryStack>(emptyHistory);
   const [selection, setSelection] = useState<EditorSelection | null>(null);
   const [ready, setReady] = useState(false);
+  const [mediaPicker, setMediaPicker] = useState<MediaPickerState>(null);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const currentDocument = documents[selectedPath] ?? null;
@@ -94,6 +102,23 @@ export function EditorShell() {
       ),
     );
   }, [updateSections]);
+
+  const browseMedia = useCallback((sectionId: string, fieldPath: string, kinds: MediaKind[] | undefined, current: MediaRef) => {
+    setMediaPicker({ sectionId, fieldPath, kinds, current });
+  }, []);
+
+  const pickMedia = useCallback((assetKey: string, asset: { key: string; cdnUrl: string; kind: string; contentType?: string; size: number }) => {
+    if (!mediaPicker) return;
+    updateField(mediaPicker.sectionId, mediaPicker.fieldPath, {
+      ...mediaPicker.current,
+      key: assetKey,
+      url: asset.cdnUrl,
+      kind: asset.kind,
+      mimeType: asset.contentType,
+      size: asset.size,
+    });
+    setMediaPicker(null);
+  }, [mediaPicker, updateField]);
 
   const updateSectionSettings = useCallback((sectionId: string, patch: Partial<SectionInstance["settings"]>) => {
     updateSections((sections) =>
@@ -464,16 +489,17 @@ export function EditorShell() {
                   <p className="text-xs leading-5 text-[#6f8180]">This section renders fixed public data; no content fields are editable.</p>
                 ) : (
                   selectedDefinition.schema.fields.map((field) => (
-                    <CmsFieldControl
-                      key={field.key}
-                      field={field}
-                      value={getByPath(selectedSection.data, field.key)}
-                      path={field.key}
-                      onChange={(path, value) => updateField(selectedSection.id, path, value)}
-                      onSelectField={(path) => {
-                        const itemMatch = path.match(/^items\.(\d+)\./);
-                        selectInParent({
-                          sectionId: selectedSection.id,
+                      <CmsFieldControl
+                        key={field.key}
+                        field={field}
+                        value={getByPath(selectedSection.data, field.key)}
+                        path={field.key}
+                        onChange={(path, value) => updateField(selectedSection.id, path, value)}
+                        onBrowseMedia={(path, kinds, current) => browseMedia(selectedSection.id, path, kinds, current)}
+                        onSelectField={(path) => {
+                          const itemMatch = path.match(/^items\.(\d+)\./);
+                          selectInParent({
+                            sectionId: selectedSection.id,
                           fieldPath: path,
                           itemIndex: itemMatch ? Number(itemMatch[1]) : undefined,
                         });
@@ -487,6 +513,14 @@ export function EditorShell() {
           )}
         </aside>
       </div>
+
+      <MediaLibrary
+        open={Boolean(mediaPicker)}
+        onClose={() => setMediaPicker(null)}
+        initialKinds={mediaPicker?.kinds}
+        selectedKey={mediaPicker?.current.key}
+        onSelect={(asset) => pickMedia(asset.key, asset)}
+      />
     </div>
   );
 }

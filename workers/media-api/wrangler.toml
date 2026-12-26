@@ -1,0 +1,24 @@
+name = "mhis-media-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+# Account ID is supplied at deploy time via CLOUDFLARE_ACCOUNT_ID (or `wrangler login`),
+# so no account-specific identifier is committed to the repository.
+# Bucket must be the existing Cloudflare R2 bucket bound to https://cdn.rabta-eg.app.
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "mhis"
+
+[vars]
+CDN_BASE_URL = "https://cdn.rabta-eg.app"
+MAX_UPLOAD_BYTES = "52428800"
+
+# Secrets (set with `wrangler secret put <NAME>` — never commit values):
+#   MEDIA_SESSION_SECRET   shared HMAC secret used by the Next.js session route and this Worker
+#   R2_ACCOUNT_ID          Cloudflare account ID for SigV4 presigned PUT URLs
+#   R2_ACCESS_KEY_ID       R2 S3 API token access key ID
+#   R2_SECRET_ACCESS_KEY   R2 S3 API token secret access key
+#   ALLOWED_ORIGINS        comma-separated exact origins allowed to call this API
+#   CONTENT_REFERENCES_URL absolute URL of the authenticated content reference check endpoint
+#                          (e.g. https://www.mhischool.net/api/cms/media-references/)
+# Deletions stay disabled until CONTENT_REFERENCES_URL is configured and answering real queries.
