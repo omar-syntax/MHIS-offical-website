@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getAuth, signOut } from "firebase/auth";
 import {
   getByPath,
   parseCmsMessage,
@@ -12,6 +13,7 @@ import { getInitialPageDocument, listMappedPaths } from "@/lib/cms/page-document
 import { getSectionDefinition, sectionRegistry, type SectionType } from "@/lib/cms/registry";
 import { cmsRouteGroups, cmsRoutes } from "@/lib/cms/routes";
 import type { MediaKind, MediaRef, PageDocument, SectionInstance } from "@/lib/cms/types";
+import { getFirebaseClientApp } from "@/lib/firebase/client";
 import { CmsFieldControl } from "./InspectorFields";
 import { MediaLibrary } from "./MediaLibrary";
 import { SectionTree } from "./SectionTree";
@@ -46,7 +48,7 @@ function initialDocuments(): Record<string, PageDocument | null> {
   return Object.fromEntries(listMappedPaths().map((path) => [path, getInitialPageDocument(path)]));
 }
 
-export function EditorShell() {
+export function EditorShell({ adminEmail }: { adminEmail?: string }) {
   const [selectedPath, setSelectedPath] = useState<string>(cmsRoutes[0]?.path ?? "/");
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [frameKey, setFrameKey] = useState(0);
@@ -340,6 +342,19 @@ export function EditorShell() {
               title="Redo (Ctrl+Shift+Z)"
             >
               Redo
+            </button>
+            {adminEmail ? <span className="rounded-md border border-[#ccd8d7] bg-[#f8fbfb] px-2.5 py-1.5 text-xs font-medium text-[#355050]">{adminEmail}</span> : null}
+            <button
+              type="button"
+              onClick={async () => {
+                const app = getFirebaseClientApp();
+                if (app) await signOut(getAuth(app));
+                await fetch("/api/cms/logout/", { method: "POST" });
+                window.location.assign("/admin/login/");
+              }}
+              className="rounded-md border border-[#e3c6c6] bg-white px-2.5 py-1.5 text-sm font-medium text-[#8a3f3f] hover:bg-[#fff5f5]"
+            >
+              Sign out
             </button>
           </div>
 
