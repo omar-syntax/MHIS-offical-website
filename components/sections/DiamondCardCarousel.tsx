@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cmsFieldAttrs, type CmsBinding } from "@/lib/cms/markers";
 
 export type DiamondCardIconName = "money" | "city" | "health" | "savings" | "school" | "flight" | "backpack" | "robot" | "globe" | "jersey" | "lantern" | "heart";
 
@@ -29,6 +30,7 @@ export type DiamondCardCarouselProps = {
   readonly showHeading?: boolean;
   readonly ariaLabel?: string;
   readonly className?: string;
+  readonly cms?: CmsBinding;
 };
 
 function DiamondCardIcon({ name }: { readonly name: DiamondCardIconName }) {
@@ -50,7 +52,7 @@ function DiamondCardIcon({ name }: { readonly name: DiamondCardIconName }) {
   return <svg aria-hidden="true" className="h-[38px] w-[38px] stroke-current" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" viewBox="0 0 24 24">{paths[name]}</svg>;
 }
 
-function DiamondCard({ item, index }: { readonly item: DiamondCardCarouselItem; readonly index: number }) {
+function DiamondCard({ item, index, cms }: { readonly item: DiamondCardCarouselItem; readonly index: number; readonly cms?: CmsBinding }) {
   const textColorClass = item.image ? "text-white" : "text-ink";
   const card = (
     <div className="group absolute left-1/2 top-1/2 h-[228px] w-[228px] -translate-x-1/2 -translate-y-1/2 rotate-45 outline-none">
@@ -59,7 +61,7 @@ function DiamondCard({ item, index }: { readonly item: DiamondCardCarouselItem; 
           <div className={`relative h-full w-full overflow-hidden ${item.image ? "bg-ink" : item.tone}`}>
             {item.image ? (
               <>
-                <Image src={item.image} alt="" fill sizes="322px" className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0,1.6,1,1)] group-hover:scale-[1.08] group-focus-within:scale-[1.08]" />
+                <Image src={item.image} alt="" fill sizes="322px" className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0,1.6,1,1)] group-hover:scale-[1.08] group-focus-within:scale-[1.08]" {...cmsFieldAttrs(cms, `${index}.image`, "media")} />
                 <span aria-hidden="true" className="absolute inset-0 bg-ink opacity-[0.49]" />
               </>
             ) : null}
@@ -70,16 +72,16 @@ function DiamondCard({ item, index }: { readonly item: DiamondCardCarouselItem; 
           </div>
         </div>
       </div>
-      <div className={`pointer-events-none absolute left-1/2 top-1/2 z-30 flex h-[322px] w-[322px] -translate-x-1/2 -translate-y-1/2 rotate-[-45deg] items-center justify-center text-center ${item.image ? "text-white" : "text-ink"}`}>
+      <div className={`${cms ? "pointer-events-auto" : "pointer-events-none"} absolute left-1/2 top-1/2 z-30 flex h-[322px] w-[322px] -translate-x-1/2 -translate-y-1/2 rotate-[-45deg] items-center justify-center text-center ${item.image ? "text-white" : "text-ink"}`}>
         <div className={`flex h-[180px] w-[170px] flex-col items-center justify-center ${item.start === "one" ? "scale-[1.9118] transition-transform duration-300 group-hover:scale-100 group-focus-within:scale-100" : ""}`}>
           {item.icon ? <DiamondCardIcon name={item.icon} /> : null}
           {item.value ? <strong className="font-ui text-[24px] font-extrabold leading-[23px] text-ink">{item.value}</strong> : null}
           {!item.iconOnly ? (
             <>
-              <h3 className={`mt-2 max-w-[170px] font-ui text-[14px] font-medium leading-5 normal-case ${textColorClass}`}>
+              <h3 {...cmsFieldAttrs(cms, `${index}.titleLines`, "textMultiline")} className={`mt-2 max-w-[170px] font-ui text-[14px] font-medium leading-5 normal-case ${textColorClass}`}>
                 {(item.titleLines ?? [item.title]).map((line, lineIndex) => <span key={`${line}-${lineIndex}`} className="block">{line}</span>)}
               </h3>
-              <p className={`mt-2 max-w-[175px] overflow-hidden font-ui text-[14px] font-medium leading-5 ${textColorClass} ${item.start ? "max-h-0 opacity-0 transition-[max-height,opacity] duration-300 group-hover:max-h-[180px] group-hover:opacity-100 group-focus-within:max-h-[180px] group-focus-within:opacity-100" : ""}`}>
+              <p {...cmsFieldAttrs(cms, `${index}.description`, "text")} className={`mt-2 max-w-[175px] overflow-hidden font-ui text-[14px] font-medium leading-5 ${textColorClass} ${item.start ? "max-h-0 opacity-0 transition-[max-height,opacity] duration-300 group-hover:max-h-[180px] group-hover:opacity-100 group-focus-within:max-h-[180px] group-focus-within:opacity-100" : ""}`}>
                 {item.description}
               </p>
             </>
@@ -117,7 +119,7 @@ function CarouselControls({ label, onPrevious, onNext, disablePrevious, disableN
   );
 }
 
-export function DiamondCardCarousel({ items, title = "Benefits for Overseas Hires", headingId = "benefits-heading", showHeading = true, ariaLabel, className = "" }: DiamondCardCarouselProps) {
+export function DiamondCardCarousel({ items, title = "Benefits for Overseas Hires", headingId = "benefits-heading", showHeading = true, ariaLabel, className = "", cms }: DiamondCardCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(1);
   const maxIndex = Math.max(0, items.length - visibleCount);
@@ -167,7 +169,7 @@ export function DiamondCardCarousel({ items, title = "Benefits for Overseas Hire
           }}
           transition={{ duration: 0.6, ease: [0, 1.6, 1, 1] }}
         >
-          {items.map((item, index) => <DiamondCard key={`${item.title}-${index}`} item={item} index={index} />)}
+          {items.map((item, index) => <DiamondCard key={`${item.title}-${index}`} item={item} index={index} cms={cms} />)}
         </motion.div>
       </div>
       {maxIndex > 0 ? (

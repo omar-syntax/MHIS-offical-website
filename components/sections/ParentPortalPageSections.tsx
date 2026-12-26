@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AccordionSection, type AccordionSectionItem } from "@/components/sections/AccordionSection";
 import { NewsStoriesGridSection, type NewsStoriesGridItem } from "@/components/sections/NewsStoriesGrid";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { formatDate } from "@/lib/cms/format";
+import { formatDate } from "@/lib/format";
 import { getNewsStoryHref, getPublishedNewsStories, getNewsStorySlug } from "@/lib/news";
 
 const schoolPortals = [

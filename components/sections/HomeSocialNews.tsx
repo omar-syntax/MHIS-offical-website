@@ -6,16 +6,17 @@ import { useEffect, useId, useState } from "react";
 import type { TransitionEvent } from "react";
 import { createPortal } from "react-dom";
 
-import { formatDate } from "@/lib/cms/format";
+import { formatDate } from "@/lib/format";
 import { siteContent } from "@/lib/constants/site";
 import { getNewsStoryHref, getPublishedNewsStories, getNewsStorySlug } from "@/lib/news";
 import { socialLinks } from "@/lib/navigation";
+import { cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
 
 const NEWS_PAGE_SIZE = 6;
 
 type TabKey = "social" | "news";
 
-export function HomeSocialNews() {
+export function HomeSocialNews({ cms }: { readonly cms?: CmsBinding }) {
   const [open, setOpen] = useState(false);
   const [rendered, setRendered] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("social");
@@ -87,7 +88,7 @@ export function HomeSocialNews() {
   const overlay = (
     <div className={`news-overlay${rendered ? " is-rendered" : ""}${open ? " is-open" : ""}`} aria-hidden={!open}>
       <div className="news-overlay__backdrop" onClick={() => setOpen(false)} />
-      <div className="news-overlay__panel" role="dialog" aria-modal="true" aria-label="Social and News" onTransitionEnd={handlePanelTransitionEnd}>
+      <div {...cmsSectionAttrs(cms, "socialNews", "Social & News Panel")} className="news-overlay__panel" role="dialog" aria-modal="true" aria-label="Social and News" onTransitionEnd={handlePanelTransitionEnd}>
         <div className="news-overlay__topbar">
           <div className="news-overlay__topbar-inner">
             <div className="news-tabs" role="tablist" aria-label="Social and News">

@@ -5,6 +5,8 @@ import { ArrowButton } from "@/components/ui/ArrowIcon";
 import { useEffect, useRef, useState } from "react";
 
 import { DiamondButton } from "@/components/ui/DiamondButton";
+import { cmsFieldAttrs, cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
+import type { MediaRef } from "@/lib/cms/types";
 import { mediaUrl } from "@/lib/media";
 
 type ActivityTile = {
@@ -15,7 +17,22 @@ type ActivityTile = {
   readonly video?: boolean;
 };
 
-const activityTiles: readonly ActivityTile[] = [
+export type ActivityTileItem = {
+  readonly title: string;
+  readonly description: string;
+  readonly image: MediaRef;
+  readonly href?: string;
+  readonly video?: boolean;
+};
+
+type AthleticsActivitiesProps = {
+  readonly cms?: CmsBinding;
+  readonly title?: string;
+  readonly subtitle?: string;
+  readonly tiles?: readonly ActivityTileItem[];
+};
+
+const defaultActivityTiles: readonly ActivityTile[] = [
   {
     title: "After School Activities",
     description: "English, Arabic, French, and German learning opportunities",
@@ -115,11 +132,13 @@ function ActivityTile({
   index,
   visible,
   mobileActive,
+  cms,
 }: {
   tile: ActivityTile;
   index: number;
   visible: boolean;
   mobileActive: boolean;
+  cms?: CmsBinding;
 }) {
   return (
     <article
@@ -132,6 +151,7 @@ function ActivityTile({
       {tile.video ? (
         <div className="group absolute inset-0 block overflow-hidden">
           <video
+            {...cmsFieldAttrs(cms ? { sectionId: cms.sectionId, fieldPrefix: `items.${index}` } : undefined, "image", "media")}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-out group-hover:[transform:scale(1.1651865009)] group-focus-within:[transform:scale(1.1651865009)]"
             poster={tile.image}
             controls
@@ -151,13 +171,28 @@ function ActivityTile({
           variant="athletics"
           showBorder={false}
           className="absolute inset-0"
+          cms={cms ? { sectionId: cms.sectionId, fieldPrefix: `items.${index}` } : undefined}
         />
       )}
     </article>
   );
 }
 
-export function AthleticsActivities() {
+export function AthleticsActivities({
+  cms,
+  title = "Athletics & Activities",
+  subtitle = "Beyond the Classroom",
+  tiles: cmsTiles,
+}: AthleticsActivitiesProps) {
+  const activityTiles: readonly ActivityTile[] = cmsTiles
+    ? cmsTiles.map((tile) => ({
+        title: tile.title,
+        description: tile.description,
+        image: mediaUrl(tile.image.key || "/images/students-sports-bench.png"),
+        href: tile.href || undefined,
+        video: tile.video,
+      }))
+    : defaultActivityTiles;
   const mobileMovingRef = useRef(false);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -200,6 +235,7 @@ export function AthleticsActivities() {
   return (
     <>
     <section
+      {...cmsSectionAttrs(cms, "activityTiles", "Athletics & Activities")}
       data-activities-section
       className="relative z-[100] overflow-x-clip overflow-y-visible bg-brand-wash pb-[127px] pt-[84px] min-[700px]:pb-[81px] min-[700px]:px-0 min-[1000px]:pt-[84px] min-[1220px]:pb-[84px] min-[1220px]:pt-[213px]"
       aria-labelledby="activities-title"
@@ -212,11 +248,11 @@ export function AthleticsActivities() {
 
       <div className="relative z-[10] mx-auto w-full max-w-[1204px] px-5 min-[700px]:px-10">
         <header className="mb-[18px] text-center min-[393px]:mb-[37px] min-[700px]:mb-[39px] min-[1000px]:mb-[44px]">
-          <h2 id="activities-title" className="m-0 font-serif text-[clamp(40px,5.7vw,70px)] font-normal leading-[1.06] text-ink">
-            Athletics &amp; Activities
+          <h2 id="activities-title" {...cmsFieldAttrs(cms, "title", "text")} className="m-0 font-serif text-[clamp(40px,5.7vw,70px)] font-normal leading-[1.06] text-ink">
+            {title}
           </h2>
-          <p className="m-[8px_0_0] font-ui text-[16px] font-medium leading-[1.4] text-ink">
-            Beyond the Classroom
+          <p {...cmsFieldAttrs(cms, "subtitle", "text")} className="m-[8px_0_0] font-ui text-[16px] font-medium leading-[1.4] text-ink">
+            {subtitle}
           </p>
         </header>
 
@@ -228,6 +264,7 @@ export function AthleticsActivities() {
               index={index}
               visible={visible}
               mobileActive={index === mobileIndex}
+              cms={cms}
             />
           ))}
         </div>

@@ -1,10 +1,29 @@
-import { seedData } from "@/lib/cms/seed";
-import type { NewsPost } from "@/lib/cms/types";
+export type NewsStory = {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  date: string;
+  author: string;
+  excerpt: string;
+  body: string;
+  cover: string;
+  gallery: string[];
+  status: "draft" | "published" | "archived";
+  updatedAt: string;
+  deletedAt?: string;
+};
 
-export type NewsStory = NewsPost;
+/**
+ * Public news feed source.
+ * No recent MHIS news articles are currently published on mhischool.net/news/
+ * (only legacy WordPress placeholder posts remain), so the feed starts empty
+ * rather than displaying invented school stories.
+ */
+const publishedNews: readonly NewsStory[] = [];
 
 export function getPublishedNewsStories(): readonly NewsStory[] {
-  return seedData.news
+  return publishedNews
     .filter((story) => story.status === "published" && !story.deletedAt)
     .slice()
     .sort((a, b) => b.date.localeCompare(a.date));

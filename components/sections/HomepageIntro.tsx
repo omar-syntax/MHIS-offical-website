@@ -5,7 +5,15 @@ import { DiamondButton } from "@/components/ui/DiamondButton";
 import { IntroDiamondOrnament } from "@/components/ui/IntroDiamondOrnament";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
+import { cmsFieldAttrs, cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
 import { mediaUrl } from "@/lib/media";
+
+type HomepageIntroProps = {
+  readonly cms?: CmsBinding;
+  readonly eyebrow?: string;
+  readonly title?: string;
+  readonly body?: string;
+};
 
 function WorldMapDecoration({ visible }: { visible: boolean }) {
   const markerStyle = {
@@ -29,7 +37,12 @@ function WorldMapDecoration({ visible }: { visible: boolean }) {
   );
 }
 
-export function HomepageIntro() {
+export function HomepageIntro({
+  cms,
+  eyebrow = "Welcome to",
+  title = "Manaret Heliopolis International School",
+  body = "MHIS is an IB World School in Nasr City, Cairo, serving students from Pre-K to Grade 12. Our community is guided by inquiry, integrity, and learning for life.",
+}: HomepageIntroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -56,7 +69,7 @@ export function HomepageIntro() {
 
   return (
     <>
-      <section ref={sectionRef} id="homepage-intro" className="relative z-[200] overflow-visible bg-brand-wash pb-[458px] pt-[clamp(89px,12vw,173px)] text-ink min-[800px]:pb-[clamp(41px,13vw,160px)] min-[800px]:pt-[clamp(95px,14vw,173px)]" aria-labelledby="homepage-intro-title">
+      <section ref={sectionRef} id="homepage-intro" {...cmsSectionAttrs(cms, "introText", "Intro Text")} className="relative z-[200] overflow-visible bg-brand-wash pb-[458px] pt-[clamp(89px,12vw,173px)] text-ink min-[800px]:pb-[clamp(41px,13vw,160px)] min-[800px]:pt-[clamp(95px,14vw,173px)]" aria-labelledby="homepage-intro-title">
         <IntroDiamondOrnament />
         <div className="pointer-events-none absolute inset-0 left-1/2 w-full max-w-[1440px] -translate-x-1/2 overflow-hidden" aria-hidden="true">
           <div className={`absolute -left-[355px] -top-[198px] hidden w-[1068px] opacity-0 transition-opacity duration-[1000ms] ease-out min-[800px]:block min-[800px]:left-[clamp(-355px,-27vw,-115px)] min-[800px]:top-[clamp(-198px,-15vw,-52px)] min-[800px]:w-[clamp(490px,87vw,1068px)] ${visible ? "opacity-20" : ""}`}>
@@ -67,11 +80,11 @@ export function HomepageIntro() {
         </div>
         <div className="relative z-[100] mx-auto w-[90%] max-w-[700px] text-center min-[800px]:w-[calc(100%-40px)]">
           <header className="mb-[clamp(25px,4vw,27px)] flex flex-col">
-            <p className={`order-[-2] m-0 mb-[7px] font-ui text-[clamp(15px,1.7vw,19px)] font-bold uppercase leading-[1.2] tracking-[clamp(2.4px,0.27vw,3.04px)] text-ink-muted transition-[opacity,transform] duration-[1000ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>Welcome to</p>
-            <h2 id="homepage-intro-title" className={`order-[-1] m-0 font-display text-[clamp(38px,5.7vw,70px)] font-normal leading-[1.06] tracking-normal text-ink transition-[opacity,transform] delay-[200ms] duration-[1000ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>Manaret Heliopolis International School</h2>
+            <p {...cmsFieldAttrs(cms, "eyebrow", "text")} className={`order-[-2] m-0 mb-[7px] font-ui text-[clamp(15px,1.7vw,19px)] font-bold uppercase leading-[1.2] tracking-[clamp(2.4px,0.27vw,3.04px)] text-ink-muted transition-[opacity,transform] duration-[1000ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>{eyebrow}</p>
+            <h2 id="homepage-intro-title" {...cmsFieldAttrs(cms, "title", "text")} className={`order-[-1] m-0 font-display text-[clamp(38px,5.7vw,70px)] font-normal leading-[1.06] tracking-normal text-ink transition-[opacity,transform] delay-[200ms] duration-[1000ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>{title}</h2>
           </header>
           <div className={`font-ui text-[clamp(14px,1.4vw,17px)] font-semibold leading-[clamp(29px,2.9vw,35px)] text-ink-muted transition-[opacity,transform] delay-[400ms] duration-[1000ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>
-            <p className="m-0 mx-auto max-w-[700px]">MHIS is an IB World School in Nasr City, Cairo, serving students from Pre-K to Grade 12. Our community is guided by inquiry, integrity, and learning for life.</p>
+            <p className="m-0 mx-auto max-w-[700px]" {...cmsFieldAttrs(cms, "body", "richText")} dangerouslySetInnerHTML={{ __html: body }} />
           </div>
         </div>
       </section>

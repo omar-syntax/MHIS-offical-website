@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { cmsFieldAttrs, cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
 
 export type ResponsiveContentTabItem = {
   readonly id: string;
@@ -15,6 +16,7 @@ type ResponsiveContentTabsProps = {
   readonly className?: string;
   readonly titleClassName?: string;
   readonly contentClassName?: string;
+  readonly cms?: CmsBinding;
 };
 
 export function ResponsiveContentTabs({
@@ -24,6 +26,7 @@ export function ResponsiveContentTabs({
   className = "",
   titleClassName = "",
   contentClassName = "",
+  cms,
 }: ResponsiveContentTabsProps) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -55,14 +58,15 @@ export function ResponsiveContentTabs({
       role={mobile ? "region" : "tabpanel"}
       aria-labelledby={`${ariaLabel}-${mobile ? "mobile-" : ""}tab-${item.id}`}
       className={`pt-8 ${contentClassName}`.trim()}
+      {...cmsFieldAttrs(cms ? { sectionId: cms.sectionId, fieldPrefix: `items.${items.findIndex((entry) => entry.id === item.id)}` } : undefined, "content", "richText")}
     >
       {item.content}
     </div>
   );
 
   return (
-    <section className={`mx-auto mb-20 mt-16 w-[min(calc(100%-40px),1180px)] min-[800px]:mb-28 ${className}`.trim()} aria-labelledby={`${ariaLabel}-title`}>
-      <h2 id={`${ariaLabel}-title`} className={titleClassName || "sr-only"}>{title}</h2>
+    <section {...cmsSectionAttrs(cms, "responsiveTabs", "Content Tabs")} className={`mx-auto mb-20 mt-16 w-[min(calc(100%-40px),1180px)] min-[800px]:mb-28 ${className}`.trim()} aria-labelledby={`${ariaLabel}-title`}>
+      <h2 id={`${ariaLabel}-title`} className={titleClassName || "sr-only"} {...cmsFieldAttrs(cms, "title", "text")}>{title}</h2>
 
       <nav className="hidden flex-wrap gap-x-8 gap-y-2 border-b border-border min-[600px]:flex" role="tablist" aria-label={ariaLabel}>
         {items.map((item, index) => {
@@ -84,7 +88,7 @@ export function ResponsiveContentTabs({
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={`relative border-0 bg-transparent px-0 py-3 font-serif text-xl font-normal text-muted transition-colors duration-300 before:absolute before:inset-x-0 before:bottom-0 before:h-1 before:origin-left before:bg-brand before:transition-transform before:duration-300 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft focus-visible:ring-offset-2 ${active ? "text-ink before:scale-x-100" : "before:scale-x-0"}`}
             >
-              {item.title}
+              <span {...cmsFieldAttrs(cms ? { sectionId: cms.sectionId, fieldPrefix: `items.${index}` } : undefined, "title", "text")}>{item.title}</span>
             </button>
           );
         })}
@@ -93,13 +97,14 @@ export function ResponsiveContentTabs({
       <div className="hidden min-[600px]:block">{panelContent(activeItem)}</div>
 
       <div className="min-[600px]:hidden">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const active = item.id === activeId;
 
           return (
             <article key={item.id} className="border-b border-border">
               <button
                 id={`${ariaLabel}-mobile-tab-${item.id}`}
+                {...cmsFieldAttrs(cms ? { sectionId: cms.sectionId, fieldPrefix: `items.${index}` } : undefined, "title", "text")}
                 type="button"
                 aria-expanded={active}
                 aria-controls={`${ariaLabel}-mobile-panel-${item.id}`}

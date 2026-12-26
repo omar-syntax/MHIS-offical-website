@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Icon } from "@/components/admin/Icon";
+import { Icon } from "@/components/ui/Icon";
 import type { NavigationItem } from "@/lib/navigation";
 
 type SecondaryNavigationProps = {

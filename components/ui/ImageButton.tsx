@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cmsFieldAttrs, type CmsBinding } from "@/lib/cms/markers";
 
 export type ImageButtonVariant = "explore" | "athletics";
 
@@ -12,6 +13,7 @@ type ImageButtonProps = {
   readonly className?: string;
   readonly showBorder?: boolean;
   readonly external?: boolean;
+  readonly cms?: CmsBinding;
 };
 
 export function ImageButton({
@@ -23,6 +25,7 @@ export function ImageButton({
   className = "",
   showBorder = true,
   external = false,
+  cms,
 }: ImageButtonProps) {
   const content = (
     <>
@@ -32,14 +35,15 @@ export function ImageButton({
         fill
         sizes="(min-width: 1000px) 50vw, 100vw"
         className="image-button__background"
+        {...cmsFieldAttrs(cms, "image", "media")}
       />
       <span className="image-button__wrapper">
         <span className="image-button__inner">
           <span className="image-button__content">
             <span className="image-button__title-line">
-              <span className="image-button__title">{title}</span>
+              <span className="image-button__title" {...cmsFieldAttrs(cms, "title", "text")}>{title}</span>
             </span>
-            {description ? <span className="image-button__description">{description}</span> : null}
+            {description ? <span className="image-button__description" {...cmsFieldAttrs(cms, "description", "text")}>{description}</span> : null}
           </span>
         </span>
       </span>

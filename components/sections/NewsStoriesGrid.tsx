@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { formatDate } from "@/lib/cms/format";
+import { cmsFieldAttrs, cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
+import { formatDate } from "@/lib/format";
 
 export type NewsStoriesGridItem = {
   readonly title: string;
@@ -25,6 +26,7 @@ type NewsStoriesGridProps = {
   readonly moreLabel?: string;
   readonly moreHref?: string;
   readonly className?: string;
+  readonly cms?: CmsBinding;
 };
 
 function NewsStoryCard({ item }: { readonly item: NewsStoriesGridItem }) {
@@ -86,10 +88,11 @@ export function NewsStoriesGridSection({
   moreLabel,
   moreHref,
   className = '',
+  cms,
 }: NewsStoriesGridProps) {
   return (
-    <section className={`news-stories-grid ${className}`.trim()} aria-labelledby={titleId}>
-      <SectionHeading id={titleId} className="news-stories-grid__heading mb-[38px] text-[clamp(34px,4vw,52px)] leading-[1.08]">
+    <section {...cmsSectionAttrs(cms, "newsStoriesGrid", "News Stories Grid")} className={`news-stories-grid ${className}`.trim()} aria-labelledby={titleId}>
+      <SectionHeading id={titleId} className="news-stories-grid__heading mb-[38px] text-[clamp(34px,4vw,52px)] leading-[1.08]" cmsAttrs={cmsFieldAttrs(cms, "title", "text")}>
         {title}
       </SectionHeading>
       {items.length > 0 ? (

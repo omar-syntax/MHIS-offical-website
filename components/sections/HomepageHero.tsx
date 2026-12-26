@@ -2,10 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { cmsFieldAttrs, cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
+import type { MediaRef } from "@/lib/cms/types";
 import { mediaUrl } from "@/lib/media";
 
-const posterSrc = mediaUrl("/images/students-sports-bench.png");
-const videoSrc = mediaUrl("/videos/mhis-video.mp4");
+type HomepageHeroProps = {
+  readonly cms?: CmsBinding;
+  readonly ariaLabel?: string;
+  readonly poster?: MediaRef;
+  readonly video?: MediaRef;
+};
 
 type IdleWindow = Window & {
   requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
@@ -19,7 +25,14 @@ type NavigatorWithConnection = Navigator & {
   };
 };
 
-export function HomepageHero() {
+export function HomepageHero({
+  cms,
+  ariaLabel = "Manaret Heliopolis International School",
+  poster = { key: "images/students-sports-bench.png", alt: "" },
+  video = { key: "videos/mhis-video.mp4" },
+}: HomepageHeroProps) {
+  const posterSrc = mediaUrl(poster.key || "/images/students-sports-bench.png");
+  const videoSrc = mediaUrl(video.key || "/videos/mhis-video.mp4");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoRequested, setVideoRequested] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
@@ -89,20 +102,23 @@ export function HomepageHero() {
 
   return (
     <section
+      {...cmsSectionAttrs(cms, "heroVideo", "Video Hero")}
       className="relative z-[1] h-[max(340px,55.9859vw)] min-h-[340px] w-full overflow-hidden bg-ink min-[800px]:h-screen min-[800px]:min-h-0"
-      aria-label="Manaret Heliopolis International School"
+      aria-label={ariaLabel}
     >
       <div className="absolute inset-0 overflow-hidden bg-ink">
         <Image
           src={posterSrc}
-          alt=""
+          alt={poster.alt ?? ""}
           fill
           priority
           sizes="100vw"
           className="object-cover object-center"
+          {...cmsFieldAttrs(cms, "poster", "media")}
         />
         <video
           ref={videoRef}
+          {...cmsFieldAttrs(cms, "video", "media")}
           className={`relative z-[1] block h-full min-h-0 w-full min-w-0 object-cover object-center transition-opacity duration-[400ms] ease-out motion-reduce:hidden max-[999px]:hidden min-[800px]:absolute min-[800px]:inset-0 ${videoReady ? "opacity-100" : "opacity-0"}`}
           autoPlay
           muted

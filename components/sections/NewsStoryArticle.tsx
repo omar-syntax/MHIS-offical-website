@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { formatDate, sanitizeHtml, stripHtml } from "@/lib/cms/format";
+import { formatDate, sanitizeHtml, stripHtml } from "@/lib/format";
 import type { NewsStory } from "@/lib/news";
 
 type NewsStoryArticleProps = {

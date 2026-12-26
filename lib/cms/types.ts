@@ -1,252 +1,175 @@
-export type Role = "super-admin" | "content-editor" | "media-manager";
+export type LocaleCode = "en";
 
-export type ContentStatus = "draft" | "published" | "archived";
+export type MediaKind = "image" | "video" | "document" | "other";
 
-export type PageTemplate =
-  | "standard"
-  | "programme"
-  | "landing"
-  | "news-article"
-  | "event"
-  | "gallery";
-
-export type SectionType =
-  | "hero"
-  | "rich-text"
-  | "image-text"
-  | "stats"
-  | "features"
-  | "tabs"
-  | "accordion"
-  | "gallery"
-  | "video"
-  | "documents"
-  | "cta"
-  | "staff-grid"
-  | "latest-news"
-  | "open-positions";
-
-export type SectionItem = {
-  id: string;
-  title: string;
-  description?: string;
-  value?: string;
-  body?: string;
-  image?: string;
-  href?: string;
+export type MediaRef = {
+  /** Canonical R2 object key (preferred). */
+  key: string;
+  /** Optional CDN URL (derived from key in app code/config). */
+  url?: string;
+  alt?: string;
+  kind?: MediaKind;
+  mimeType?: string;
+  width?: number;
+  height?: number;
+  size?: number;
+  /** Optional human label for admin UI. */
+  label?: string;
 };
 
-export type PageSection = {
-  id: string;
-  type: SectionType;
-  variant: string;
-  title: string;
-  subtitle?: string;
-  body?: string;
-  image?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-  items: SectionItem[];
+export type LinkRef = {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Optional style hint mapped by existing UI components. */
+  variant?: "primary" | "secondary" | "text";
 };
+
+export type RichTextValue = string;
 
 export type SeoFields = {
-  metaTitle: string;
-  metaDescription: string;
-  ogImage: string;
-  canonical: string;
-  noIndex: boolean;
+  title: string;
+  description?: string;
+  ogImage?: MediaRef;
+  canonicalPath?: string;
+  noIndex?: boolean;
 };
 
-export type PageVersion = {
-  id: string;
-  savedAt: string;
-  savedBy: string;
-  note: string;
-  title: string;
-  sections: PageSection[];
-  seo: SeoFields;
+export type SectionSettings = {
+  hidden?: boolean;
+  anchorId?: string;
+  /** Approved visual variant key (mapped by component). */
+  variant?: string;
 };
 
-export type CmsPage = {
+export type SectionInstance<TType extends string = string, TData = Record<string, unknown>> = {
   id: string;
+  type: TType;
+  data: TData;
+  settings?: SectionSettings;
+};
+
+export type PageTemplate =
+  | "home"
+  | "standard"
+  | "section-landing"
+  | "news-index"
+  | "news-article"
+  | "contact"
+  | "search"
+  | "utility";
+
+export type PageDocument = {
+  id: string;
+  slug: string; // route path, e.g. /explore/our-school/
   title: string;
-  slug: string;
   template: PageTemplate;
-  status: ContentStatus;
-  summary: string;
-  sections: PageSection[];
   seo: SeoFields;
-  versions: PageVersion[];
-  createdAt: string;
-  updatedAt: string;
-  updatedBy: string;
-  publishedAt?: string;
-  deletedAt?: string;
+  sections: SectionInstance[];
+  /** Optional page-level hero/intro fields for templates that need them. */
+  summary?: string;
+  updatedAt?: string;
+  updatedBy?: string;
 };
 
-export type NewsPost = {
+export type NavigationItem = {
   id: string;
-  title: string;
-  slug: string;
-  category: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  body: string;
-  cover: string;
-  gallery: string[];
-  status: ContentStatus;
-  updatedAt: string;
-  deletedAt?: string;
+  label: string;
+  href: string;
+  external?: boolean;
+  children?: NavigationItem[];
 };
 
-export type CmsEvent = {
+export type HeaderAction = {
   id: string;
-  title: string;
-  date: string;
-  time: string;
-  location: string;
-  cover: string;
-  description: string;
-  documents: string[];
-  status: ContentStatus;
-  updatedAt: string;
-  deletedAt?: string;
+  label: string;
+  href: string;
+  external?: boolean;
+  styleKey?: string;
 };
 
-export type AlbumPhoto = {
+export type SocialLink = {
   id: string;
-  src: string;
-  alt: string;
-  caption: string;
+  label: string;
+  href: string;
+  icon?: "facebook" | "linkedin" | "instagram" | "youtube" | "x" | "portal";
 };
 
-export type Album = {
+export type FooterLinkGroup = {
   id: string;
-  title: string;
-  date: string;
-  cover: string;
-  photos: AlbumPhoto[];
-  status: ContentStatus;
-  updatedAt: string;
-  deletedAt?: string;
+  label: string;
+  links: LinkRef[];
 };
 
-export type StaffMember = {
-  id: string;
-  name: string;
-  title: string;
-  department: string;
-  photo: string;
-  bio: string;
-  email: string;
-  status: ContentStatus;
-  updatedAt: string;
-  deletedAt?: string;
-};
-
-export type Job = {
-  id: string;
-  title: string;
-  department: string;
-  type: string;
-  description: string;
-  deadline: string;
-  status: "open" | "closed";
-  updatedAt: string;
-  deletedAt?: string;
-};
-
-export type CmsDocument = {
-  id: string;
-  title: string;
-  category: string;
-  fileName: string;
-  fileType: string;
-  size: number;
-  url: string;
-  tags: string[];
-  updatedAt: string;
-  deletedAt?: string;
-};
-
-export type MediaKind = "image" | "document" | "video";
-
-export type MediaAsset = {
-  id: string;
-  name: string;
-  src: string;
-  alt: string;
-  kind: MediaKind;
-  size: number;
-  dimensions?: string;
-  tags: string[];
-  uploadedAt: string;
-  deletedAt?: string;
-};
-
-export type WebsiteSettings = {
+export type SiteSettings = {
   schoolName: string;
   shortName: string;
-  tagline: string;
-  email: string;
-  phonePrimary: string;
-  phoneSecondary: string;
-  address: string;
-  mapEmbed: string;
-  hours: { id: string; days: string; time: string }[];
-  social: { id: string; label: string; href: string }[];
-  accreditations: string[];
-  lastPublishedAt: string;
+  tagline?: string;
+  logo?: MediaRef;
+  contact: {
+    address: string;
+    phone: string;
+    phoneAlt?: string;
+    admissionsPhone?: string;
+    email: string;
+    admissionsEmail?: string;
+    mapHref?: string;
+  };
+  officeHours: Array<{ id: string; label: string; value: string }>;
+  socialLinks: SocialLink[];
+  seoDefaults: SeoFields;
 };
 
-export type CmsUser = {
+export type GlobalContent = {
+  siteSettings: SiteSettings;
+  navigation: {
+    primary: NavigationItem[];
+    headerActions: HeaderAction[];
+    footerGroups: FooterLinkGroup[];
+    footerUtilityLinks: LinkRef[];
+  };
+};
+
+export type RevisionMeta = {
   id: string;
-  name: string;
-  email: string;
-  role: Role;
-  state: "active" | "invited" | "suspended";
-  lastActive: string;
-  updatedAt: string;
-  deletedAt?: string;
+  createdAt: string;
+  createdBy: string;
+  note?: string;
+  kind: "draft-save" | "publish" | "restore";
 };
 
-export type ActivityKind = "page" | "news" | "media" | "settings" | "auth" | "event";
-
-export type ActivityEntry = {
-  id: string;
-  message: string;
-  actor: string;
-  at: string;
-  kind: ActivityKind;
+export type DraftPublishedBundle<T> = {
+  draft: T;
+  published: T | null;
+  draftUpdatedAt?: string;
+  publishedAt?: string;
+  draftUpdatedBy?: string;
+  publishedBy?: string;
+  revision?: number;
 };
 
-export type Session = {
-  name: string;
-  email: string;
-  role: Role;
+/** Editor field schema (used by sidebar/validation; renderer-agnostic). */
+export type FieldSchema =
+  | { kind: "text"; key: string; label: string; required?: boolean; placeholder?: string; multiline?: boolean }
+  | { kind: "richText"; key: string; label: string; required?: boolean }
+  | { kind: "number"; key: string; label: string; min?: number; max?: number }
+  | { kind: "boolean"; key: string; label: string }
+  | { kind: "select"; key: string; label: string; options: Array<{ label: string; value: string }>; required?: boolean }
+  | { kind: "media"; key: string; label: string; mediaKinds?: MediaKind[]; required?: boolean }
+  | { kind: "link"; key: string; label: string; required?: boolean }
+  | { kind: "list"; key: string; label: string; itemLabel?: string; minItems?: number; maxItems?: number; itemFields: FieldSchema[] };
+
+export type SectionSchema = {
+  fields: FieldSchema[];
 };
 
-export type CmsData = {
-  pages: CmsPage[];
-  news: NewsPost[];
-  events: CmsEvent[];
-  albums: Album[];
-  staff: StaffMember[];
-  jobs: Job[];
-  documents: CmsDocument[];
-  media: MediaAsset[];
-  users: CmsUser[];
-  settings: WebsiteSettings;
-  activity: ActivityEntry[];
+export type RegistrySectionDefinition<TType extends string = string, TData = Record<string, unknown>> = {
+  type: TType;
+  label: string;
+  category: "Hero" | "Content" | "Media" | "Navigation" | "CTA" | "News" | "Global";
+  description: string;
+  schema: SectionSchema;
+  defaults: TData;
+  /** Key used by editor/public renderer map (actual React component binding). */
+  rendererKey: string;
 };
-
-export type CollectionKey =
-  | "news"
-  | "events"
-  | "albums"
-  | "staff"
-  | "jobs"
-  | "documents"
-  | "media"
-  | "users";
