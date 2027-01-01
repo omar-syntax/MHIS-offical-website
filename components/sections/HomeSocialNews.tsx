@@ -119,12 +119,8 @@ export function HomeSocialNews({ cms }: { readonly cms?: CmsBinding }) {
 
             <button type="button" className="toggle-news-close" onClick={() => setOpen(false)} aria-label="Close News and Social">
               <span className="toggle-news-close__label">Close</span>
-              <span
-                className="toggle-news-close__icon-simple"
-                aria-hidden="true"
-                style={{ display: "grid", width: "46px", height: "46px", flex: "0 0 46px", placeItems: "center", color: "currentColor" }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ width: "20px", height: "20px", fill: "none", stroke: "currentColor", strokeWidth: 2.25 }}>
+              <span className="toggle-news-close__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="M5 5 19 19M19 5 5 19" strokeLinecap="round" />
                 </svg>
               </span>
