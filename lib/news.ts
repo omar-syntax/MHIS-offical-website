@@ -1,47 +1,34 @@
-export type NewsStory = {
-  id: string;
-  title: string;
-  slug: string;
-  category: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  body: string;
-  cover: string;
-  gallery: string[];
-  status: "draft" | "published" | "archived";
-  updatedAt: string;
-  deletedAt?: string;
-};
+import type { NewsStory } from "./news-helpers";
 
-/**
- * Public news feed source.
- * No recent MHIS news articles are currently published on mhischool.net/news/
- * (only legacy WordPress placeholder posts remain), so the feed starts empty
- * rather than displaying invented school stories.
- */
-const publishedNews: readonly NewsStory[] = [];
+export type { NewsStory } from "./news-helpers";
+export { getNewsStoryHref, getNewsStorySlug } from "./news-helpers";
 
-export function getPublishedNewsStories(): readonly NewsStory[] {
-  return publishedNews
-    .filter((story) => story.status === "published" && !story.deletedAt)
-    .slice()
-    .sort((a, b) => b.date.localeCompare(a.date));
+import { listPublishedNewsRecords } from "./cms/news-store";
+import { getNewsStorySlug } from "./news-helpers";
+
+export async function getPublishedNewsStories(): Promise<readonly NewsStory[]> {
+  const records = await listPublishedNewsRecords();
+  return records.map((record) => ({
+    id: record.id,
+    title: record.title,
+    slug: record.slug,
+    category: record.category,
+    date: record.date,
+    author: record.author,
+    excerpt: record.excerpt,
+    body: record.body,
+    cover: record.cover,
+    gallery: record.gallery,
+    status: record.status,
+    updatedAt: record.updatedAt,
+  }));
 }
 
-export function getNewsStorySlug(story: NewsStory): string {
-  return story.slug.split("/").filter(Boolean).at(-1) ?? story.slug;
-}
-
-export function getNewsStoryHref(story: NewsStory): string {
-  return `/connect/news-stories/${getNewsStorySlug(story)}/`;
-}
-
-export function getNewsStoryBySlug(slug: string): NewsStory | undefined {
+export async function getNewsStoryBySlug(slug: string): Promise<NewsStory | undefined> {
   const normalized = slug.trim().replace(/^\/+|\/+$/g, "");
-  return getPublishedNewsStories().find((story) => getNewsStorySlug(story) === normalized);
+  return (await getPublishedNewsStories()).find((story) => getNewsStorySlug(story) === normalized);
 }
 
-export function getNewsStoryParams() {
-  return getPublishedNewsStories().map((story) => ({ slug: getNewsStorySlug(story) }));
+export async function getNewsStoryParams() {
+  return (await getPublishedNewsStories()).map((story) => ({ slug: getNewsStorySlug(story) }));
 }
