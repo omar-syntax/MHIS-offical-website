@@ -145,7 +145,7 @@ export function ExplorePage({ content = defaultExplorePageContent }: { readonly 
   const pageTitle = content.breadcrumbItems[content.breadcrumbItems.length - 1]?.label ?? "Explore";
 
   return (
-    <main id="main-content" className="bg-brand-wash text-ink">
+    <div className="bg-brand-wash text-ink">
       <ImageHeroSlideshow slides={content.slides} ariaLabel="Explore image slideshow" />
       <SecondaryNavigation items={content.secondaryItems} />
       {isSubpage ? <BreadcrumbNavigation items={content.breadcrumbItems} /> : null}
@@ -171,6 +171,6 @@ export function ExplorePage({ content = defaultExplorePageContent }: { readonly 
           {content.leadershipQuote.text}
         </ContentQuote>
       </section>
-    </main>
+    </div>
   );
 }

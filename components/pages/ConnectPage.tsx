@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
 import { ConnectPageSections } from "@/components/sections/ConnectPageSections";
@@ -15,7 +16,7 @@ const connectHeroSlides: readonly ImageHeroSlide[] = [
 
 export function ConnectPage() {
   return (
-    <main id="main-content" className="connect-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/connect/" className="connect-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={connectHeroSlides}
         ariaLabel="Connect with MHIS"
@@ -35,6 +36,6 @@ export function ConnectPage() {
         </h1>
       </section>
       <ConnectPageSections />
-    </main>
+    </PublishedPageMain>
   );
 }

@@ -9,7 +9,7 @@ export default function SchoolNewsRoute() {
   return (
     <>
       <PageJsonLd path="/connect/news-stories/" />
-      <NewsStoriesPage />
+      <NewsStoriesPage path="/connect/news-stories/" />
     </>
   );
 }

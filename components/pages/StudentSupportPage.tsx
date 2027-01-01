@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -14,7 +15,7 @@ const secondaryItems = learnNavigation?.children ?? [];
 
 export function StudentSupportPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/learn/student-support/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/elementary-student-play-area-2.jpg"), alt: "Students learning together at MHIS" }]}
         ariaLabel="Student Support Services"
@@ -28,6 +29,6 @@ export function StudentSupportPage() {
       <StudentSupportIntro />
       <StudentSupportTabs />
       <StudentSupportFinalLinks />
-    </main>
+    </PublishedPageMain>
   );
 }

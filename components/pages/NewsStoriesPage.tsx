@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -15,8 +16,8 @@ const newsHeroSlides: readonly ImageHeroSlide[] = [
   { image: mediaUrl("/images/mhis-campus-exterior.jpg"), alt: "MHIS campus exterior" },
 ];
 
-export function NewsStoriesPage() {
-  const items = getPublishedNewsStories().map((story) => ({
+export async function NewsStoriesPage({ path = "/connect/news-stories/" }: { readonly path?: string } = {}) {
+  const items = (await getPublishedNewsStories()).map((story) => ({
     title: story.title,
     date: story.date,
     image: story.cover,
@@ -26,7 +27,7 @@ export function NewsStoriesPage() {
   }));
 
   return (
-    <main id="main-content" className="news-stories-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path={path} className="news-stories-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={newsHeroSlides}
         ariaLabel="MHIS news and stories"
@@ -46,6 +47,6 @@ export function NewsStoriesPage() {
       <section className="news-stories-page__shell">
         <NewsStoriesGridSection title="MHIS Spotlight News" titleId="news-stories-title" items={items} />
       </section>
-    </main>
+    </PublishedPageMain>
   );
 }

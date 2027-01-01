@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ActivitiesActions, ActivitiesContentSections, ActivitiesProgramCard, ActivitiesShowcase, ActivitiesStatistics, ConferenceMemberships, activitiesHero } from "@/components/sections/ActivitiesPageSections";
@@ -10,7 +11,7 @@ const secondaryItems = experienceNavigation?.children ?? [];
 
 export function ActivitiesPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/activities/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow slides={[activitiesHero]} ariaLabel="Activities" showControls={false} showArrows={false} fullViewport={false} />
       <SecondaryNavigation items={secondaryItems} label="Experience section navigation" />
       <BreadcrumbNavigation items={[{ label: "Experience", href: "/experience/" }, { label: "Activities" }]} />
@@ -24,6 +25,6 @@ export function ActivitiesPage() {
         <ConferenceMemberships />
         <ActivitiesActions />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

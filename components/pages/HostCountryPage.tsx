@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -22,7 +23,7 @@ const hostCountryHeroSlides: readonly ImageHeroSlide[] = [
 
 export function HostCountryPage() {
   return (
-    <main id="main-content" className="host-country-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/host-country/" className="host-country-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={hostCountryHeroSlides}
         ariaLabel="MHIS host country"
@@ -42,6 +43,6 @@ export function HostCountryPage() {
       <HostCountryRule />
       <CairoGuide />
       <HelpfulWebsites />
-    </main>
+    </PublishedPageMain>
   );
 }

@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import Image from "next/image";
 
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
@@ -28,7 +29,7 @@ const admissionsSlides = [
 
 export function AdmissionsPage() {
   return (
-    <main id="main-content" className="admissions-page bg-surface text-ink">
+    <PublishedPageMain path="/join/admissions/" className="admissions-page bg-surface text-ink">
       <ImageHeroSlideshow slides={admissionsSlides} ariaLabel="Admissions image slideshow" />
       <SecondaryNavigation items={secondaryItems} label="Join section navigation" />
       <BreadcrumbNavigation
@@ -144,6 +145,6 @@ export function AdmissionsPage() {
           <DiamondButton href="/experience/parent-community/" variant="green">Our Community</DiamondButton>
         </section>
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

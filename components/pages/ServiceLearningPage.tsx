@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -16,7 +17,7 @@ const secondaryItems = learnNavigation?.children ?? [];
 
 export function ServiceLearningPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/learn/service-learning/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/students-community-heart-activity.jpg"), alt: "Students participating in service learning" }]}
         ariaLabel="Service Learning"
@@ -32,6 +33,6 @@ export function ServiceLearningPage() {
       <ServiceLearningDevelopment />
       <ServiceFeatureImage />
       <ServiceClubs />
-    </main>
+    </PublishedPageMain>
   );
 }

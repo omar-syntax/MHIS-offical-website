@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -23,7 +24,7 @@ const campusActions = [
 
 export function OurCampusPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/our-campus/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={campusHeroSlides}
         ariaLabel="MHIS campus"
@@ -46,6 +47,6 @@ export function OurCampusPage() {
       <section className="mx-auto w-[min(calc(100%-40px),1180px)] py-12 min-[800px]:py-20" aria-label="Explore MHIS">
         <RelatedLinksGrid items={campusActions} ariaLabel="Explore MHIS" />
       </section>
-    </main>
+    </PublishedPageMain>
   );
 }

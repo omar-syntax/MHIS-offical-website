@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { PageJsonLd } from "@/components/seo/StructuredData";
 import { getRouteMetadata } from "@/lib/seo/routes";
 
@@ -15,7 +16,7 @@ import { HomeSocialNews } from "@/components/sections/HomeSocialNews";
 
 export default function HomePage() {
   return (
-    <main id="main-content">
+    <PublishedPageMain path="/">
       <PageJsonLd path="/" />
       <HomepageHero />
       <HomepageIntro />
@@ -26,6 +27,6 @@ export default function HomePage() {
       <Testimonials />
       <PartnersMarquee />
       <HomeSocialNews />
-    </main>
+    </PublishedPageMain>
   );
 }

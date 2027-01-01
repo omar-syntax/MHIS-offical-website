@@ -34,7 +34,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/search-results/"],
+        disallow: ["/admin/", "/search-results/", "/calendar/events.ics"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

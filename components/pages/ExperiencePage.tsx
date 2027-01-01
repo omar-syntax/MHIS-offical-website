@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
 import { ExperienceActions, ExperienceFeatureRows, experienceHeroSlides } from "@/components/sections/ExperiencePageSections";
@@ -8,7 +9,7 @@ const secondaryItems = experienceNavigation?.children ?? [];
 
 export function ExperiencePage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={experienceHeroSlides}
         ariaLabel="MHIS experience"
@@ -29,6 +30,6 @@ export function ExperiencePage() {
       </section>
       <ExperienceFeatureRows />
       <ExperienceActions />
-    </main>
+    </PublishedPageMain>
   );
 }

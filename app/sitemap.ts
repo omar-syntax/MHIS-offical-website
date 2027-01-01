@@ -60,11 +60,12 @@ const routeImages: Record<string, readonly string[]> = {
   "/connect/news-stories/school-news/": ["/images/school-community-event.jpg"],
   "/connect/social-media/": ["/images/student-ice-cream-event.jpg"],
   "/connect/contact/": ["/images/mhis-campus-exterior.jpg"],
+  "/calendar/": ["/images/students-collaborative-learning.jpg", "/images/mhis-campus-exterior.jpg"],
   "/newfamilyexperience/": ["/images/students-collaborative-learning.jpg"],
   "/parentportal/": ["/images/mhis-campus-exterior.jpg"],
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = Object.keys(routeSeoMap)
     .filter((path) => routeSeoMap[path].robots?.index !== false && path !== "/search-results/")
     .sort()
@@ -76,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     });
 
-  const storyEntries: MetadataRoute.Sitemap = getPublishedNewsStories().map((story) => {
+  const storyEntries: MetadataRoute.Sitemap = (await getPublishedNewsStories()).map((story) => {
     const images: string[] = [];
     if (story.cover) images.push(story.cover);
     for (const galleryImage of story.gallery ?? []) {

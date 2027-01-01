@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -16,7 +17,7 @@ const alumniHeroSlides: readonly ImageHeroSlide[] = [
 
 export function AlumniPage() {
   return (
-    <main id="main-content" className="alumni-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/connect/alumni/" className="alumni-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={alumniHeroSlides}
         ariaLabel="MHIS alumni"
@@ -34,6 +35,6 @@ export function AlumniPage() {
         ]}
       />
       <AlumniPageSections />
-    </main>
+    </PublishedPageMain>
   );
 }

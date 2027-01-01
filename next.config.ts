@@ -27,7 +27,6 @@ const nextConfig: NextConfig = {
       { source: "/nav-cta-header-careers/", destination: "/join/careers/", permanent: true },
       { source: "/mhis-portal/", destination: "/parentportal/", permanent: true },
       { source: "/login/", destination: "/parentportal/", permanent: true },
-      { source: "/calendar/", destination: "/parentportal/", permanent: true },
       { source: "/privacy-policy/", destination: "/parentportal/", permanent: true },
       { source: "/accessibility-statement/", destination: "/parentportal/", permanent: true },
       { source: "/site-map/", destination: "/sitemap.xml", permanent: true },

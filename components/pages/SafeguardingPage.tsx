@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -19,7 +20,7 @@ const actionLinks = [
 
 export function SafeguardingPage() {
   return (
-    <main id="main-content" className="safeguarding-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/safeguarding/" className="safeguarding-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/elementary-building-blocks.jpg"), alt: "The MHIS campus" }]}
         ariaLabel="Safeguarding"
@@ -68,6 +69,6 @@ export function SafeguardingPage() {
 
         <ContentDivider className="safeguarding-divider" />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

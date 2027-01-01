@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -23,7 +24,7 @@ const boardMembers: readonly LeadershipProfile[] = [
 
 export function GovernancePage() {
   return (
-    <main id="main-content" className="governance-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/governance/" className="governance-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/student-school-event-green-shirt.jpg"), alt: "The MHIS campus" }]}
         ariaLabel="Governance"
@@ -48,6 +49,6 @@ export function GovernancePage() {
           <LeadershipProfileGrid profiles={boardMembers} />
         </section>
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

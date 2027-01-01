@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 ﻿import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -26,7 +27,7 @@ const heroSlides = [
 
 export function NewFamilyExperiencePage() {
   return (
-    <main id="main-content" className="new-family-page bg-surface text-ink">
+    <PublishedPageMain path="/newfamilyexperience/" className="new-family-page bg-surface text-ink">
       <ImageHeroSlideshow slides={heroSlides} ariaLabel="New family experience slideshow" />
       <SecondaryNavigation items={secondaryItems} label="Admissions section navigation" />
       <BreadcrumbNavigation
@@ -47,6 +48,6 @@ export function NewFamilyExperiencePage() {
         <NewFamilyCommunitySection />
         <NewFamilyCommunicationsSection />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

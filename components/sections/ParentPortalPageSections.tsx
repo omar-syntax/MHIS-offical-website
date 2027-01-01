@@ -1,11 +1,14 @@
-﻿import Image from "next/image";
+﻿"use client";
+
+import Image from "next/image";
 import Link from "next/link";
 
 import { AccordionSection, type AccordionSectionItem } from "@/components/sections/AccordionSection";
 import { NewsStoriesGridSection, type NewsStoriesGridItem } from "@/components/sections/NewsStoriesGrid";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { formatDate } from "@/lib/format";
-import { getNewsStoryHref, getPublishedNewsStories, getNewsStorySlug } from "@/lib/news";
+import { getNewsStoryHref, getNewsStorySlug } from "@/lib/news-helpers";
+import { usePublishedNews } from "@/components/cms-editor/usePublishedNews";
 
 const schoolPortals = [
   { label: "Elementary School", href: "/learn/elementary/" },
@@ -136,7 +139,7 @@ const communicationItems: readonly AccordionSectionItem[] = [
 ];
 
 export function ParentPortalPageSections() {
-  const news = getPublishedNewsStories();
+  const news = usePublishedNews();
   const latest = news[0];
   const archiveItems: readonly NewsStoriesGridItem[] = news.slice(0, 3).map((story) => ({
     title: story.title,

@@ -40,7 +40,7 @@ const publicPageEntries: readonly PublicSearchEntry[] = [
   { title: "Social Media", href: "/connect/social-media/", summary: "Official MHIS Facebook and LinkedIn links.", keywords: ["social media", "facebook", "linkedin"], kind: "page" },
   { title: "Contact", href: "/connect/contact/", summary: "Contact details, office hours, and directions.", keywords: ["contact", "phone", "email"], kind: "page" },
   { title: "Parent Portal", href: "/parentportal/", summary: "Resources and links for MHIS families.", keywords: ["portal", "parent portal"], kind: "page" },
-  { title: "Calendar", href: "/calendar/", summary: "MHIS school calendar and key dates.", keywords: ["calendar", "dates"], kind: "utility" },
+  { title: "Calendar", href: "/calendar/", summary: "MHIS community calendar with November 2026 school events, athletics, exams, holidays and parent sessions, plus the 2026-2027 community calendar PDF.", keywords: ["calendar", "dates", "events", "holidays", "exam", "schedule"], kind: "utility" },
   { title: "Search", href: "/search-results/", summary: "Search the public MHIS website.", keywords: ["search"], kind: "utility" },
 ];
 
@@ -57,8 +57,8 @@ function uniqueByHref(entries: readonly PublicSearchEntry[]) {
   });
 }
 
-export function getPublicSearchEntries(): readonly PublicSearchEntry[] {
-  const newsEntries = getPublishedNewsStories().map((story) => ({
+export async function getPublicSearchEntries(): Promise<readonly PublicSearchEntry[]> {
+  const newsEntries = (await getPublishedNewsStories()).map((story) => ({
     title: story.title,
     href: `/connect/news-stories/${story.slug.split("/").filter(Boolean).at(-1) ?? story.slug}/`,
     summary: story.excerpt,
@@ -69,12 +69,12 @@ export function getPublicSearchEntries(): readonly PublicSearchEntry[] {
   return uniqueByHref([...publicPageEntries, ...newsEntries]);
 }
 
-export function searchPublicSite(query: string) {
+export async function searchPublicSite(query: string) {
   const normalizedQuery = normalize(query);
   if (!normalizedQuery) return [] as const;
 
   const terms = normalizedQuery.split(/\s+/).filter(Boolean);
-  const entries = getPublicSearchEntries();
+  const entries = await getPublicSearchEntries();
 
   return entries
     .map((entry) => {

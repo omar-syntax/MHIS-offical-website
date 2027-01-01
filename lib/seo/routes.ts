@@ -201,6 +201,11 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     description:
       "Find the Manaret Heliopolis International School address, email, office hours and guidance on arranging a campus visit in Nasr City, Cairo.",
   },
+  "/calendar/": {
+    title: "School Calendar & Key Dates | MHIS Cairo",
+    description:
+      "Browse the MHIS community calendar for November 2026: school events, athletics, exams, holidays, parent sessions and community activities in Cairo, with month, week and day views.",
+  },
   "/newfamilyexperience/": {
     title: "New Family Experience | Welcome to MHIS",
     description:
@@ -236,7 +241,7 @@ export function getRouteMetadata(path: string) {
   });
 }
 
-export function getNewsStoryMetadata(story: NewsStory) {
+export async function getNewsStoryMetadata(story: NewsStory) {
   const path = getNewsStoryHref(story);
   return createPageMetadata({
     path,

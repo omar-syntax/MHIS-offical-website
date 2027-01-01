@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import {
@@ -14,7 +15,7 @@ const secondaryItems = learnNavigation?.children ?? [];
 
 export function InternationalBaccalaureatePage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/learn/ib/" className="overflow-hidden bg-surface text-ink">
       <IbHero image={mediaUrl("/images/elementary-ball-pit-play.jpg")} />
       <SecondaryNavigation items={secondaryItems} label="Learn section navigation" />
       <BreadcrumbNavigation items={[{ label: "Learn", href: "/learn/" }, { label: "International Baccalaureate" }]} />
@@ -24,6 +25,6 @@ export function InternationalBaccalaureatePage() {
         <IbProgrammes />
         <IbFinalLinks />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

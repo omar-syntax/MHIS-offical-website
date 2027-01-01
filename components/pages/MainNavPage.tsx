@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { notFound } from "next/navigation";
 
 import {
@@ -74,7 +75,7 @@ export function MainNavPage({ href }: MainNavPageProps) {
   }));
 
   return (
-    <main id="main-content" className="bg-brand-wash text-ink">
+    <PublishedPageMain path={href} className="bg-brand-wash text-ink">
       <ImageHeroSlideshow
         slides={placeholderSlides}
         ariaLabel={`${current.label} image slideshow`}
@@ -101,6 +102,6 @@ export function MainNavPage({ href }: MainNavPageProps) {
       <div className="mx-auto max-w-[1180px] px-5 pb-[45px] min-[500px]:pb-[70px]">
         <ContentDivider className="mt-5" />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

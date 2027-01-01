@@ -1,6 +1,8 @@
-import { getNewsStoryBySlug } from "@/lib/news";
 import { SITE_URL, canonicalPath, absoluteUrl, siteSeo } from "@/lib/seo/config";
 import { createBreadcrumbList, getRouteSeo } from "@/lib/seo/routes";
+import { mediaUrl } from "@/lib/media";
+import type { NewsStory } from "@/lib/news-helpers";
+import { calendarEvents } from "@/lib/calendar/events";
 
 /**
  * Escapes characters that could break out of a <script> element.
@@ -84,22 +86,43 @@ export function OrganizationJsonLd() {
  * Per-route WebPage and BreadcrumbList structured data, plus a visually hidden
  * H1 on templates whose visible heading is not marked up as an H1.
  */
+export function ArticleJsonLd({ story }: { readonly story: NewsStory }) {
+  const canonical = absoluteUrl(`/connect/news-stories/${story.slug.split("/").filter(Boolean).at(-1) ?? story.slug}/`);
+  const coverUrl = story.cover ? mediaUrl(story.cover) : "";
+  const image = coverUrl.startsWith("http") ? coverUrl : coverUrl ? absoluteUrl(coverUrl) : undefined;
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${canonical}#article`,
+        url: canonical,
+        headline: story.title,
+        description: story.excerpt,
+        datePublished: story.date,
+        dateModified: story.updatedAt,
+        author: { "@type": "Organization", name: story.author, url: SITE_URL },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        ...(image ? { image: [image] } : {}),
+        isPartOf: { "@id": `${canonical}#webpage` },
+        inLanguage: "en",
+      }}
+    />
+  );
+}
+
 export function PageJsonLd({ path }: { readonly path: string }) {
   const canonical = absoluteUrl(canonicalPath(path));
   const seo = getRouteSeo(path);
   const breadcrumb = createBreadcrumbList(path);
-  const storySlug = path.split("/").filter(Boolean).at(-1);
-  const story = path.startsWith("/connect/news-stories/") && storySlug
-    ? getNewsStoryBySlug(storySlug)
-    : undefined;
 
   const graph: Record<string, unknown>[] = [
     {
-      "@type": story ? "Article" : "WebPage",
+      "@type": "WebPage",
       "@id": `${canonical}#webpage`,
       url: canonical,
-      name: story ? `${story.title} | MHIS News` : (seo?.title ?? siteSeo.name),
-      description: story ? story.excerpt : (seo?.description ?? siteSeo.description),
+      name: seo?.title ?? siteSeo.name,
+      description: seo?.description ?? siteSeo.description,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
@@ -118,5 +141,35 @@ export function PageJsonLd({ path }: { readonly path: string }) {
         }}
       />
     </>
+  );
+}
+
+/** Server-rendered ItemList of the real published MHIS calendar occurrences. */
+export function CalendarEventsJsonLd() {
+  const canonical = absoluteUrl("/calendar/");
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": `${canonical}#events`,
+        name: "MHIS Community Calendar Events (October 26 – December 6, 2026)",
+        numberOfItems: calendarEvents.length,
+        mainEntityOfPage: { "@id": `${canonical}#webpage` },
+        itemListElement: calendarEvents.map((event, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Event",
+            "@id": `${canonical}#event-${event.id}`,
+            name: event.title,
+            startDate: event.start,
+            endDate: event.end,
+            url: `${canonical}#event-${event.id}`,
+            inLanguage: "en",
+          },
+        })),
+      }}
+    />
   );
 }

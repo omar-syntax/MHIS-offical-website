@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -23,7 +24,7 @@ const parentCommunityHeroSlides: readonly ImageHeroSlide[] = [
 
 export function ParentCommunityPage() {
   return (
-    <main id="main-content" className="parent-community-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/parent-community/" className="parent-community-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={parentCommunityHeroSlides}
         ariaLabel="MHIS parent community"
@@ -49,6 +50,6 @@ export function ParentCommunityPage() {
       <ParentCommunityEngagement />
       <ParentCommunityRule />
       <ParentCommunityStories />
-    </main>
+    </PublishedPageMain>
   );
 }

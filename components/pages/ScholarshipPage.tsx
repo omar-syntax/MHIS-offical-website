@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { CalloutText } from "@/components/sections/CalloutText";
@@ -14,7 +15,7 @@ const scholarshipHeroSlides = [{ image: mediaUrl("/images/students-community-hea
 
 export function ScholarshipPage() {
   return (
-    <main id="main-content" className="bg-surface text-ink">
+    <PublishedPageMain path="/learn/scholarship/" className="bg-surface text-ink">
       <ImageHeroSlideshow
         slides={scholarshipHeroSlides}
         ariaLabel="Scholarship"
@@ -66,6 +67,6 @@ export function ScholarshipPage() {
           </div>
         </div>
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

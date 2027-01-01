@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ContentDivider } from "@/components/sections/ContentBlocks";
@@ -81,7 +82,7 @@ type OurSchoolPageProps = {
 
 export function OurSchoolPage({ heroSlides = defaultHeroSlides }: OurSchoolPageProps) {
   return (
-    <main id="main-content" className="our-school-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/our-school/" className="our-school-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={heroSlides}
         ariaLabel="Our School image slideshow"
@@ -131,6 +132,6 @@ export function OurSchoolPage({ heroSlides = defaultHeroSlides }: OurSchoolPageP
 
         <SchoolCtas items={ctas} />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

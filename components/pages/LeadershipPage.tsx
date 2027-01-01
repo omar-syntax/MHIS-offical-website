@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -31,7 +32,7 @@ const profiles: readonly LeadershipProfile[] = [
 
 export function LeadershipPage() {
   return (
-    <main id="main-content" className="leadership-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/leadership/" className="leadership-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/student-school-event-smile.jpg"), alt: "The MHIS campus" }]}
         ariaLabel="Leadership"
@@ -58,6 +59,6 @@ export function LeadershipPage() {
 
         <LeadershipProfileGrid profiles={profiles} />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

@@ -4673,9 +4673,14 @@ h6 {
   transform: rotate(90deg);
 }
 
-.toggle-news-close:hover .toggle-news-close__icon::after,
-.toggle-news-close:focus-visible .toggle-news-close__icon::after {
+.toggle-news-close:hover .toggle-news-close__icon svg,
+.toggle-news-close:focus-visible .toggle-news-close__icon svg {
   transform: rotate(90deg);
+}
+
+.toggle-news-close:hover .toggle-news-close__icon,
+.toggle-news-close:focus-visible .toggle-news-close__icon {
+  color: var(--color-brand);
 }
 
 .toggle-news-close__label {
@@ -5628,5 +5633,813 @@ h6 {
 
   .new-family-resources__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Calendar Grid (Finalsite Calendar Grid specification)                */
+/* ------------------------------------------------------------------ */
+
+.calendar-page {
+  padding: 0 20px 80px;
+}
+
+.calendar-page .page-title {
+  margin-bottom: 20px;
+}
+
+.calendar-page__intro {
+  list-style: disc;
+  margin: 0 0 44px;
+  padding-left: 24px;
+  font-family: var(--font-ui);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.calendar-page__intro li + li {
+  margin-top: 8px;
+}
+
+.calendar-page__intro a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.calendar-page__intro a:hover,
+.calendar-page__intro a:focus {
+  color: var(--color-ink);
+}
+
+@media (max-width: 699px) {
+  .calendar-page {
+    padding: 0 15px 56px;
+  }
+
+  .calendar-page .page-title {
+    margin-bottom: 14px;
+  }
+
+  .calendar-page__intro {
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+}
+
+.mhis-calendar {
+  --mhis-calendar-ui: "Century Gothic", "Avant Garde", "Trebuchet MS", sans-serif;
+  --mhis-calendar-line: #cfcfcf;
+  --mhis-calendar-ink: #253b3b;
+  --mhis-calendar-teal: #2d8988;
+  --mhis-calendar-wash: #eaf4f4;
+  font-family: var(--mhis-calendar-ui);
+  color: var(--mhis-calendar-ink);
+  margin-bottom: 40px;
+}
+
+.mhis-calendar .fsElementContent {
+  width: 100%;
+}
+
+.mhis-calendar .fsCalendarGridControlBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mhis-calendar .fsDisplayNavigationList {
+  display: flex;
+}
+
+.mhis-calendar .fsDisplayButton {
+  background: #e7e8ec;
+  border: 0;
+  color: #525256;
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 14px;
+  margin-right: 1px;
+  opacity: 0.9;
+  padding: 6px 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mhis-calendar .fsDisplayButton:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+.mhis-calendar .fsDisplayButton:last-child {
+  border-radius: 0 3px 3px 0;
+  margin-right: 0;
+}
+
+.mhis-calendar .fsDisplayButton:hover,
+.mhis-calendar .fsDisplayButton:focus {
+  background: #dcdde0;
+  color: #232327;
+  opacity: 1;
+}
+
+.mhis-calendar .fsDisplayButton[aria-selected="true"] {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  opacity: 1;
+}
+
+.mhis-calendar .fsElementControls {
+  order: 2;
+}
+
+.mhis-calendar .fsAlertFeeds {
+  display: flex;
+  align-items: center;
+}
+
+.mhis-calendar .fsRSSIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--mhis-calendar-line);
+  border-radius: 3px;
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mhis-calendar .fsRSSIcon:hover,
+.mhis-calendar .fsRSSIcon:focus {
+  background: var(--mhis-calendar-wash);
+}
+
+.mhis-calendar .fsCalendarGridBrowser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  order: 3;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mhis-calendar .fsCalendarGridBrowser button {
+  background: var(--mhis-calendar-wash);
+  border: 1px solid var(--mhis-calendar-line);
+  border-radius: 3px;
+  color: var(--mhis-calendar-ink);
+  cursor: pointer;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 16px;
+  line-height: 1;
+  padding: 7px 12px;
+}
+
+.mhis-calendar .fsCalendarGridBrowser button:hover,
+.mhis-calendar .fsCalendarGridBrowser button:focus {
+  background: #5aacab;
+}
+
+.mhis-calendar .fsCalendarWeekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--mhis-calendar-line);
+  border-bottom: 0;
+}
+
+.mhis-calendar .fsCalendarWeekdays span {
+  padding: 10px 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  border-right: 1px solid var(--mhis-calendar-line);
+  background: var(--mhis-calendar-wash);
+}
+
+.mhis-calendar .fsCalendarWeekdays span:last-child {
+  border-right: 0;
+}
+
+.mhis-calendar .fsCalendarRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+  border-left: 1px solid var(--mhis-calendar-line);
+}
+
+.mhis-calendar .mhis-calendar-daybox {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 140px;
+  padding: 6px 6px 8px;
+  border: 1px solid var(--mhis-calendar-line);
+  border-left: 0;
+  border-top: 0;
+  background: #fff;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.mhis-calendar .mhis-calendar-daybox:hover,
+.mhis-calendar .mhis-calendar-daybox:focus-within {
+  background: #f7fbfb;
+}
+
+.mhis-calendar .fsCalendarDate {
+  line-height: 1.2;
+  display: block;
+  margin: 0 0 3px auto;
+  padding: 4px 5px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mhis-calendar-ink);
+}
+
+.mhis-calendar .fsCalendarOutOfRange {
+  background: var(--mhis-calendar-wash);
+}
+
+.mhis-calendar .fsCalendarOutOfRange .fsCalendarDate {
+  background: var(--mhis-calendar-wash);
+  color: #636363;
+}
+
+.mhis-calendar .fsCalendarToday {
+  background-color: rgba(214, 61, 61, 0.1);
+}
+
+.mhis-calendar .fsCalendarToday .fsCalendarEventLink {
+  color: hsl(0, 65.1063829787%, 45.9215686275%);
+}
+
+.mhis-calendar .fsCalendarInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 3px 4px;
+  margin: 0 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mhis-calendar .fsCalendarInfo:last-child {
+  margin-bottom: 0;
+}
+
+.mhis-calendar .mhis-calendar-event-card {
+  width: 100%;
+  padding: 4px 6px;
+  margin: 0;
+  border: 1px solid #d7e6e6;
+  border-left-width: 3px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.mhis-calendar .mhis-calendar-month .mhis-calendar-event-card {
+  gap: 1px;
+}
+
+.mhis-calendar .mhis-calendar-month .mhis-calendar-event-card .fsCalendarTitle {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.mhis-calendar .mhis-calendar-month .mhis-calendar-event-card .fsTimeRange {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.mhis-calendar .mhis-calendar-month__more {
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mhis-calendar-teal);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mhis-calendar .fsCalendarInfo:hover .fsCalendarEventLink,
+.mhis-calendar .fsCalendarInfo:focus-visible .fsCalendarEventLink {
+  text-decoration: underline;
+  text-decoration-color: #2d8988;
+  text-underline-offset: 0.1875em;
+}
+
+.mhis-calendar .fsCalendarTitle,
+.mhis-calendar .fsCalendarLongEventTitle {
+  display: block;
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.mhis-calendar .fsCalendarEventLink {
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: underline;
+  text-decoration-color: rgba(45, 137, 136, 0);
+  text-underline-offset: 0.1875em;
+}
+
+.mhis-calendar .fsTimeRange,
+.mhis-calendar .fsAllDayEvent {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--mhis-calendar-ink);
+  overflow-wrap: break-word;
+}
+
+.mhis-calendar .mhis-calendar-long-event {
+  position: absolute;
+  min-height: 28px;
+  margin: 0;
+  padding: 4px 8px 4px 10px;
+  border: 1px solid var(--mhis-calendar-line);
+  border-radius: 3px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 3;
+  font-family: var(--mhis-calendar-ui);
+  box-sizing: border-box;
+  height: 28px;
+}
+
+.mhis-calendar .mhis-calendar-long-event:hover,
+.mhis-calendar .mhis-calendar-long-event:focus-visible {
+  box-shadow: 0 1px 4px rgba(37, 59, 59, 0.2);
+}
+
+.mhis-calendar .mhis-calendar-long-event .fsCalendarLongEventTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mhis-calendar .mhis-calendar-legend-wrap {
+  margin-top: 25px;
+}
+
+.mhis-calendar .fsCalendarLegend {
+  margin: 10px 0;
+  padding: 0;
+}
+
+.mhis-calendar .fsCalendarLegend h4 {
+  margin: 0 0 8px 5px;
+  padding: 0;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mhis-calendar-ink);
+}
+
+.mhis-calendar .mhis-calendar-legend__hint {
+  margin: 0 0 10px 5px;
+  font-size: 13px;
+  color: #525256;
+}
+
+.mhis-calendar .fsCalendarLegend ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.mhis-calendar .fsCalendarLegend > ul > li {
+  border: 1px solid rgba(220, 221, 224, 0.8);
+  margin: 0;
+  padding: 5px;
+}
+
+.mhis-calendar .mhis-calendar-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mhis-calendar .mhis-calendar-legend__item.is-inactive {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.mhis-calendar .mhis-calendar-legend__label {
+  flex: 1;
+}
+
+.mhis-calendar .mhis-calendar-legend__count {
+  font-size: 12px;
+  color: #525256;
+}
+
+.mhis-calendar .fsElementEventColorIcon {
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+  height: 10px;
+  vertical-align: middle;
+  width: 10px;
+}
+
+.mhis-calendar .mhis-calendar-legend__reset {
+  margin: 12px 0 0 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--mhis-calendar-line);
+  background: var(--mhis-calendar-wash);
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mhis-calendar .fsCalendarTools {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mhis-calendar-line);
+}
+
+.mhis-calendar .fsCalendarTools .fsElementTitle {
+  margin: 0 0 12px;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mhis-calendar-ink);
+}
+
+.mhis-calendar .fsElementToolsSearch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.mhis-calendar .fsElementToolsKeyword {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 240px;
+}
+
+.mhis-calendar .fsStyleDefaultField {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--mhis-calendar-line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 14px;
+}
+
+.mhis-calendar .fsButtonClear {
+  padding: 0 10px;
+  border: 1px solid var(--mhis-calendar-line);
+  border-left: 0;
+  background: #f4f4f5;
+  color: var(--mhis-calendar-ink);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mhis-calendar .fsElementToolsDateRange .fsFieldLabel {
+  font-family: var(--mhis-calendar-ui);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.mhis-calendar .fsFieldContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mhis-calendar .fsFieldContainer .fsStyleDefaultField {
+  width: auto;
+}
+
+.mhis-calendar .fsStyleUpdateButton {
+  display: inline-block;
+  padding: 12px 23px 10px;
+  margin: 0;
+  border: 0;
+  color: #253b3b;
+  background: #5aacab;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mhis-calendar .fsStyleUpdateButton:hover,
+.mhis-calendar .fsStyleUpdateButton:focus {
+  background: #2d8988;
+  color: #fff;
+}
+
+.mhis-calendar .mhis-calendar-search__status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: #525256;
+}
+
+.mhis-calendar .mhis-calendar-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  background: var(--mhis-calendar-wash);
+  color: var(--mhis-calendar-ink);
+  font-size: 14px;
+}
+
+.mhis-calendar .mhis-calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--mhis-calendar-line);
+}
+
+.mhis-calendar .mhis-calendar-week__day {
+  padding: 10px 8px;
+  border-right: 1px solid var(--mhis-calendar-line);
+  min-width: 0;
+}
+
+.mhis-calendar .mhis-calendar-week__day:last-child {
+  border-right: 0;
+}
+
+.mhis-calendar .mhis-calendar-week__day h3 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 6px;
+  background: var(--mhis-calendar-wash);
+  font-family: var(--mhis-calendar-ui);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mhis-calendar .mhis-calendar-week__day h3.fsCalendarToday {
+  background: rgba(214, 61, 61, 0.1);
+}
+
+.mhis-calendar .mhis-calendar-day {
+  padding: 20px;
+  border: 1px solid var(--mhis-calendar-line);
+}
+
+.mhis-calendar .mhis-calendar-day h3 {
+  margin: 0 0 14px;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mhis-calendar .mhis-calendar-empty-day {
+  margin: 0;
+  font-size: 13px;
+  color: #636363;
+}
+
+.mhis-calendar .mhis-calendar-event-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(37, 59, 59, 0.45);
+}
+
+.mhis-calendar .mhis-calendar-event-detail__body {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 28px 30px;
+  background: #fff;
+  border-top: 5px solid #5aacab;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  font-family: var(--mhis-calendar-ui);
+}
+
+.mhis-calendar .mhis-calendar-event-detail__body h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mhis-calendar-ink);
+}
+
+.mhis-calendar .mhis-calendar-event-detail__body p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--mhis-calendar-ink);
+}
+
+.mhis-calendar .mhis-calendar-event-detail__color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mhis-calendar .mhis-calendar-event-detail__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--mhis-calendar-ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#event-view {
+  padding: 0 20px;
+  margin: 20px 0;
+}
+
+#event-view .fsCalendarDaybox {
+  height: auto !important;
+  padding: 16px;
+  border: 1px solid var(--mhis-calendar-line);
+  background: #fff;
+}
+
+#event-view .fsCalendarDaybox > div {
+  margin-bottom: 20px;
+}
+
+#event-view .fsCalendarDate {
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#event-view .fsCalendarInfo {
+  display: flex;
+}
+
+.scroll-up {
+  display: table;
+  margin: 20px auto;
+  padding: 13px 23px 10px;
+  border: 0;
+  color: #253b3b;
+  background: #5aacab;
+  font-family: var(--mhis-calendar-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  #event-view,
+  .scroll-up {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .mhis-calendar .fsCalendarWeekdays {
+    display: none;
+  }
+
+  .mhis-calendar .fsCalendarRow {
+    width: auto;
+    border-right: 1px solid var(--mhis-calendar-line);
+    border-left: 0;
+    box-shadow: 0 1px 0 0 var(--mhis-calendar-line);
+  }
+
+  .mhis-calendar .mhis-calendar-daybox {
+    display: none;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox {
+    display: flex;
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--mhis-calendar-line);
+    border-left: 1px solid var(--mhis-calendar-line);
+    background: #fff;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox .fsCalendarDate {
+    flex: 1;
+    margin: 0;
+    padding: calc(50% - 7px) 0;
+    text-align: center;
+    font-size: 14px;
+    color: inherit;
+    background: transparent;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox.fsStateHasEvents .fsCalendarDate::after {
+    content: "●";
+    display: block;
+    font-size: 10px;
+    line-height: 0.5;
+    transform: translate3d(0, 3px, 0);
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox:hover,
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox:focus-within {
+    background: #2d8988;
+    color: #fff;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox.fsCalendarToday {
+    background: #2d8988;
+    color: #fff;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox.selected {
+    background: #253b3b;
+    color: #fff;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox .fsCalendarInfo,
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox .fsCalendarDate .fsCalendarDay,
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox .fsCalendarDate .fsCalendarMonth {
+    display: none;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox.fsCalendarOutOfRange {
+    background: var(--mhis-calendar-wash);
+    color: #636363;
+  }
+
+  .mhis-calendar .mhis-calendar-row__bars {
+    display: none;
+  }
+
+  .mhis-calendar .fsCalendarRow .mhis-calendar-daybox.fsCalendarOutOfRange .fsCalendarDate {
+    background: transparent;
+  }
+
+  #event-view .fsCalendarDate .fsCalendarDay,
+  #event-view .fsCalendarDate .fsCalendarMonth {
+    display: inline;
+  }
+
+  .mhis-calendar .mhis-calendar-week {
+    overflow-x: auto;
+    grid-template-columns: repeat(7, minmax(130px, 1fr));
   }
 }

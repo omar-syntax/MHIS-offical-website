@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -15,7 +16,7 @@ const secondaryItems = exploreNavigation?.children ?? [];
 
 export function MissionVisionValuesPage() {
   return (
-    <main id="main-content" className="mission-values-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/our-values/" className="mission-values-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={[{ image: mediaUrl("/images/family-sports-bench.jpg"), alt: "Students learning at MHIS" }]}
         ariaLabel="Mission, Vision and Values"
@@ -54,6 +55,6 @@ export function MissionVisionValuesPage() {
         <MissionVisionGallery />
         <StrategicPlanAccordion />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

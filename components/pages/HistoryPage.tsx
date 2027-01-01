@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import Image from "next/image";
 
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
@@ -55,7 +56,7 @@ export function HistoryPage({ content = defaultContent }: HistoryPageProps) {
   const secondaryItems = exploreNavigation?.children ?? [];
 
   return (
-    <main id="main-content" className="our-school-page bg-surface text-ink">
+    <PublishedPageMain path="/explore/history/" className="our-school-page bg-surface text-ink">
       <ImageHeroSlideshow
         slides={content.heroSlides}
         ariaLabel="History image slideshow"
@@ -108,6 +109,6 @@ export function HistoryPage({ content = defaultContent }: HistoryPageProps) {
           </aside>
         </section>
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

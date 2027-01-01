@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -21,7 +22,7 @@ const tripsHeroSlides: readonly ImageHeroSlide[] = [
 
 export function TripsPage() {
   return (
-    <main id="main-content" className="trips-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/experience/trips/" className="trips-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={tripsHeroSlides}
         ariaLabel="MHIS trips and travel"
@@ -45,6 +46,6 @@ export function TripsPage() {
         </section>
         <TripsActions />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { createBlankPageDocument, getInitialPageDocument, normalizeCmsPath } from "@/lib/cms/page-documents";
 import { getCmsContentStore } from "@/lib/cms/firestore-store";
@@ -68,12 +69,16 @@ export async function POST(request: Request) {
       case "publish-page": {
         const bundle = body.bundle as Parameters<typeof store.publishPage>[1];
         const result = await store.publishPage(path, bundle, expectedVersion, note);
+        revalidateTag(`cms-page:${path}`);
+        revalidatePath(path);
         return NextResponse.json({ ok: true, result }, { headers: { "Cache-Control": "no-store" } });
       }
       case "restore-page": {
         const revisionId = typeof body.revisionId === "string" ? body.revisionId : "";
         if (!revisionId) return jsonError("INVALID_REVISION", "revisionId is required.");
         const result = await store.restorePageRevision(path, revisionId, expectedVersion);
+        revalidateTag(`cms-page:${path}`);
+        revalidatePath(path);
         return NextResponse.json({ ok: true, result }, { headers: { "Cache-Control": "no-store" } });
       }
       case "save-global": {

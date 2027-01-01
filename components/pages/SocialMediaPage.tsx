@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow, type ImageHeroSlide } from "@/components/sections/ImageHeroSlideshow";
@@ -16,7 +17,7 @@ const socialMediaHeroSlides: readonly ImageHeroSlide[] = [
 
 export function SocialMediaPage() {
   return (
-    <main id="main-content" className="social-media-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/connect/social-media/" className="social-media-page overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={socialMediaHeroSlides}
         ariaLabel="MHIS social media"
@@ -34,6 +35,6 @@ export function SocialMediaPage() {
         ]}
       />
       <SocialMediaPageSections />
-    </main>
+    </PublishedPageMain>
   );
 }

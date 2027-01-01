@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -25,7 +26,7 @@ const highSchoolHeroSlides = [{ image: mediaUrl("/images/elementary-friends-even
 
 export function HighSchoolPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/learn/high-school/" className="overflow-hidden bg-surface text-ink">
       <ImageHeroSlideshow
         slides={highSchoolHeroSlides}
         ariaLabel="High School"
@@ -51,6 +52,6 @@ export function HighSchoolPage() {
         <HighSchoolPromotions />
         <IbCandidateDisclaimer />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

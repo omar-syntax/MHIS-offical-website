@@ -21,7 +21,8 @@ import { Testimonials, type TestimonialItem } from "@/components/sections/Testim
 import { getByPath } from "@/lib/cms/editor-bridge";
 import type { CmsBinding } from "@/lib/cms/markers";
 import type { MediaRef, SectionInstance } from "@/lib/cms/types";
-import { getNewsStoryHref, getNewsStorySlug, getPublishedNewsStories } from "@/lib/news";
+import { getNewsStoryHref, getNewsStorySlug } from "@/lib/news-helpers";
+import { usePublishedNews } from "./usePublishedNews";
 import { mediaUrl } from "@/lib/media";
 
 function readString(data: Record<string, unknown>, key: string, fallback = ""): string {
@@ -70,6 +71,7 @@ function renderRichText(value: string): ReactNode {
  * original defaults; editor preview supplies live `PageDocument` data.
  */
 export function CmsSectionRenderer({ section }: { section: SectionInstance }) {
+  const publishedNews = usePublishedNews();
   if (section.settings?.hidden) return null;
 
   const cms: CmsBinding = { sectionId: section.id };
@@ -188,7 +190,7 @@ export function CmsSectionRenderer({ section }: { section: SectionInstance }) {
       return <HomeSocialNews cms={cms} />;
 
     case "newsStoriesGrid": {
-      const newsItems: NewsStoriesGridItem[] = getPublishedNewsStories().map((story) => ({
+      const newsItems: NewsStoriesGridItem[] = publishedNews.map((story) => ({
         title: story.title,
         date: story.date,
         image: story.cover,
@@ -285,6 +287,6 @@ export function CmsSectionRenderer({ section }: { section: SectionInstance }) {
   }
 }
 
-export function renderCmsSection(section: SectionInstance) {
+export async function renderCmsSection(section: SectionInstance) {
   return <CmsSectionRenderer key={section.id} section={section} />;
 }

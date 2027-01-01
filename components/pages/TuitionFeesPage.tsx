@@ -1,3 +1,4 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 ﻿import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { SecondaryNavigation } from "@/components/layout/SecondaryNavigation";
 import { ImageHeroSlideshow } from "@/components/sections/ImageHeroSlideshow";
@@ -24,7 +25,7 @@ const tuitionHeroSlides = [
 
 export function TuitionFeesPage() {
   return (
-    <main id="main-content" className="tuition-fees-page bg-surface text-ink">
+    <PublishedPageMain path="/join/admissions/tuition/" className="tuition-fees-page bg-surface text-ink">
       <ImageHeroSlideshow slides={tuitionHeroSlides} ariaLabel="Tuition and fees slideshow" />
       <SecondaryNavigation items={secondaryItems} label="Admissions section navigation" />
       <BreadcrumbNavigation
@@ -45,6 +46,6 @@ export function TuitionFeesPage() {
         <TuitionIncludesSection />
         <TuitionNotesSection />
       </div>
-    </main>
+    </PublishedPageMain>
   );
 }

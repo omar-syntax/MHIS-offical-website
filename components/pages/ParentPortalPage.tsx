@@ -1,10 +1,11 @@
+import { PublishedPageMain } from "@/components/cms-editor/PublishedPageMain";
 ﻿import { BreadcrumbNavigation } from "@/components/layout/BreadcrumbNavigation";
 import { FeaturedTitle } from "@/components/sections/FeaturedTitle";
 import { ParentPortalPageSections } from "@/components/sections/ParentPortalPageSections";
 
 export function ParentPortalPage() {
   return (
-    <main id="main-content" className="parent-portal-page overflow-hidden bg-surface text-ink">
+    <PublishedPageMain path="/parentportal/" className="parent-portal-page overflow-hidden bg-surface text-ink">
       <FeaturedTitle
         title="Parent Portal"
         subtitle="MHIS Families"
@@ -17,6 +18,6 @@ export function ParentPortalPage() {
         ]}
       />
       <ParentPortalPageSections />
-    </main>
+    </PublishedPageMain>
   );
 }
