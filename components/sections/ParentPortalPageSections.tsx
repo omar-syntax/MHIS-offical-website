@@ -181,7 +181,14 @@ export function ParentPortalPageSections() {
                   <ArrowLink href={getNewsStoryHref(latest)}>Read more</ArrowLink>
                 </div>
               </article>
-            ) : null}
+            ) : (
+              <div className="parent-portal-news-empty">
+                <p className="parent-portal-news-empty__text">
+                  There is no available news on the website for now. You can visit our social media accounts for the latest updates from Manaret Heliopolis International School.
+                </p>
+                <ArrowLink href="/connect/social-media/">Visit our social media accounts</ArrowLink>
+              </div>
+            )}
           </div>
 
           <aside className="parent-portal-main__aside" aria-labelledby="parent-portal-quick-links-title">
