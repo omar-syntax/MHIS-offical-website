@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 
 import { formatDate } from "@/lib/format";
 import { siteContent } from "@/lib/constants/site";
-import { getNewsStoryHref, getPublishedNewsStories, getNewsStorySlug } from "@/lib/news";
+import { getNewsStoryHref, getNewsStorySlug } from "@/lib/news-helpers";
+import { usePublishedNews } from "@/components/cms-editor/usePublishedNews";
 import { socialLinks } from "@/lib/navigation";
 import { cmsSectionAttrs, type CmsBinding } from "@/lib/cms/markers";
 
@@ -28,7 +29,7 @@ export function HomeSocialNews({ cms }: { readonly cms?: CmsBinding }) {
   const socialPanelId = `${uid}-panel-social`;
   const newsPanelId = `${uid}-panel-news`;
 
-  const newsItems = getPublishedNewsStories();
+  const newsItems = usePublishedNews();
 
   useEffect(() => {
     setMounted(true);
@@ -118,7 +119,15 @@ export function HomeSocialNews({ cms }: { readonly cms?: CmsBinding }) {
 
             <button type="button" className="toggle-news-close" onClick={() => setOpen(false)} aria-label="Close News and Social">
               <span className="toggle-news-close__label">Close</span>
-              <span className="toggle-news-close__icon" aria-hidden="true" />
+              <span
+                className="toggle-news-close__icon-simple"
+                aria-hidden="true"
+                style={{ display: "grid", width: "46px", height: "46px", flex: "0 0 46px", placeItems: "center", color: "currentColor" }}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ width: "20px", height: "20px", fill: "none", stroke: "currentColor", strokeWidth: 2.25 }}>
+                  <path d="M5 5 19 19M19 5 5 19" strokeLinecap="round" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>

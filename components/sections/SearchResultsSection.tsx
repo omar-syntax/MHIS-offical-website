@@ -6,15 +6,15 @@ import { SearchForm } from "@/components/layout/SearchForm";
 
 type SearchResultsSectionProps = { readonly query?: string; };
 
-export function SearchResultsSection({ query = "" }: SearchResultsSectionProps) {
-  const results = query ? searchPublicSite(query) : [];
+export async function SearchResultsSection({ query = "" }: SearchResultsSectionProps) {
+  const results = query ? await searchPublicSite(query) : [];
 
   return (
     <section className="mx-auto w-[min(calc(100%-40px),1180px)] py-16">
       <div className="max-w-4xl">
         <h1 className="page-title">{siteContent.searchHeading}</h1>
         <p className="mt-4 font-ui text-lg leading-8 text-ink-muted">Search public pages, news, and key website information.</p>
-        <div className="mt-8 max-w-2xl">
+        <div className="mt-8 max-w-[672px]">
           <SearchForm id="search-results" defaultValue={query} className="flex gap-3" inputClassName="min-h-[52px] flex-1 rounded-full border border-line bg-white px-4 font-ui text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand" buttonClassName="rounded-full bg-ink px-6 font-ui text-sm font-bold uppercase tracking-[0.08em] text-white" />
         </div>
 
@@ -37,7 +37,7 @@ export function SearchResultsSection({ query = "" }: SearchResultsSectionProps) 
         ) : null}
 
         {!query ? (
-          <p className="mt-8 max-w-2xl font-ui text-base leading-7 text-ink-muted">
+          <p className="mt-8 max-w-[672px] font-ui text-base leading-7 text-ink-muted">
             {siteContent.searchPrompt}
           </p>
         ) : null}

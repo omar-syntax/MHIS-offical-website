@@ -133,6 +133,26 @@ export function Navbar() {
   }, [searchOpen]);
 
   useEffect(() => {
+    if (!searchOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const searchHeader = document.getElementById("header-search");
+      if (searchHeader?.contains(event.target as Node | null)) {
+        return;
+      }
+      setSearchOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSearchOpen(false);
@@ -226,7 +246,7 @@ export function Navbar() {
           </div>
 
           <button
-            className={`absolute right-[26px] z-[6] grid h-[40px] w-[53px] -translate-y-1/2 place-items-center border-0 border-l border-[#6c6c6c] bg-transparent p-0 !text-on-brand transition-[top,color] duration-[900ms] ease-in-out hover:!text-brand-soft focus-visible:!text-brand-soft max-[899px]:hidden ${homepageTop ? "top-[calc(50%+15px)]" : "top-1/2"}`}
+            className={`absolute right-[26px] z-[4] grid h-[40px] w-[53px] -translate-y-1/2 place-items-center border-0 border-l border-[#6c6c6c] bg-transparent p-0 !text-on-brand transition-[top,color] duration-[900ms] ease-in-out hover:!text-brand-soft focus-visible:!text-brand-soft max-[899px]:hidden ${homepageTop ? "top-[calc(50%+15px)]" : "top-1/2"}`}
             type="button"
             aria-label="Open search"
             aria-expanded={searchOpen}
@@ -271,17 +291,34 @@ export function Navbar() {
         </div>
 
         <div
-          className={`absolute inset-0 z-[5] h-[138px] items-center bg-brand px-5 min-[1220px]:px-[calc((100%_-_1180px)/2)] ${
+          className={`absolute inset-0 z-[5] h-[138px] items-center bg-brand px-5 max-[899px]:hidden min-[1220px]:px-[calc((100%_-_1180px)/2)] ${
             searchOpen ? "flex" : "hidden"
           }`}
           id="header-search"
         >
-          <SearchForm
-            id="desktop-search"
-            className="flex w-full"
-            inputClassName="h-[68px] w-full border-0 border-b border-white/35 bg-transparent px-[18px] py-6 font-body text-base !text-on-brand outline-none placeholder:!text-on-brand"
-            buttonClassName="w-[90px] border-0 bg-transparent font-ui text-xs font-bold uppercase !text-on-brand"
-          />
+          <div className="flex w-full items-center">
+            <SearchForm
+              id="desktop-search"
+              className="flex min-w-0 flex-1"
+              inputClassName="h-[68px] min-w-0 flex-1 border-0 border-b border-white/35 bg-transparent px-[18px] py-6 font-body text-base !text-on-brand outline-none placeholder:!text-on-brand"
+              buttonClassName="w-[90px] shrink-0 border-0 bg-transparent font-ui text-xs font-bold uppercase !text-on-brand"
+            />
+            <button
+              className="grid h-[40px] w-[53px] shrink-0 place-items-center border-0 border-l border-[#6c6c6c] bg-transparent p-0 !text-on-brand transition-colors duration-fast hover:!text-brand-soft focus-visible:!text-brand-soft"
+              type="button"
+              aria-label="Close search"
+              onClick={() => setSearchOpen(false)}
+            >
+              <svg
+                className="h-[17px] w-[17px] fill-none stroke-current stroke-[2.5]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M5 5 19 19M19 5 5 19" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
       {!isHome && stickyPossible ? <div aria-hidden="true" className="h-[64px] min-[900px]:h-[90px]" /> : null}

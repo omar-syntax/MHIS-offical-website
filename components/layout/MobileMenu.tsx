@@ -7,6 +7,7 @@ import { SearchForm } from "@/components/layout/SearchForm";
 import { headerActions, siteNavigation, type NavigationItem } from "@/lib/navigation";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { SubmenuLink } from "@/components/ui/SubmenuLink";
+
 type MobileMenuProps = {
   readonly open: boolean;
   readonly onClose: () => void;
@@ -124,21 +125,21 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         id="mobile-drawer"
         aria-hidden={!open}
       >
-        <div className="relative z-[2] bg-brand px-5 pb-[19px] pt-[21px]">
+        <div className="relative z-[2] flex items-center gap-2 bg-brand px-5 pb-[19px] pt-[21px]">
           <SearchForm
             id="mobile-search"
-            className="flex border-b border-white/35"
-            inputClassName="h-10 w-full border-0 bg-transparent p-2.5 font-body text-sm !text-on-brand outline-none placeholder:!text-on-brand"
-            buttonClassName="w-[50px] border-0 bg-transparent font-ui text-xs font-bold uppercase !text-on-brand"
+            className="flex min-w-0 flex-1 border-b border-white/35"
+            inputClassName="h-10 min-w-0 flex-1 border-0 bg-transparent px-2.5 font-body text-sm !text-on-brand outline-none placeholder:!text-on-brand"
+            buttonClassName="w-[44px] shrink-0 border-0 bg-transparent font-ui text-xs font-bold uppercase !text-on-brand min-[500px]:w-[50px]"
           />
           <button
-            className="absolute right-4 top-4 h-10 w-10 border-0 bg-transparent !text-on-brand"
+            className="grid h-10 w-10 shrink-0 place-items-center border-0 bg-transparent !text-on-brand"
             type="button"
             aria-label="Close menu"
             onClick={onClose}
           >
             <svg
-              className="mx-auto h-5 w-5 stroke-current"
+              className="h-5 w-5 stroke-current"
               viewBox="0 0 20 20"
               aria-hidden="true"
               focusable="false"
