@@ -11,10 +11,10 @@ import { mediaUrl } from "@/lib/media";
 export const activitiesHero = { image: mediaUrl("/images/field-day-student.png"), alt: "MHIS students participating in activities" } as const;
 
 const activityStats: readonly DiamondCardCarouselItem[] = [
-  { title: "After School Activities", titleLines: ["AFTER SCHOOL", "ACTIVITIES"], description: "clubs, sports, arts, and service", value: "200+", tone: "bg-brand-soft", start: "two" },
-  { title: "Student-led Service", titleLines: ["STUDENT-LED", "SERVICE"], description: "action with purpose", value: "All year", tone: "bg-brand", start: "two" },
-  { title: "Arts & Athletics", titleLines: ["ARTS &", "ATHLETICS"], description: "a balanced school life", value: "Wide", tone: "bg-brand-soft", start: "two" },
-  { title: "Community Events", titleLines: ["COMMUNITY", "EVENTS"], description: "shared experiences for families", value: "Regular", tone: "bg-brand", start: "two" },
+  { title: "After School Activities", titleLines: ["AFTER SCHOOL", "ACTIVITIES"], description: "clubs, sports, arts, and service", value: "200+", tone: "bg-brand-soft", icon: "activities", start: "two" },
+  { title: "Student-led Service", titleLines: ["STUDENT-LED", "SERVICE"], description: "action with purpose", value: "All year", tone: "bg-brand", icon: "service", start: "two" },
+  { title: "Arts & Athletics", titleLines: ["ARTS &", "ATHLETICS"], description: "a balanced school life", value: "Wide", tone: "bg-brand-soft", icon: "balance", start: "two" },
+  { title: "Community Events", titleLines: ["COMMUNITY", "EVENTS"], description: "shared experiences for families", value: "Regular", tone: "bg-brand", icon: "events", start: "two" },
 ];
 
 export function ActivitiesProgramCard() {

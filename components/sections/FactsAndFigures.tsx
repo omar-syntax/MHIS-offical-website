@@ -26,10 +26,10 @@ type FactsAndFiguresProps = {
 const defaultFacts: readonly FactItem[] = [
   { title: "Pre-K to Grade 12", titleLines: "PRE-K TO\nGRADE 12", description: "A continuous school journey", icon: "school", tone: "bg-brand-soft" },
   { title: "IB World School", titleLines: "IB\nWORLD\nSCHOOL", description: "Offering the PYP, MYP, and Diploma Programme", icon: "globe", image: { key: "images/early-years-group-activity.jpg" }, href: "/learn/ib/", tone: "bg-brand" },
-  { title: "Nasr City, Cairo", titleLines: "NASR CITY\nCAIRO", description: "A school community rooted in Egypt", icon: "lantern", image: { key: "images/mhis-campus-exterior.jpg" }, href: "/experience/our-campus/", tone: "bg-brand" },
-  { title: "Student-centred learning", titleLines: "STUDENT-\nCENTRED\nLEARNING", description: "Inquiry, integrity, and growth", icon: "heart", image: { key: "images/students-collaborative-learning.jpg" }, href: "/explore/our-values/", tone: "bg-brand" },
-  { title: "Community partnerships", titleLines: "COMMUNITY\nPARTNERSHIPS", description: "Families and staff working together", icon: "backpack", image: { key: "images/family-sports-bench.jpg" }, href: "/experience/parent-community/", tone: "bg-brand" },
-  { title: "Learning for life", titleLines: "LEARNING\nFOR LIFE", description: "Preparing learners for tomorrow", icon: "robot", image: { key: "images/student-school-event-smile.jpg" }, href: "/join/admissions/", tone: "bg-brand" },
+  { title: "Nasr City, Cairo", titleLines: "NASR CITY\nCAIRO", description: "A school community rooted in Egypt", icon: "location", image: { key: "images/mhis-campus-exterior.jpg" }, href: "/experience/our-campus/", tone: "bg-brand" },
+  { title: "Student-centred learning", titleLines: "STUDENT-\nCENTRED\nLEARNING", description: "Inquiry, integrity, and growth", icon: "inquiry", image: { key: "images/students-collaborative-learning.jpg" }, href: "/explore/our-values/", tone: "bg-brand" },
+  { title: "Community partnerships", titleLines: "COMMUNITY\nPARTNERSHIPS", description: "Families and staff working together", icon: "partnership", image: { key: "images/family-sports-bench.jpg" }, href: "/experience/parent-community/", tone: "bg-brand" },
+  { title: "Learning for life", titleLines: "LEARNING\nFOR LIFE", description: "Preparing learners for tomorrow", icon: "graduation", image: { key: "images/student-school-event-smile.jpg" }, href: "/join/admissions/", tone: "bg-brand" },
 ];
 
 export function FactsAndFigures({
